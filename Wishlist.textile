@@ -2,10 +2,6 @@ Hi guys. Would you like to contribute to Phusion Passenger? The documentation is
 
 The Users Guide is actually a .txt file, located in *doc/Users Guide.txt*. It's converted to HTML by "AsciiDoc":http://www.methods.co.nz/asciidoc/, the same tool that Git uses for formatting its documentation.
 
-h2. Config options that need to be documented
-
-* *RailsFrameworkSpawnerIdleTime*/*RailsAppSpawnerIdleTime*: used to specify the idle timeouts (in seconds) for the framework spawner and application spawner, respectively. 0 = never idle timeout, -1 = use default timeout value. The default is -1. Default timeout values are specified in @lib/passenger/constants.rb@ and these default timeouts should be documented as well. It should also be documented why these options are useful: Hongli Lai has posted on the mailing list several times explaining the benefits. wiki.rubyonrails.org has the app spawner idle time set to 0 and the pool idle time set to 60 seconds, so that instances release memory quickly but can also spawn up new instances quickly (in less than half a second) because the app spawner never shuts down.
-
 h2. Other documentation
 
 * The instructions about Linux package installation are wrong. We don't provide a .deb (although that was the plan at the time the chapter was written). Instead, Neil Wilson from Brightbox provides an Apt repository for Ubuntu. The instructions should be updated accordingly. Correct instructions can be found at the Phusion blog: see one of the Phusion Passenger announcements.
