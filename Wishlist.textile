@@ -1,6 +1,6 @@
-Hi guys. Would you like to contribute to Phusion Passenger? The documentation is lagging a bit behind and we could really use some help. If you want to help out, please choose something from the list below and send a patch. Thanks. :)
+Hi guys. Would you like to contribute to Phusion Passenger? The documentation is lagging a bit behind and we could really use some help. If you want to help out, please choose something from the list below and "send a patch":http://code.google.com/p/phusion-passenger/issues/list. Thanks. :)
 
-The Users Guide is actually a .txt file, located in 'doc/Users Guide.txt'. It's converted to HTML by asciidoc, the same tool that Git uses for formatting its documentation.
+The Users Guide is actually a .txt file, located in __'doc/Users Guide.txt'__. It's converted to HTML by "AsciiDoc":http://www.methods.co.nz/asciidoc/, the same tool that Git uses for formatting its documentation.
 
 h2. Config options that need to be documented
 
