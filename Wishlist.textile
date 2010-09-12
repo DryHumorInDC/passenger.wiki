@@ -4,6 +4,5 @@ The Users Guide is actually a .txt file, located in *doc/Users Guide.txt*. It's 
 
 h2. Other documentation
 
-* A lot of people ask why their Rails app is broken when they deploy it to a sub-URI. Turns out that they have hardcoded paths in their template, like @<img src="/images/foo.png">@. For some reason they expect that to magically work, i.e. they expect Passenger to automatically  modify their hardcoded paths in the HTML. There should be an FAQ entry explaining what's wrong with their app and how they can fix that (e.g. by using helpers like image_tag or by using relative paths).
 * Phusion Passenger defaults to the "production" environment. Some people ask on the mailing list why their application can't connect to the database, and 9 out of 10 times it turns out that they expected the application to be run in the "development" environment. Either that, or they don't know what environments are. The manual should include this information.
 * Some people run external commands in their Rails apps (e.g. @system("foo")@). That will fail if the command isn't in @PATH@. There should be a chapter which explains what the problem is and how they can update the @PATH@ environment variable for Apache/Passenger.
