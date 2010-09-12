@@ -4,7 +4,6 @@ The Users Guide is actually a .txt file, located in *doc/Users Guide.txt*. It's 
 
 h2. Config options that need to be documented
 
-* *PassengerMemoryLimit*: explain how memory usage is measured. On Linux platforms it measures the private dirty RSS, which is probably the most accurate way to measure an app's memory usage. On non-Linux platforms, Passenger currently tries to guess the memory usage based on the VM size, but it should probably stop trying to be clever and just measure the VM size instead. In that case, the docs should also explain the difference between real memory usage and VM size.
 * *PassengerHighPerformance*: needs to be documented. Off by default. Passenger sacrifices a little bit of performance for the sake of module compatibility. If you turn this on then Passenger will be faster, but will also disable pretty much all other modules. May be specified globally, in a virtual host block or in @<Directory>@/@<Location>@. Disabling of other modules is only done in contexts where PassengerHighPerformance is on.
 * *RailsAllowModRewrite*: deprecated. Doesn't do anything anymore because of the improved module compatibility. The associated chapter about mod_rewrite/mod_alias incompatibility should be removed or updated.
 * *PassengerEnabled*: on by default. Set to off to completely disable Phusion Passenger within the context. Can occur anywhere. Should explain why this is useful, e.g. to allow PHP apps (like wordpress) to live inside a Rails virtual host. An example should be provided.
