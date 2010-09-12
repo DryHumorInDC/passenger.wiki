@@ -1,3 +1,4 @@
 MPTNMIs are problems of which the cause is unknown and which are not easily reproducible. In order to solve these problems, massive investigations are necessary, possibly involving many people from the community.
 
 * It is said that RMagick is "incompatible with smart spawning":http://groups.google.com/group/phusion-passenger/msg/4681d87a26253f8f?hl=en
+* "cgid daemon process died, restarting; long lost child came home! Unexpected error in mod_passenger: The ApplicationPool server unexpectedly closed the connection.":http://gist.github.com/118763
