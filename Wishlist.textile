@@ -1,3 +1,7 @@
+Hi guys. Would you like to contribute to Phusion Passenger? The documentation is lagging a bit behind and we could really use some help. If you want to help out, please choose something from the list below and send a patch. Thanks. :)
+
+The Users Guide is actually a .txt file, located in 'doc/Users Guide.txt'. It's converted to HTML by asciidoc, the same tool that Git uses for formatting its documentation.
+
 h2. Config options that need to be documented
 
 * PassengerMemoryLimit: explain how memory usage is measured. On Linux platforms it measures the private dirty RSS, which is probably the most accurate way to measure an app's memory usage. On non-Linux platforms, Passenger currently tries to guess the memory usage based on the VM size, but it should probably stop trying to be clever and just measure the VM size instead. In that case, the docs should also explain the difference between real memory usage and VM size.
