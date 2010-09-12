@@ -1,0 +1,19 @@
+h3. Sometimes when using passenger for Rails in development mode behind Apache, my static resources get cached by the server. How do I disable this behaviour ?
+
+If a file exists in /public Passenger passes the request to Apache to handle. Apache is often setup to cache these files by default, so any modifications to javascript or css are not immediately reflected, regardless of development mode. In order to turn off this caching, you must add the following directives to your application declaration 
+<pre><code>EnableMMAP Off
+EnableSendfile Off
+</code></pre>
+  
+so for example :
+
+<pre><code><VirtualHost *:80>
+    ServerAdmin webmaster@example.com
+    ServerName www.example.com
+    DocumentRoot /webapps/example/current
+    EnableMMAP Off
+    EnableSendfile Off
+</VirtualHost>
+</code></pre>
+
+Should work. 
