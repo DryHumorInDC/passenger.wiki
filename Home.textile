@@ -2,5 +2,4 @@ Welcome to the passenger wiki!
 
 Pages:
 * [[Wishlist]]
-* [[MPTNMIs (Mysterious Problems That Need Massive Investigations)]]
 * [[Misc FAQs]]
