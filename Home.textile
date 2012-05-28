@@ -1,5 +1,5 @@
 Welcome to the passenger wiki!
 
 Pages:
-* [[Wishlist]]
+* [[Contribute]]
 * [[Misc FAQs]]
