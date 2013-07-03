@@ -10,11 +10,17 @@
  * **Static file acceleration.** Static files are directly served by the web server (Apache/Nginx), not by Node.js. This offloads the Node.js application from handling those things.
  * **System integration and less moving parts.** Phusion Passenger fully integrates Node.js with the web server (Apache/Nginx), so that in most cases the administrator only has to deal with the web server and with centralized Phusion Passenger management tools, instead of dealing with each app individually.
 
+Website: https://www.phusionpassenger.com/
+Documentation: https://www.phusionpassenger.com/support
+Support resources: https://www.phusionpassenger.com/support
+
 ## Caveats and limitations
 
 Phusion Passenger's support for Node.js is limited to HTTP and WebSockets. Arbitrary TCP services are not fully supported, but see "Arbitrary TCP services" to learn how to make that work. Support for WebSockets requires Nginx >= 1.4.0. At present, it is unknown whether WebSockets work when using Apache.
 
 The request time limiting feature ([passenger_max_request_time](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#PassengerMaxRequestTime)) is also not supported. At present, this feature is only supported on Ruby.
+
+Phusion Passenger Standalone - the mode of Phusion Passenger which works without an external web server - does not yet support Node.js. Node.js support is limited to the Apache and Nginx modes.
 
 ## Structure
 
@@ -83,11 +89,11 @@ If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/ho
 
 There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to the Phusion Passenger manuals: [Apache](http://www.modrails.com/documentation/Users%20guide%20Apache.html), [Nginx](http://www.modrails.com/documentation/Users%20guide%20Nginx.html).
 
-### Application API
+## Application API
 
 Node.js applications must utilize the Phusion Passenger API.
 
-### Management
+## Management
 
 The `passenger-status` tool allows you to inspect Phusion Passenger and the currently application's state, such as what processes exist, how much memory and CPU they use, how many requests they've processed, etc.
 
@@ -96,3 +102,15 @@ The `passenger-memory-stats` tool allows you to inspect the memory usage of all 
  * passenger-status does not display the web server's memory usage.
  * passenger-status does not display the memory usage of internal Phusion Passenger processes.
  * The metrics displayed by passenger-status are gathered by internal Phusion Passenger processes that run in the background. passenger-memory-stats displays information by querying `ps`. If the Phusion Passenger internal processes are malfunctioning, then passenger-memory-stats still works.
+
+## Background
+
+Phusion Passenger began in early 2008 was originally made to serve Ruby web applications. Unlike most Ruby application servers, both then and at the time, Phusion Passenger is designed to integrate with the web server, to take as much management work out of the administrator's hands, and generally to be "zero-maintenance".
+
+But from the start, it was designed not to be Ruby-only. It was a little-known fact that Phusion Passenger also supported Python (WSGI) as early as mid-2008. Although we never marketed Python support and although we've always called our Python support "experimental", hosting providers such as Dreamhost were already successfully using it in production for serving Django and other WSGI apps.
+
+In late 2012 we decided to raise Python support to a more official status, namely the beta status. At the same time, Node.js support was introduced. At the time of writing, we expect to be able to give Python a "fully supported" status at the next release (4.0.6). We're also moving forward with better and better Node.js support.
+
+## Your feedback is valuable!
+
+We'd like to hear from you if you're using Phusion Passenger to host Node.js apps! If there are any problems, or even if there are no problems, we'd like to know. Please send an email to [the community discussion forum](http://groups.google.com/group/phusion-passenger). Or if you're an Enterprise customer and need priority support, email support@phusion.nl. Thank you!
