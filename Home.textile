@@ -1,4 +1,4 @@
-Welcome to the passenger wiki!
+Welcome to the Phusion Passenger wiki!
 
 Pages:
 * [[Node.js]]
