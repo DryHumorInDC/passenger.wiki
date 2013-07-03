@@ -1,0 +1,98 @@
+[Phusion Passenger](https://www.phusionpassenger.com) is an open source and commercial polyglot (multi-language) application server. Since version 4.0.0, it has gained support for Node.js. Support for Node.js exists in the [Enterprise variant](https://www.phusionpassenger.com/enterprise) only. By hosting Node.js on Phusion Passenger Enterprise, the user gains the following advantages:
+
+ * **Process management and supervision.** Node.js processes are automatically started, and automatically restarted when they crash.
+ * **Statistics and insight.** Phusion Passenger provides tools for inspecting the applications' status, such what requests they're currently processing, how many requests they've processed.
+ * **Scaling.** Based on current traffic, Phusion Passenger can spawn more Node.js processes, or spin down some existing Node.js processes.
+ * **Load balancing.** Phusion Passenger automatically load balances traffic across Node.js process. The load balancing mechanism utilizes a smart "first-available" selection algorithm to avoid problems caused by slow requests.
+ * **Resource control.** Phusion Passenger monitors the resource usage of Node.js processes and can automatically shut them down upon using too much memory. The shutdown is graceful and avoids abrupt disconnections on existing clients: Phusion Passenger stops routing requests to that Node.js process, and shuts it down only after it's done processing all its existing requests. To avoid the pitfalls of measuring the VM size and the RSS, Phusion Passenger measures memory as accurately as possible by utilizing advanced Unix operating system metrics, such as the Proportional Set Size (PSS), and takes shared memory and swap usage into account.
+ * **I/O security.** Node.js is automatically put behind a buffering web server, such as Apache or Nginx, which preprocesses and postprocesses HTTP requests and responses. This protects the Node.js app against slow-client attacks such as Slowloris. It also provides a secure environment which sanitizes HTTP headers, to protect against vulnerabilities in the app's HTTP parser.
+ * **System security.** Node.js processes are automatically started as the user which owns the app. This allows the OS to separate their privileges, so that a vulnerability in one app does not affect another.
+ * **Static file acceleration.** Static files are directly served by the web server (Apache/Nginx), not by Node.js. This offloads the Node.js application from handling those things.
+ * **System integration and less moving parts.** Phusion Passenger fully integrates Node.js with the web server (Apache/Nginx), so that in most cases the administrator only has to deal with the web server and with centralized Phusion Passenger management tools, instead of dealing with each app individually.
+
+## Caveats and limitations
+
+Phusion Passenger's support for Node.js is limited to HTTP and WebSockets. Arbitrary TCP services are not fully supported, but see "Arbitrary TCP services" to learn how to make that work. Support for WebSockets requires Nginx >= 1.4.0. At present, it is unknown whether WebSockets work when using Apache.
+
+The request time limiting feature ([passenger_max_request_time](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#PassengerMaxRequestTime)) is also not supported. At present, this feature is only supported on Ruby.
+
+## Structure
+
+A Node.js app in Phusion Passenger must follow this structure.
+
+```
+application directory
+  |
+  +-- passenger_node.js
+  |
+  +-- public/
+  |
+  +-- tmp/
+```
+
+`passenger_node.js` is the entry point of your application. Phusion Passenger starts your application by loading that file. It must register a request handler, as documented later.
+
+The `public` directory contains static files. All files in this directory are automatically served by the web server. For example, if there's a file `public/foo.jpg`, then any requests to `/foo.jpg` will be handled by the web server, and never passed to the application.
+
+The `tmp` directory can be used by the application, but is also used by Phusion Passenger for restarting the application. By touching the file `tmp/restart.txt`, Phusion Passenger will restart the application on the next request. This seemingly strange mechanism comes from the fact that Phusion Passenger is designed to be friendly to shared hosters which only provide FTP access and no SSH access.
+
+## Installing Phusion Passenger Enterprise
+
+After [buying](https://www.phusionpassenger.com/download) Phusion Passenger Enterprise and gaining access to the [Customer Area](https://www.phusionpassenger.com/orders), you will be provided with a manual that contains detailed installation instructions. But here's a quickstart:
+
+ 1. Download the tarball, e.g. `passenger-enterprise-server-4.0.6.tar.gz`.
+ 2. Extract the tarball:
+
+        cd /opt
+        sudo tar xzvf passenger-enterprise-server-4.0.6.tar.gz
+
+ 3. Run the installer located in `bin`. Run one of these, depending on whether you want Apache or Nginx:
+
+        sudo ./passenger-enterprise-server-4.0.6/bin/passenger-install-apache2-module
+        # -OR-
+        sudo ./passenger-enterprise-server-4.0.6/bin/passenger-install-nginx-module
+
+    Note when using Nginx: because Nginx does not support loadable modules like Apache does, it must be recompiled with Phusion Passenger support. Sorry, there's nothing we can do about it. But the installer tries to make the compilation process easy.
+
+That is all. If anything goes wrong, the installer will advise you. If everything's okay, then congratulations, you are ready to deploy your first Node.js app on Phusion Passenger!
+
+It should be noted that you should leave the /opt/passenger-enterprise-server-xxx directory where it is. Phusion Passenger still uses files in that directory.
+
+## Deploying a Node.js app on Phusion Passenger
+
+Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
+
+Note that the document root must point to the **public** directory of the app! Suppose the app is located in `/webapps/foo`, then:
+
+Apache:
+
+    <VirtualHost *:80>
+        ServerName www.foo.com
+        DocumentRoot /webapps/foo/public
+    </VirtualHost>
+
+Nginx:
+
+    server {
+        server_name www.foo.com;
+        root /webapps/foo/public;
+        passenger_enabled on;
+    }
+
+If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/hosts is configured to route to the web server in question), the request will be handled by your Node.js application.
+
+There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to the Phusion Passenger manuals: [Apache](http://www.modrails.com/documentation/Users%20guide%20Apache.html), [Nginx](http://www.modrails.com/documentation/Users%20guide%20Nginx.html).
+
+### Application API
+
+Node.js applications must utilize the Phusion Passenger API.
+
+### Management
+
+The `passenger-status` tool allows you to inspect Phusion Passenger and the currently application's state, such as what processes exist, how much memory and CPU they use, how many requests they've processed, etc.
+
+The `passenger-memory-stats` tool allows you to inspect the memory usage of all processes related to Phusion Passenger, including the web server, Phusion Passenger itself and the applications. The difference with passenger-status is:
+
+ * passenger-status does not display the web server's memory usage.
+ * passenger-status does not display the memory usage of internal Phusion Passenger processes.
+ * The metrics displayed by passenger-status are gathered by internal Phusion Passenger processes that run in the background. passenger-memory-stats displays information by querying `ps`. If the Phusion Passenger internal processes are malfunctioning, then passenger-memory-stats still works.
