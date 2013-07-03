@@ -91,7 +91,42 @@ There are many configuration options that you can tweak. For example you can set
 
 ## Application API
 
-Node.js applications must utilize the Phusion Passenger API.
+Node.js applications must utilize the Phusion Passenger API. Normally in a Node.js app, the application creates a server socket on a specific port. In Phusion Passenger this control is inverted: Phusion Passenger creates a server socket, and the application should receive requests from that socket. Here's an example of a `passenger_node.js`:
+
+```
+PhusionPassenger.on('request', function(headers, socket) {
+    var data =
+        "Status: 200\r\n" +
+        "Content-Type: text/html\r\n" +
+        "\r\n" +
+        "<h1>Hello Node.js in Passenger</h1>\n";
+    for (var i = 0; i < headers.keys.length; i++) {
+        var key = headers.keys[i];
+        data += key + " = " + headers[key] + "<br>\n";
+    }
+    socket.write(new Buffer(data));
+    socket.destroySoon();
+});
+```
+
+The object `PhusionPassenger`, which exists in the GLOBAL module and thus is available anywhere, is an EventEmitter which emits `request` events.
+
+An event comes with a `headers` argument which contains the request headers. **Request headers are in CGI format!** For example, an HTTP request like this:
+
+    GET / HTTP/1.1
+    Host: www.foo.com
+    X-Foo: bar
+
+results in CGI headers like this:
+
+    {
+        "REQUEST_METHOD": "GET",
+        "HTTP_HOST": "www.foo.com",
+        "HTTP_X_FOO": "bar",
+        ...
+    }
+
+You are supposed to write a normal HTTP response to the socket, and to close it when you are done. The HTTP response may or may not include a status line; Phusion Passenger does not care as long as you provide a `Status` header.
 
 ## Management
 
