@@ -1,4 +1,4 @@
-[Phusion Passenger](https://www.phusionpassenger.com) is an open source and commercial polyglot (multi-language) application server. Since version 4.0.0, it has gained support for Node.js. Support for Node.js exists in the [Enterprise variant](https://www.phusionpassenger.com/enterprise) only. By hosting Node.js on Phusion Passenger Enterprise, the user gains the following advantages:
+[Phusion Passenger](https://www.phusionpassenger.com) is an open source and commercial polyglot (multi-language) application server. Since version 4.0.0, it has gained support for Node.js. Support for running Node.js applications exists in the [Enterprise variant](https://www.phusionpassenger.com/enterprise) only. By hosting Node.js on Phusion Passenger Enterprise, the user gains the following advantages:
 
  * **Process management and supervision**<br>
    Node.js processes are automatically started, and automatically restarted when they crash.
