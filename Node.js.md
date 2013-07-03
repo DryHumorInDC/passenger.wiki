@@ -10,9 +10,11 @@
  * **Static file acceleration.** Static files are directly served by the web server (Apache/Nginx), not by Node.js. This offloads the Node.js application from handling those things.
  * **System integration and less moving parts.** Phusion Passenger fully integrates Node.js with the web server (Apache/Nginx), so that in most cases the administrator only has to deal with the web server and with centralized Phusion Passenger management tools, instead of dealing with each app individually.
 
-Website: https://www.phusionpassenger.com/
-Documentation: https://www.phusionpassenger.com/support
-Support resources: https://www.phusionpassenger.com/support
+About Phusion Passenger:
+
+ * Website: https://www.phusionpassenger.com/
+ * Documentation: https://www.phusionpassenger.com/support
+ * Support resources: https://www.phusionpassenger.com/support
 
 ## Caveats and limitations
 
