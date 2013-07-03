@@ -14,6 +14,8 @@
    Node.js is automatically put behind a buffering web server, such as Apache or Nginx, which preprocesses and postprocesses HTTP requests and responses. This protects the Node.js app against slow-client attacks such as Slowloris. It also provides a secure environment which sanitizes HTTP headers, to protect against vulnerabilities in the app's HTTP parser.
  * **System security**<br>
    Node.js processes are automatically started as the user which owns the app. This allows the OS to separate their privileges, so that a vulnerability in one app does not affect another.
+ * **Rolling restarts**<br>
+   When deploying a new version of your Node.js app, it can be rolling restarted. The app is restarted in the background, allowing existing app processes to handle current traffic. Then, when the app is done restarting, the old processes are atomically replaced with the newly restarted processes, without disrupting any client connections.
  * **Static file acceleration**<br>
    Static files are directly served by the web server (Apache/Nginx), not by Node.js. This offloads the Node.js application from handling those things.
  * **System integration and less moving parts**<br>
