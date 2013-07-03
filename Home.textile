@@ -1,4 +1,5 @@
 Welcome to the passenger wiki!
 
 Pages:
+* [[Node.js]]
 * [[Misc FAQs]]
