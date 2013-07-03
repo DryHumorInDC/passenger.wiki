@@ -1,14 +1,23 @@
 [Phusion Passenger](https://www.phusionpassenger.com) is an open source and commercial polyglot (multi-language) application server. Since version 4.0.0, it has gained support for Node.js. Support for Node.js exists in the [Enterprise variant](https://www.phusionpassenger.com/enterprise) only. By hosting Node.js on Phusion Passenger Enterprise, the user gains the following advantages:
 
- * **Process management and supervision.** Node.js processes are automatically started, and automatically restarted when they crash.
- * **Statistics and insight.** Phusion Passenger provides tools for inspecting the applications' status, such what requests they're currently processing, how many requests they've processed.
- * **Scaling.** Based on current traffic, Phusion Passenger can spawn more Node.js processes, or spin down some existing Node.js processes.
- * **Load balancing.** Phusion Passenger automatically load balances traffic across Node.js process. The load balancing mechanism utilizes a smart "first-available" selection algorithm to avoid problems caused by slow requests.
- * **Resource control.** Phusion Passenger monitors the resource usage of Node.js processes and can automatically shut them down upon using too much memory. The shutdown is graceful and avoids abrupt disconnections on existing clients: Phusion Passenger stops routing requests to that Node.js process, and shuts it down only after it's done processing all its existing requests. To avoid the pitfalls of measuring the VM size and the RSS, Phusion Passenger measures memory as accurately as possible by utilizing advanced Unix operating system metrics, such as the Proportional Set Size (PSS), and takes shared memory and swap usage into account.
- * **I/O security.** Node.js is automatically put behind a buffering web server, such as Apache or Nginx, which preprocesses and postprocesses HTTP requests and responses. This protects the Node.js app against slow-client attacks such as Slowloris. It also provides a secure environment which sanitizes HTTP headers, to protect against vulnerabilities in the app's HTTP parser.
- * **System security.** Node.js processes are automatically started as the user which owns the app. This allows the OS to separate their privileges, so that a vulnerability in one app does not affect another.
- * **Static file acceleration.** Static files are directly served by the web server (Apache/Nginx), not by Node.js. This offloads the Node.js application from handling those things.
- * **System integration and less moving parts.** Phusion Passenger fully integrates Node.js with the web server (Apache/Nginx), so that in most cases the administrator only has to deal with the web server and with centralized Phusion Passenger management tools, instead of dealing with each app individually.
+ * **Process management and supervision**<br>
+   Node.js processes are automatically started, and automatically restarted when they crash.
+ * **Statistics and insight**<br>
+   Phusion Passenger provides tools for inspecting the applications' status, such what requests they're currently processing, how many requests they've processed.
+ * **Scaling**<br>
+   Based on current traffic, Phusion Passenger can spawn more Node.js processes, or spin down some existing Node.js processes.
+ * **Load balancing**<br>
+   Phusion Passenger automatically load balances traffic across Node.js process. The load balancing mechanism utilizes a smart "first-available" selection algorithm to avoid problems caused by slow requests.
+ * **Resource control**<br>
+   Phusion Passenger monitors the resource usage of Node.js processes and can automatically shut them down upon using too much memory. The shutdown is graceful and avoids abrupt disconnections on existing clients: Phusion Passenger stops routing requests to that Node.js process, and shuts it down only after it's done processing all its existing requests. To avoid the pitfalls of measuring the VM size and the RSS, Phusion Passenger measures memory as accurately as possible by utilizing advanced Unix operating system metrics, such as the Proportional Set Size (PSS), and takes shared memory and swap usage into account.
+ * **I/O security**<br>
+   Node.js is automatically put behind a buffering web server, such as Apache or Nginx, which preprocesses and postprocesses HTTP requests and responses. This protects the Node.js app against slow-client attacks such as Slowloris. It also provides a secure environment which sanitizes HTTP headers, to protect against vulnerabilities in the app's HTTP parser.
+ * **System security**<br>
+   Node.js processes are automatically started as the user which owns the app. This allows the OS to separate their privileges, so that a vulnerability in one app does not affect another.
+ * **Static file acceleration**<br>
+   Static files are directly served by the web server (Apache/Nginx), not by Node.js. This offloads the Node.js application from handling those things.
+ * **System integration and less moving parts**<br>
+   Phusion Passenger fully integrates Node.js with the web server (Apache/Nginx), so that in most cases the administrator only has to deal with the web server and with centralized Phusion Passenger management tools, instead of dealing with each app individually.
 
 About Phusion Passenger:
 
