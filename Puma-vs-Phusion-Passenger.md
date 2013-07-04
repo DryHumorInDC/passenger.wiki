@@ -143,9 +143,13 @@ Phusion Passenger, both the open source and Enterprise variant, provides out-of-
 
 Puma has no support for out-of-band garbage collection.
 
-## Documentation and support
+## Documentation
 
-TODO: write this section
+Puma's [README](https://github.com/puma/puma/blob/master/README.md) provides clear quick start instructions, as well as basic usage, deployment and management instructions. Puma's documentation is short, clear and concise. There does not appear to be a configuration reference, an FAQ, a troubleshooting document, an internals document or OS-specific documentation. For the most part, the Puma documentation assumes that the user is already familiar with the Apache or Nginx, and provides no further documentation on the usage of the web server.
+
+Phusion Passenger provides an extensive Users Guide ([Apache version](http://www.modrails.com/documentation/Users%20guide%20Apache.html), [Nginx version](http://www.modrails.com/documentation/Users%20guide%20Nginx.html)). It documents installation, uninstallation, cryptographic verification, basic usage, deployment, management and troubleshooting in detail, with OS-specific information and instructions. There exist appendices and documents which describe the internals in detail, e.g. the Architectural Overview and the appendix which describes the workings of the Smart Spawning Method. There is also a detailed reference for all possible Phusion Passenger configuration options. The documentation tries to appeal to both novices (those who are neither familiar with Apache/Nginx, nor with Ruby, or even Unix system administration) as well as advanced users. This is, for example, shown in the [About environment variables](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#about_environment_variables) appendix.
+
+Incidentally, the Phusion Passenger documentation for the Smart Spawning Method also documents caveats that one should be aware of when using preload_app in Puma, for which no documentation exists. This is because both mechanisms are similar.
 
 ## Language and runtime support
 
