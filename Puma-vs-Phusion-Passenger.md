@@ -74,6 +74,49 @@ For CPU-bound, fast requests that don't involve blocking I/O, Puma and Phusion P
  * **Against Phusion Passenger Enterprise**<br>
    Puma and Phusion Passenger Enterprise can achieve the same concurrency and the same performance in production. Performance in microbenchmarks is still different, as explained above.
 
+## Memory usage
+
+Memory usage should be viewed in three parts:
+
+ * The base memory usage, which is memory that is always used regardless of the app server settings and the application.
+ * The application-specific memory usage, which is independent from the app server. This includes framework memory usage, e.g. the memory required to load Rails.
+ * The concurrency memory usage, which is the amount of memory the app server requires as one increases concurrency.
+
+<table>
+<tr>
+  <th>Aspect</th>
+  <th>Puma 2.2.2</th>
+  <th>Passenger (OSS) 4.0.6-pre[1]</th>
+  <th>Passenger Enterprise 4.0.6-pre[1]</th>
+</tr>
+<tr>
+  <td><b>Base[2]</b></td>
+  <td>20 MB per app</td>
+  <td colspan="2">3.6 MB once[3], plus 15 MB per app</td>
+</tr>
+<tr>
+  <td><b>App-specific[2]</b></td>
+  <td colspan="3">Same between all 3. The app server has no effect on the app's memory usage.</td>
+</tr>
+<tr>
+  <td><b>Concurrency[2]</b></td>
+  <td>20 MB per additional cluster process. Negligible amount of memory growth per additional thread.</td>
+  <td>15 MB per additional concurrency increase. Because multiprocessing is the only I/O model supported, concurrency memory usage scales with the number of processes.</td>
+  <td>15 MB per additional cluster process. Negligible amount of memory growth per additional thread.</td>
+</tr>
+</table>
+
+ * All memory usages measured on OS X Mountain Lion, with an empty 'hello world' Rack app, Ruby 1.9.3. Numbers come from the "Private Mem" column in Activity Monitor.
+ * [1] Phusion Passenger 4.0.6 pre-release (git ab802c525).
+ * [2] Assumes copy-on-write is not enabled.
+ * [3] Memory usage for PassengerWatchdog, PassengerHelperAgent and PassengerLoggingAgent.
+
+### Copy-on-write
+
+An aspect that may further affect memory usage is whether the app server supports copy-on-write virtual memory. Both Puma and Phusion Passenger support copy-on-write virtual memory. Other than app server support, this also requires support from the Ruby interpreter. At present, Ruby Enterprise Edition and Ruby 2.0.0 support this.
+
+With copy-on-write virtual memory enabled, memory usage is reduced by about 33% if there are at least two processes.
+
 ## Debugging and inspection
 
 The open source version provides tools for debugging stuck applications by displaying all threads' backtraces, while Puma does not appear to have such functionality. Phusion Passenger Enterprise provides a live IRB console that you can attach to any live, running process for inspection. It also provides ruby-debug integration that you can use even in multi-process mode. In Puma, the debugger is only available in non-clustered mode.
