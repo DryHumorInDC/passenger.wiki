@@ -108,6 +108,13 @@ Memory usage should be viewed in three parts:
 </tr>
 </table>
 
+Conclusion:
+
+ * On CPU-bound fast-running workloads, in which Puma's multithreading provides no advantages, Phusion Passenger uses less memory than Puma.
+ * On I/O-bound slow-running workloads, Puma with N threads uses less memory than the open source variant of Phusion Passenger with N processes. However, Phusion Passenger Enterprise with N threads uses even less memory than Puma with N threads.
+
+Notes:
+
  * All memory usages measured on OS X Mountain Lion, with an empty 'hello world' Rack app, Ruby 1.9.3. Numbers come from the "Private Mem" column in Activity Monitor.
  * [1] Phusion Passenger 4.0.6 pre-release (git ab802c525).
  * [2] Assumes copy-on-write is not enabled.
