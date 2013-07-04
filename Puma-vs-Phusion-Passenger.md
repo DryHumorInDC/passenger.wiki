@@ -61,7 +61,7 @@ The Upstart version of Jungle restarts Puma if it crashes. There are still diffe
 
 ## Performance
 
-This should be explained in two parts.
+Performance characteristics depends on the workload, so this should be explained in two parts.
 
 ### CPU-bound, fast requests
 
