@@ -149,4 +149,4 @@ Puma is interesting technology. Compared to the open source version of Phusion P
 
 If having a price tag is not a problem, then Phusion Passenger Enterprise is an excellent choice. It provides a ton of stability, robustness, ease of use and insight into a single package, that under the hood still follows the Unix bunch-of-simple-components-working-together philosophy.
 
-Is being free is your most important concern, then depending on your requirements, Puma or Phusion Passenger open source may be better for you.
+Is being free is your most important concern, then depending on your requirements, Puma may be better for you, or Phusion Passenger open source may be better for you.
