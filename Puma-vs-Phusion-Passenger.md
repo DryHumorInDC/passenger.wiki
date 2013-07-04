@@ -52,7 +52,12 @@ Phusion Passenger restarts all crashed processes. Phusion Passenger even restart
 
 ### Jungle Upstart version vs Phusion Passenger
 
-TODO
+Unlike SysV init, Upstart *is* a monitoring/supervision system that can restart a process if it crashes. 
+The Upstart version of Jungle restarts Puma if it crashes. There are still differences between Jungle-Upstart and Phusion Passenger though:
+
+ * Jungle-Upstart starts all apps as the same user. There does not appear to be a way to configure this on a per-app basis. Phusion Passenger can handle different-user-per-app just fine. We actually recommend different-user-per-app for security reasons, as we've described in our PivotalLabs talk [Securing Ruby apps at the OS level](http://www.livestream.com/pivotallabs/video?clipId=pla_419c1a8b-157a-4b10-9d1a-390645e91083&utm_source=lslibrary&utm_medium=ui-thumb).
+ * Like Jungle-SysVinit, it does not set environment variables from bashrc.
+ * Jungle-Upstart is not capable of on-the-fly adding new Puma apps, or removing existing Puma apps. The list of apps is static, and they must all be started and stopped at the same time.
 
 ## Debugging and inspection
 
