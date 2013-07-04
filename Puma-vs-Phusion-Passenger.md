@@ -147,8 +147,10 @@ Both Puma and Phusion Passenger support JRuby and Rubinius.
 
 ## Conclusion
 
-Puma is interesting technology. Compared to the open source version of Phusion Passenger, there are both advantages and disadvantages. Compared to the Enterprise version of Phusion Passenger, we believe Phusion Passenger Enterprise has the upper hand, with the exception of the dynamic thread pool.
+Puma is interesting technology. Compared to the open source variant of Phusion Passenger, there are both advantages and disadvantages.
 
-If having a price tag is not a problem, then Phusion Passenger Enterprise is an excellent choice. It provides a ton of stability, robustness, ease of use and insight into a single package, that under the hood still follows the Unix bunch-of-simple-components-working-together philosophy.
+ * For CPU-bound, fast-running requests, Phusion Passenger is better because of the better management tools, the fault-tolerance features, etc.
+ * The fact that the open source version only supports multi-process I/O is problematic for people who have web apps with **lots** of I/O bound, slow-running requests. For those people, running hundreds of Phusion Passenger processes to get the same sort of concurrency as Puma's multithreading is probably not doable, so Puma's multithreading support becomes the most important.
+ * For sites in-between, e.g. sites with *some* slow-running blocking I/O requests, the administrator should assess the pros and cons: are the better management tools, fault-tolerance features, out-of-band GC more important? Or is higher concurrency for less memory more important?
 
-Is being free is your most important concern, then depending on your requirements, Puma may be better for you, or Phusion Passenger open source may be better for you.
+Compared to the Enterprise variant of Phusion Passenger, we believe Phusion Passenger Enterprise has the upper hand, with the exception of the dynamic thread pool. If having a price tag is not a problem, then Phusion Passenger Enterprise is an excellent choice. It provides a ton of stability, robustness, ease of use and insight into a single package, that under the hood still follows the Unix bunch-of-simple-components-working-together philosophy.
