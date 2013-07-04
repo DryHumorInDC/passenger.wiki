@@ -143,6 +143,8 @@ Puma has no support for out-of-band garbage collection.
 
 Phusion Passenger is a polyglot, multi-application server. It supports [Python](http://www.modrails.com/documentation/Users%20guide%20Apache.html#_deploying_a_wsgi_python_application) and [[Node.js]]. Puma is Ruby-only.
 
+Both Puma and Phusion Passenger support JRuby and Rubinius.
+
 ## Conclusion
 
 Puma is interesting technology. Compared to the open source version of Phusion Passenger, there are both advantages and disadvantages. Compared to the Enterprise version of Phusion Passenger, we believe Phusion Passenger Enterprise has the upper hand, with the exception of the dynamic thread pool.
