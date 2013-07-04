@@ -2,7 +2,7 @@ Puma is an open source multi-threaded application server for Ruby, written by Ev
 
 ## License and price
 
-Puma is completely open source and free. Phusion Passenger is also open source and free, but there is a commercial (paid) version - [Phusion Passenger Enterprise](https://www.phusionpassenger.com/enterprise) - which provides more features as well as commercial support.
+Puma is completely open source and free. Phusion Passenger is also open source and free, but there is a commercial (paid) version - [Phusion Passenger Enterprise](https://www.phusionpassenger.com/enterprise) - which provides more features as well as commercial support. Selling Phusion Passenger Enterprise is our means to sponsor the continued development of both the open source and the Enterprise version.
 
 ## Concurrency
 
