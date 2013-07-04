@@ -93,8 +93,8 @@ Memory usage should be viewed in three parts:
 </tr>
 <tr>
   <td><b>Base[2]</b></td>
-  <td>20 MB per app</td>
-  <td colspan="2">3.6 MB once[3], plus 15 MB per app</td>
+  <td>20 MB per process</td>
+  <td colspan="2">3.6 MB once[3], plus 15 MB per process</td>
 </tr>
 <tr>
   <td><b>App-specific[2]</b></td>
