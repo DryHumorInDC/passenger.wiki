@@ -10,11 +10,13 @@ Puma is multithreaded-only. The open source variant of Phusion Passenger is mult
 
 Multithreading allows less memory usage and provides higher concurrency than multi-process single-threading. Multithreading is especially suitable for applications that require high I/O concurrency, e.g. applications that perform a lot of HTTP API calls or otherwise block on I/O, or applications which serve WebSockets.
 
-Both Puma and Phusion Passenger Enterprise can be hybrid multi-process multi-threaded. That is, running multiple multithreaded processes. Hybrid mode allows Ruby and Python, which despite having a Global Interpreter Lock, to fully utilize all CPU cores. In Puma, the hybrid mode is called "clustered".
+Both Puma and Phusion Passenger Enterprise can be hybrid multi-process multi-threaded. That is, running multiple multithreaded processes. Hybrid mode allows Ruby and Python, which despite having a Global Interpreter Lock, to fully utilize all CPU cores.[1] In Puma, the hybrid mode is called "clustered".
 
 Where Puma and Phusion Passenger Enterprise differ is the threading model. Puma has a dynamic thread pool. Phusion Passenger Enterprise's thread pool is optimized for performance, and is therefore static. It was decided early in the implementation process that managing threads dynamically, especially in Ruby, involves too much overhead and makes the code more complicated. However in some situations you may find a dynamic thread pool more suitable.
 
 On the other hand, Phusion Passenger Enterprise has a dynamic process pool that can be changed on-the-fly, while Puma in clustering mode has a static process pool.
+
+[1] Only the case on MRI, not on JRuby and Rubinius. JRuby and Rubinius fully support multi-core threads in a single process.
 
 ## Management tools
 
@@ -117,6 +119,8 @@ An aspect that may further affect memory usage is whether the app server support
 
 With copy-on-write virtual memory enabled, memory usage is reduced by about 33% if there are at least two processes.
 
+In Puma, utilizing copy-on-write requires setting the preload_app option, available since Puma 2.2.2. In Phusion Passenger, this requires `passenger_spawn_method smart` (the default), available since version 1.0.
+
 ## Debugging and inspection
 
 The open source version provides tools for debugging stuck applications by displaying all threads' backtraces, while Puma does not appear to have such functionality. Phusion Passenger Enterprise provides a live IRB console that you can attach to any live, running process for inspection. It also provides ruby-debug integration that you can use even in multi-process mode. In Puma, the debugger is only available in non-clustered mode.
@@ -139,11 +143,17 @@ Phusion Passenger, both the open source and Enterprise variant, provides out-of-
 
 Puma has no support for out-of-band garbage collection.
 
-## Language support
+## Documentation and support
+
+TODO: write this section
+
+## Language and runtime support
 
 Phusion Passenger is a polyglot, multi-application server. It supports [Python](http://www.modrails.com/documentation/Users%20guide%20Apache.html#_deploying_a_wsgi_python_application) and [[Node.js]]. Puma is Ruby-only.
 
 Both Puma and Phusion Passenger support JRuby and Rubinius.
+
+Puma supports Windows, but Phusion Passenger does not. Phusion Passenger requires a Unix OS.
 
 ## Conclusion
 
