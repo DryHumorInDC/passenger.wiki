@@ -26,6 +26,7 @@ About Phusion Passenger:
  * Website: https://www.phusionpassenger.com/
  * Documentation: https://www.phusionpassenger.com/support
  * Support resources: https://www.phusionpassenger.com/support
+ * Github (open source version, without Node.js support): https://github.com/FooBarWidget/passenger
 
 ## Caveats and limitations
 
@@ -59,13 +60,14 @@ The `tmp` directory can be used by the application, but is also used by Phusion 
 
 After [buying](https://www.phusionpassenger.com/download) Phusion Passenger Enterprise and gaining access to the [Customer Area](https://www.phusionpassenger.com/orders), you will be provided with a manual that contains detailed installation instructions. But here's a quickstart:
 
- 1. Download the tarball, e.g. `passenger-enterprise-server-4.0.6.tar.gz`.
- 2. Extract the tarball:
+ 1. Install Ruby and Rake (`sudo apt-get install ruby rake`). Phusion Passenger uses Ruby for its build system, and for some administration tools. Other than that, it does not use Ruby during operation, because its core is written in C++. It does not matter which version of Ruby you install, Phusion Passenger is compatible with all of them.
+ 2. Download the tarball, e.g. `passenger-enterprise-server-4.0.6.tar.gz`.
+ 3. Extract the tarball:
 
         cd /opt
         sudo tar xzvf passenger-enterprise-server-4.0.6.tar.gz
 
- 3. Run the installer located in `bin`. Run one of these, depending on whether you want Apache or Nginx:
+ 4. Run the installer located in `bin`. Run one of these, depending on whether you want Apache or Nginx:
 
         sudo ./passenger-enterprise-server-4.0.6/bin/passenger-install-apache2-module
         # -OR-
