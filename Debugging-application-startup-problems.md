@@ -37,8 +37,30 @@ It is however safe to write data to stdout as long as the data does not begin wi
 
 **Solution for this problem:** ensure that your application and your bash startup files never redirect stdout to a file, or otherwise modify that file descriptor.
 
-To test whether your something along the spawning chain messed with stdout, add a simple print command to the beginning of startup file. If stdout is intact, then Phusion Passenger will redirect that message to the web server error log, which you will see immediately.
+To test whether your something along the spawning chain messed with stdout, add some simple code to the beginning of your startup file which performs two things:
 
- * Ruby (config.ru): `puts "Loading config.ru!"`
- * Python (passenger_wsgi.py): `print("Loading passenger_wsgi.py!")`
- * Node.js (passenger_node.js): `require("sys").puts("Loading passenger_node.js!");`
+ * It prints a message to stdout.
+ * It creates a file.
+
+Then try to start the application through Phusion Passenger, and verify:
+
+ * whether he file exists.
+ * whether the message appears in your web server error log (Phusion Passenger redirects all application output to that log).
+
+If the file exists, then apparently your application *did* start up, but something messed with stdout.
+
+### Early termination in bash
+
+Some bash startup files contain code that cause bash to terminate if there is no TTY. Phusion Passenger always spawns applications without a TTY. A typical example of such a code is:
+
+    if ! tty -s; then exit; fi
+
+**Solution for this problem:** remove such code from your bash startup files.
+
+To test whether your bash startup files are the culprit, add a line to the end of your bashrc that creates a file, then try to start your application through Phusion Passenger. If the file does not exist, then apparently some earlier code in the bash startup files caused bash to exit.
+
+### Application startup freeze
+
+The application itself may freeze during startup for any reason. It might be loading a huge file that takes forever, it might be frozen while trying to access an NFS share that is down, it might be trying to download a file from S3 during network problems.
+
+**Solution for this problem:** isolate the offending code in your application. The code may be in a library. The easiest strategy is to put print statements in multiple places in the code, and check which print messages appear in the web server error log (where Phusion Passenger redirects all application output to). If you do not see certain print output, then you know something has gone wrong between the last print statement and the current one. Keep adding print statements until you've isolated the offending part.
