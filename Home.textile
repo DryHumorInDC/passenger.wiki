@@ -3,4 +3,5 @@ Welcome to the Phusion Passenger wiki!
 Pages:
 * [[Puma vs Phusion Passenger]]
 * [[Node.js]]
+* [[Debugging application startup problems]]
 * [[Misc FAQs]]
