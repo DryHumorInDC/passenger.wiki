@@ -116,6 +116,12 @@ Memory usage should be viewed in three parts:
 </tr>
 </table>
 
+This chart displays the difference in memory usage as the number of cluster processes grow. Phusion Passenger open source and Enterprise are consolidated as a single entry because their memory usage w.r.t. growing number of processes are identical. Note that [2] still applies.
+
+<img src="http://blog.phusion.nl/wp-content/uploads/2013/07/puma_vs_passenger_memory_usage.png" alt="Chart: Puma vs Phusion Passenger memory usage">
+
+The above chart does *not* display memory usage as a function of the number of threads. Such a chart would be boring: the memory usage would be almost a flat line when compared to memory usage as a function of the number of processes.
+
 Conclusion:
 
  * On CPU-bound fast-running workloads, in which Puma's multithreading provides no advantages, Phusion Passenger uses less memory than Puma.
