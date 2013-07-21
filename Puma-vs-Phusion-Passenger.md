@@ -1,4 +1,4 @@
-Puma is an open source multi-threaded application server for Ruby, written by Evan Phoenix and based on Mongrel. We at Phusion often get questions about how Puma differs from Phusion Passenger. This article lists some differences.
+Puma is an open source multi-threaded application server for Ruby, written by Evan Phoenix and based on Mongrel. [We at Phusion](http://www.phusion.nl/) often get questions about how Puma differs from [the Phusion Passenger Ruby web server](https://www.phusionpassenger.com/). This article lists some differences.
 
 ### Regarding objectivity and accuracy
 
