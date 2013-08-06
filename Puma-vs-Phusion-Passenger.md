@@ -28,7 +28,7 @@ On the other hand, Phusion Passenger Enterprise has a dynamic process pool that 
 
 ## Management tools
 
-Puma provides a control server which allows you to stop or restart Puma and to query its status. However, it appears to be rather minimalistic (it only displays the size of the backlog and the number of running requests), and doesn't appear to be a first-class citizen. For example, the control server [does not work in clustered mode](https://github.com/puma/puma/issues/293?source=c).
+Puma provides a control server which allows you to stop or restart Puma and to query its status. However, it appears to be rather minimalistic (it only displays the size of the backlog and the number of running requests), and doesn't appear to be a first-class citizen. For example, the control server [does not work in clustered mode](https://github.com/puma/puma/issues/293?source=c). <-- That issue is now marked as fixed and supported since 2.3.0.
 
 Phusion Passenger, both the open source and Enterprise variants, have management tools that provide much more insight. Phusion Passenger allows you to stop, restart and to query its status through command line tools like `passenger-status`, `passenger-config`, `passenger-memory-stats`. These tools are regular command line tools, and their access can be controlled through `sudo`, which is a very Unix way of doing things.  These tools display everything Puma's status server displays, plus the exact requests that are currently running, how long they've been running, the application's CPU and memory usage, etc.
 
