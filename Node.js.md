@@ -62,7 +62,7 @@ The `tmp` directory can be used by the application, but is also used by Phusion 
 
 After [buying](https://www.phusionpassenger.com/download) Phusion Passenger Enterprise and gaining access to the [Customer Area](https://www.phusionpassenger.com/orders), you will be provided with a manual that contains detailed installation instructions. But here's a quickstart:
 
- 1. Install Ruby and Rake (`sudo apt-get install ruby rake`). Phusion Passenger uses Ruby for its build system, and for some administration tools. Other than that, it does not use Ruby during operation, because its core is written in C++. [You can learn more about this in the Phusion Passenger manual.](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#relationship_with_ruby) It does not matter which version of Ruby you install, Phusion Passenger is compatible with all of them.
+ 1. Install Ruby and Rake (`sudo apt-get install ruby rake`). Phusion Passenger uses Ruby for its build system, and for some administration tools. Other than that, it does not use Ruby during operation, because its core is written in C++. The Phusion Passenger manual [explains the nature of the Ruby dependency in detail.](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#relationship_with_ruby) It does not matter which version of Ruby you install, Phusion Passenger is compatible with all of them.
  2. Download the tarball, e.g. `passenger-enterprise-server-4.0.6.tar.gz`.
  3. Extract the tarball:
 
