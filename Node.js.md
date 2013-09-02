@@ -1,4 +1,4 @@
-[Phusion Passenger](https://www.phusionpassenger.com) is an open source and commercial polyglot (multi-language) application server which integrates directly into Apache or Nginx. Since version 4.0.0, it has gained support for Node.js. By hosting Node.js on Phusion Passenger, the user gains the following advantages:
+[Phusion Passenger](https://www.phusionpassenger.com) is an open source and commercial polyglot (multi-language) application server which integrates directly into Apache or Nginx. Since version 4.0.15, it has gained support for Node.js. By hosting Node.js on Phusion Passenger, the user gains the following advantages:
 
  * **Multitenancy**<br>
    Run multiple Node.js applications on a single server easily and without hassle.
