@@ -1,4 +1,4 @@
-[Phusion Passenger](https://www.phusionpassenger.com) is an open source and commercial polyglot (multi-language) application server which integrates directly into Apache or Nginx. Since version 4.0.0, it has gained support for Node.js. Support for running Node.js applications exists in the [Enterprise variant](https://www.phusionpassenger.com/enterprise) only. By hosting Node.js on Phusion Passenger Enterprise, the user gains the following advantages:
+[Phusion Passenger](https://www.phusionpassenger.com) is an open source and commercial polyglot (multi-language) application server which integrates directly into Apache or Nginx. Since version 4.0.0, it has gained support for Node.js. By hosting Node.js on Phusion Passenger, the user gains the following advantages:
 
  * **Multitenancy**<br>
    Run multiple Node.js applications on a single server easily and without hassle.
@@ -11,13 +11,13 @@
  * **Load balancing**<br>
    Phusion Passenger automatically load balances traffic across Node.js process. The load balancing mechanism utilizes a smart "first-available" selection algorithm to avoid problems caused by slow requests.
  * **Resource control**<br>
-   Phusion Passenger monitors the resource usage of Node.js processes and can automatically shut them down upon using too much memory. The shutdown is graceful and avoids abrupt disconnections on existing clients: Phusion Passenger stops routing requests to that Node.js process, and shuts it down only after it's done processing all its existing requests. To avoid the pitfalls of measuring the VM size and the RSS, Phusion Passenger measures memory as accurately as possible by utilizing advanced Unix operating system metrics, such as the Proportional Set Size (PSS), and takes shared memory and swap usage into account.
+   Phusion Passenger monitors the resource usage of Node.js processes and can automatically shut them down upon using too much memory. The shutdown is graceful and avoids abrupt disconnections on existing clients: Phusion Passenger stops routing requests to that Node.js process, and shuts it down only after it's done processing all its existing requests. To avoid the pitfalls of measuring the VM size and the RSS, Phusion Passenger measures memory as accurately as possible by utilizing advanced Unix operating system metrics, such as the Proportional Set Size (PSS), and takes shared memory and swap usage into account. _Available in the Enterprise (paid) version only._
  * **I/O security**<br>
    Node.js is automatically put behind a buffering web server, such as Apache or Nginx, which preprocesses and postprocesses HTTP requests and responses. This protects the Node.js app against slow-client attacks such as Slowloris. It also provides a secure environment which sanitizes HTTP headers, to protect against vulnerabilities in the app's HTTP parser.
  * **System security**<br>
    Node.js processes are automatically started as the user which owns the app. This allows the OS to separate their privileges, so that a vulnerability in one app does not affect another.
  * **Rolling restarts**<br>
-   When deploying a new version of your Node.js app, it can be rolling restarted. The app is restarted in the background, allowing existing app processes to handle current traffic. Then, when the app is done restarting, the old processes are atomically replaced with the newly restarted processes, without disrupting any client connections.
+   When deploying a new version of your Node.js app, it can be rolling restarted. The app is restarted in the background, allowing existing app processes to handle current traffic. Then, when the app is done restarting, the old processes are atomically replaced with the newly restarted processes, without disrupting any client connections. _Available in the Enterprise (paid) version only._
  * **Static file acceleration**<br>
    Static files are directly served by the web server (Apache/Nginx), not by Node.js. This offloads the Node.js application from handling those things.
  * **System integration and less moving parts**<br>
@@ -58,28 +58,29 @@ The `public` directory contains static files. All files in this directory are au
 
 The `tmp` directory can be used by the application, but is also used by Phusion Passenger for restarting the application. By touching the file `tmp/restart.txt`, Phusion Passenger will restart the application on the next request. This seemingly strange mechanism comes from the fact that Phusion Passenger is designed to be friendly to shared hosters which only provide FTP access and no SSH access.
 
-## Installing Phusion Passenger Enterprise
+## Installing Phusion Passenger
 
-After [buying](https://www.phusionpassenger.com/download) Phusion Passenger Enterprise and gaining access to the [Customer Area](https://www.phusionpassenger.com/orders), you will be provided with a manual that contains detailed installation instructions. But here's a quickstart:
+[Download](https://www.phusionpassenger.com/download) the Phusion Passenger tarball.
+The Phusion Passenger manual ([Apache version](http://www.modrails.com/documentation/Users%20guide%20Apache.html), [Nginx version](http://www.modrails.com/documentation/Users%20guide%20Nginx.html)) contains detailed installation instructions. But here's a quickstart:
 
  1. Install Ruby and Rake (`sudo apt-get install ruby rake`). Phusion Passenger uses Ruby for its build system, and for some administration tools. Other than that, it does not use Ruby during operation, because its core is written in C++. The Phusion Passenger manual [explains the nature of the Ruby dependency in detail.](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#relationship_with_ruby) It does not matter which version of Ruby you install, Phusion Passenger is compatible with all of them.
- 2. Download the tarball, e.g. `passenger-enterprise-server-4.0.6.tar.gz`.
+ 2. [Download the tarball](https://www.phusionpassenger.com/download), e.g. `passenger-4.0.14.tar.gz`. The link to the tarball is at the bottom of the page.
  3. Extract the tarball:
 
         cd /opt
-        sudo tar xzvf passenger-enterprise-server-4.0.6.tar.gz
+        sudo tar xzvf passenger-4.0.14.tar.gz
 
  4. Run the installer located in `bin`. Run one of these, depending on whether you want Apache or Nginx:
 
-        sudo ./passenger-enterprise-server-4.0.6/bin/passenger-install-apache2-module
+        sudo ./passenger-4.0.14/bin/passenger-install-apache2-module
         # -OR-
-        sudo ./passenger-enterprise-server-4.0.6/bin/passenger-install-nginx-module
+        sudo ./passenger-server-4.0.14/bin/passenger-install-nginx-module
 
     Note when using Nginx: because Nginx does not support loadable modules like Apache does, it must be recompiled with Phusion Passenger support. Sorry, there's nothing we can do about it. But the installer tries to make the compilation process easy.
 
 That is all. If anything goes wrong, the installer will advise you. If everything's okay, then congratulations, you are ready to deploy your first Node.js app on Phusion Passenger!
 
-It should be noted that you should leave the /opt/passenger-enterprise-server-xxx directory where it is. Phusion Passenger still uses files in that directory.
+It should be noted that you should leave the /opt/passenger-xxx directory where it is. Phusion Passenger still uses files in that directory.
 
 ## Deploying a Node.js app on Phusion Passenger
 
