@@ -72,9 +72,9 @@ The Phusion Passenger manual ([Apache version](http://www.modrails.com/documenta
 
  4. Run the installer located in `bin`. Run one of these, depending on whether you want Apache or Nginx:
 
-        sudo ./passenger-4.0.15/bin/passenger-install-apache2-module
-        # -OR-
         sudo ./passenger-server-4.0.15/bin/passenger-install-nginx-module
+        # -OR-
+        sudo ./passenger-4.0.15/bin/passenger-install-apache2-module
 
     Note when using Nginx: because Nginx does not support loadable modules like Apache does, it must be recompiled with Phusion Passenger support. Sorry, there's nothing we can do about it. But the installer tries to make the compilation process easy.
 
@@ -84,7 +84,7 @@ It should be noted that you should leave the /opt/passenger-xxx directory where 
 
 ## Deploying a Node.js app on Phusion Passenger
 
-Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
+Phusion Passenger is an Nginx or Apache module, so it is automatically started along with the web server. Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
 
 Note that the document root must point to the **public** directory of the app! Suppose the app is located in `/webapps/foo`, then:
 
