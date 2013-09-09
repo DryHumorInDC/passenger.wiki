@@ -34,10 +34,6 @@ About Phusion Passenger:
 
 Phusion Passenger's support for Node.js is limited to HTTP and WebSockets. Arbitrary TCP services are not fully supported, but see "Arbitrary TCP services" to learn how to make that work. Support for WebSockets requires Nginx >= 1.4.0. At present, it is unknown whether WebSockets work when using Apache.
 
-The request time limiting feature ([passenger_max_request_time](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#PassengerMaxRequestTime)) is also not supported. At present, this feature is only supported on Ruby.
-
-Phusion Passenger Standalone - the mode of Phusion Passenger which works without an external web server - does not yet support Node.js. Node.js support is limited to the Apache and Nginx modes.
-
 ## Structure
 
 A Node.js app in Phusion Passenger must follow this structure.
