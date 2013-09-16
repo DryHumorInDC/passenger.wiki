@@ -64,3 +64,12 @@ To test whether your bash startup files are the culprit, add a line to the end o
 The application itself may freeze during startup for any reason. It might be loading a huge file that takes forever, it might be frozen while trying to access an NFS share that is down, it might be trying to download a file from S3 during network problems, or it might have an infinitely looping algorithm somewhere.
 
 **Solution for this problem:** isolate the offending code in your application. The code may be in a library. The easiest strategy is to put print statements in multiple places in the code, and check which print messages appear in the web server error log (where Phusion Passenger redirects all application output to). If you do not see certain print output, then you know something has gone wrong between the last print statement and the current one. Keep adding print statements until you've isolated the offending part.
+
+### Server too busy
+
+It could also be that your server is so busy doing something (either CPU-wise or disk-wise) that it fails to start an application process within a reasonable amount of time. The default startup limit is 90 seconds. You can change this timeout with one of the following configuration options:
+
+ * Apache: `PassengerStartTimeout <SECONDS>`
+ * Nginx: `passenger_start_timeout <SECONDS>`
+
+These configuration options have been introduced in version 4.0.15.
