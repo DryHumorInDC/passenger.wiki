@@ -55,9 +55,13 @@ Some bash startup files contain code that cause bash to terminate if there is no
 
     if ! tty -s; then exit; fi
 
-**Solution for this problem:** remove such code from your bash startup files.
+**Solution 1 for this problem:** remove such code from your bash startup files.
 
 To test whether your bash startup files are the culprit, add a line to the end of your bashrc that creates a file, then try to start your application through Phusion Passenger. If the file does not exist, then apparently some earlier code in the bash startup files caused bash to exit.
+
+**Solution 2 for this problem:** disable the loading of bashrc.
+
+Since version 4.0.20, you can set `PassengerLoadShellEnvvars off` (Apache) or `passenger_load_shell_envvars off` (Nginx) to disable the loading of bashrc.
 
 ### Application startup freeze
 
