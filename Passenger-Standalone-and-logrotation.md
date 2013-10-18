@@ -1,0 +1,30 @@
+This article describes how to rotate Passenger Standalone's logs using a simple pipe tool. The idea is that Phusion Passenger logs to a named pipe, and then another tools forwards the data to a rotated log file.
+
+## Initial setup
+
+Save the following script as `/usr/local/bin/pipetool`: https://gist.github.com/FooBarWidget/7047475
+
+Give it executable permissions:
+
+    sudo chmod +x /usr/local/bin/pipetool
+
+Create a FIFO (named pipe) somewhere on the filesystem:
+
+    mkfifo $HOME/passenger.pipe
+
+Run the pipetool on this pipe, and have it forward data to a log file:
+
+    nohup pipetool $HOME/passenger.log < $HOME/passenger.pipe &
+
+## Using Phusion Passenger
+
+Run Phusion Passenger Standalone with the pipe as log file:
+
+    passenger start --log-file $HOME/passenger.pipe
+
+## Rotating logs
+
+You can now rotate logs by renaming `$HOME/passenger.log`, then sending SIGHUP to the pipetool, which tells it to reopen the log file. For example:
+
+    mv $HOME/passenger.log $HOME/passenger.log.1
+    killall -HUP pipetool
