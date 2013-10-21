@@ -1,4 +1,4 @@
-**!! NOTE: This page only applies to RVM users. If you are using RVM, then please ignore this page.**
+**!! NOTE: This page only applies to RVM users. If you are not using RVM, then please ignore this page.**
 
 When running your app under Phusion Passenger, are you getting an error that looks like this?
 
