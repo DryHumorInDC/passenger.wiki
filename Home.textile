@@ -4,4 +4,4 @@ Pages:
 * [[Puma vs Phusion Passenger]]
 * [[Node.js]]
 * [[Debugging application startup problems]]
-* [[Misc FAQs]]
+* [[Resetting RVM gemsets]]
