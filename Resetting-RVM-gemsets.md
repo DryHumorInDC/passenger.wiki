@@ -39,4 +39,4 @@ If you installed Phusion Passenger using RubyGems, then you need to reinstall th
  * [Nginx mode installation instructions](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#rubygems_generic_install)
  * [Standalone mode installation instructions](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#installation)
 
-When you're done, try starting your application again. It should now work. If it doesn't, please [use one of our support resources](https://www.phusionpassenger.com/).
+When you're done, try starting your application again. It should now work. If it doesn't, please [use one of our support resources](https://www.phusionpassenger.com/support).
