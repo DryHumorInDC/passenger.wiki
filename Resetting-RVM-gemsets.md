@@ -33,7 +33,7 @@ Now go to your app, and reinstall your gem bundles:
     $ cd /path-to-your-app
     $ bundle install
 
-If you installed Phusion Passenger using RubyGems, then you need to reinstall that as well:
+If you installed Phusion Passenger using RubyGems, then you need to reinstall Phusion Passenger as well:
 
  * [Apache installation instructions](http://www.modrails.com/documentation/Users%20guide%20Apache.html#rubygems_generic_install)
  * [Nginx mode installation instructions](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#rubygems_generic_install)
