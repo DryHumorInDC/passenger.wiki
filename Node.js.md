@@ -24,7 +24,7 @@ About Phusion Passenger:
  * Website: https://www.phusionpassenger.com/
  * Documentation: https://www.phusionpassenger.com/support
  * Support resources: https://www.phusionpassenger.com/support
- * Github (open source version, without Node.js support): https://github.com/phusion/passenger
+ * Github (open source version): https://github.com/phusion/passenger
 
 ## Caveats and limitations
 
