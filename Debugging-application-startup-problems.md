@@ -1,9 +1,9 @@
 Sometimes an application refuses to startup. When this happens, Phusion Passenger reports one of these messages:
 
-    An error occurred while starting up the preloader. It did not signal successful startup back to Phusion Passenger.
+    An error occurred while starting up the preloader. It exited before signalling successful startup back to Phusion Passenger.
     An error occurred while starting up the preloader: it did not write a startup response in time.
     An error occurred while starting the web application: it did not write a handshake message in time.
-    An error occurred while starting the web application. It did not signal successful startup back to Phusion Passenger.
+    An error occurred while starting the web application. It exited before signalling successful startup back to Phusion Passenger.
 
 Phusion Passenger reports this error if the application did not finish initializing within a time limit, or if it exited without sending Phusion Passenger a message that says "I've initialized successfully!".
 
