@@ -91,7 +91,7 @@ Open another terminal, and make a request to your app:
     $ curl http://rack.test:3000/
     hello world!
 
-**What just happened?**
+### What just happened?
 
  * You created a Node.js application directory structure in the format Phusion Passenger expects it.
  * `app.js` is the entry point to your application.
@@ -103,9 +103,15 @@ This works by hooking into the first `http.Server` object in your app that calls
 
 When run in Phusion Passenger, the port number that you pass to `listen()` is irrelevant and has no effect. Instead of 3000 we could just as easily have written 4000. The fact that Phusion Passenger Standalone runs on port 3000 by default is not related to what you pass you `listen()`.
 
+This means that most Node.js applications will work out of the box on Phusion Passenger, even if they are already configured to run on a specific port.
+
+### Configuring
+
+There are many customization options. Run `passenger start --help` for more information.
+
 ## Deploying on Nginx or Apache
 
-Phusion Passenger is an Nginx or Apache module, so it is automatically started along with the web server. Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
+Phusion Passenger also has an Nginx integration mode and an Apache integration mode. In these modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server. Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
 
 Note that the document root must point to the **public** directory of the app! Suppose the app is located in `/webapps/foo`, then:
 
@@ -128,46 +134,7 @@ If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/ho
 
 There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to the Phusion Passenger manuals: [Apache](http://www.modrails.com/documentation/Users%20guide%20Apache.html), [Nginx](http://www.modrails.com/documentation/Users%20guide%20Nginx.html).
 
-## Application API
-
-**!! UPDATE October 23 2013: since version 4.0.21, it is no longer necessary to utilize the Phusion Passenger API. Almost all apps that utilize the Node.js http.Server API will work out-of-the-box, and that includes almost all Connect, Express and Socket.io apps. The application file has also been renamed from "passenger_node.js" to "app.js" in order to better follow community conventions. We will update the documentation soon.**
-
-Node.js applications must utilize the Phusion Passenger API. Normally in a Node.js app, the application creates a server socket on a specific port. In Phusion Passenger this control is inverted: Phusion Passenger creates a server socket, and the application should receive requests from that socket. Here's an example of a `passenger_node.js`:
-
-```
-PhusionPassenger.on('request', function(headers, socket) {
-    var data =
-        "Status: 200\r\n" +
-        "Content-Type: text/html\r\n" +
-        "\r\n" +
-        "<h1>Hello Node.js in Passenger</h1>\n";
-    for (var i = 0; i < headers.keys.length; i++) {
-        var key = headers.keys[i];
-        data += key + " = " + headers[key] + "<br>\n";
-    }
-    socket.write(new Buffer(data));
-    socket.destroySoon();
-});
-```
-
-The object `PhusionPassenger`, which exists in the GLOBAL module and thus is available anywhere, is an EventEmitter which emits `request` events.
-
-An event comes with a `headers` argument which contains the request headers. **Request headers are in CGI format!** For example, an HTTP request like this:
-
-    GET / HTTP/1.1
-    Host: www.foo.com
-    X-Foo: bar
-
-results in CGI headers like this:
-
-    {
-        "REQUEST_METHOD": "GET",
-        "HTTP_HOST": "www.foo.com",
-        "HTTP_X_FOO": "bar",
-        ...
-    }
-
-You are supposed to write a normal HTTP response to the socket, and to close it when you are done. The HTTP response may or may not include a status line; Phusion Passenger does not care as long as you provide a `Status` header.
+## Caveats
 
 ### Don't mess with stdout or stderr
 
