@@ -37,14 +37,14 @@ A Node.js app in Phusion Passenger must follow this structure.
 ```
 application directory
   |
-  +-- passenger_node.js
+  +-- app.js
   |
   +-- public/
   |
   +-- tmp/
 ```
 
-`passenger_node.js` is the entry point of your application. Phusion Passenger starts your application by loading that file. It must register a request handler, as documented later.
+`app.js` is the entry point of your application. Phusion Passenger starts your application by loading that file. It must register a request handler, as documented later.
 
 The `public` directory contains static files. All files in this directory are automatically served by the web server. For example, if there's a file `public/foo.jpg`, then any requests to `/foo.jpg` will be handled by the web server, and never passed to the application.
 
@@ -52,33 +52,7 @@ The `tmp` directory can be used by the application, but is also used by Phusion 
 
 ## Installing Phusion Passenger
 
-### Debian and Ubuntu
-
-We provide an APT repository for Debian and Ubuntu. Please read [the Phusion Passenger manual](http://www.modrails.com/documentation/Users%20guide%20Apache.html#install_on_debian_ubuntu) for more information.
-
-### Other operating systems
-
-[Download](https://www.phusionpassenger.com/download) the Phusion Passenger tarball.
-The Phusion Passenger manual ([Apache version](http://www.modrails.com/documentation/Users%20guide%20Apache.html), [Nginx version](http://www.modrails.com/documentation/Users%20guide%20Nginx.html)) contains detailed installation instructions. But here's a quickstart:
-
- 1. Install Ruby and Rake (`sudo apt-get install ruby rake`). Phusion Passenger uses Ruby for its build system, and for some administration tools. Other than that, it does not use Ruby during operation, because its core is written in C++. The Phusion Passenger manual [explains the nature of the Ruby dependency in detail.](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#relationship_with_ruby) It does not matter which version of Ruby you install, Phusion Passenger is compatible with all of them.
- 2. [Download the tarball](https://www.phusionpassenger.com/download), e.g. `passenger-4.0.16.tar.gz`. The link to the tarball is at the bottom of the page.
- 3. Extract the tarball:
-
-        cd /opt
-        sudo tar xzvf passenger-4.0.16.tar.gz
-
- 4. Run the installer located in `bin`. Run one of these, depending on whether you want Apache or Nginx:
-
-        sudo ./passenger-server-4.0.16/bin/passenger-install-nginx-module
-        # -OR-
-        sudo ./passenger-4.0.16/bin/passenger-install-apache2-module
-
-    Note when using Nginx: because Nginx does not support loadable modules like Apache does, it must be recompiled with Phusion Passenger support. Sorry, there's nothing we can do about it. But the installer tries to make the compilation process easy.
-
-That is all. If anything goes wrong, the installer will advise you. If everything's okay, then congratulations, you are ready to deploy your first Node.js app on Phusion Passenger!
-
-It should be noted that you should leave the /opt/passenger-xxx directory where it is. Phusion Passenger still uses files in that directory.
+Visit [the Phusion Passenger download page](https://www.phusionpassenger.com/download#open_source). There are tailor-made, polished installation methods for OS X, Debian/Ubuntu, Heroku, etc. :)
 
 ## Deploying a Node.js app on Phusion Passenger
 
