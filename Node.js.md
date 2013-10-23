@@ -1,4 +1,4 @@
-[Phusion Passenger](https://www.phusionpassenger.com) is an open source polyglot (multi-language) application server which integrates directly into Apache or Nginx. Since version 4.0.16, it has gained support for Node.js. By hosting Node.js on Phusion Passenger, the user gains the following advantages:
+[Phusion Passenger](https://www.phusionpassenger.com) is an open source polyglot (multi-language) application server which integrates directly into Apache or Nginx. Since version 4.0.21, it has gained support for Node.js. By hosting Node.js on Phusion Passenger, the user gains the following advantages:
 
  * **Multitenancy**<br>
    Run multiple Node.js applications on a single server easily and without hassle.
@@ -167,7 +167,7 @@ Phusion Passenger began in early 2008 was originally made to serve Ruby web appl
 
 But from the start, it was designed not to be Ruby-only. It was a little-known fact that Phusion Passenger also supported Python (WSGI) as early as mid-2008. Although we never marketed Python support and although we've always called our Python support "experimental", hosting providers such as Dreamhost were already successfully using it in production for serving Django and other WSGI apps.
 
-In late 2012 we decided to raise Python support to a more official status, namely the beta status. At the same time, Node.js support was introduced. At the time of writing, we expect to be able to give Python a "fully supported" status at the next release (4.0.6). We're also moving forward with better and better Node.js support.
+In late 2012 we decided to raise Python support to a more official status, namely the beta status. At the same time, Node.js support was introduced. At the time of writing, we expect to be able to give Python a "fully supported" status at the next release. We're also moving forward with better and better Node.js support.
 
 ## Your feedback is valuable!
 
