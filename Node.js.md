@@ -132,7 +132,7 @@ Nginx:
 
 If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/hosts is configured to route to the web server in question), the request will be handled by your Node.js application.
 
-There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to the Phusion Passenger manuals: [Apache](http://www.modrails.com/documentation/Users%20guide%20Apache.html), [Nginx](http://www.modrails.com/documentation/Users%20guide%20Nginx.html).
+There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to [the Phusion Passenger manuals](http://www.modrails.com/documentation/Users%20guide.html).
 
 ## Caveats
 
