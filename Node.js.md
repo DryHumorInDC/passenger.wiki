@@ -54,7 +54,56 @@ The `tmp` directory can be used by the application, but is also used by Phusion 
 
 Visit [the Phusion Passenger download page](https://www.phusionpassenger.com/download#open_source). There are tailor-made, polished installation methods for OS X, Debian/Ubuntu, Heroku, etc. :)
 
-## Deploying a Node.js app on Phusion Passenger
+## Getting started
+
+Let's create a Node.js app directory structure:
+
+    mkdir passenger_node_test
+    mkdir passenger_node_test/public
+    mkdir passenger_node_test/tmp
+    cd passenger_node_test
+    nano app.js
+
+Enter the following code for app.js:
+
+    var http = require('http');
+    var server = http.createServer(function(req, res) {
+        res.writeHead(200, { 'Content-Type': 'text/plain' });
+        res.end("hello world!\n");
+    });
+    server.listen(3000);
+
+Now start your application inside Phusion Passenger's Standalone mode:
+
+    $ passenger start
+    =============== Phusion Passenger Standalone web server started ===============
+    PID file: /Users/phusion/passenger_node_test/passenger.3000.pid
+    Log file: /Users/phusion/passenger_node_test/passenger.3000.log
+    Environment: development
+    Accessible via: http://0.0.0.0:3000/
+    
+    You can stop Phusion Passenger Standalone by pressing Ctrl-C.
+    Problems? Check http://www.modrails.com/documentation/Users%20guide%20Standalone.html#troubleshooting
+    ===============================================================================
+
+Open another terminal, and make a request to your app:
+
+    $ curl http://rack.test:3000/
+    hello world!
+
+**What just happened?**
+
+ * You created a Node.js application directory structure in the format Phusion Passenger expects it.
+ * `app.js` is the entry point to your application.
+ * Instead of running `node app.js`, you ran `passenger start`. This command starts Phusion Passenger in its Standalone mode. The Standalone mode does not require Nginx or Apache.
+
+There is also some magic involved with regard to port binding. Normally, a Node.js app listens on a certain port. But when run in Phusion Passenger, this control is inversed: the user tells Phusion Passenger which port to listen on. Phusion Passenger makes the Node.js app listen on some port, and forwards requests to the app. This allows load balancing between multiple Node.js processes.
+
+This works by hooking into the first `http.Server` object in your app that calls `listen()`. That http.Server object will be selected as the server object to receive requests.
+
+When run in Phusion Passenger, the port number that you pass to `listen()` is irrelevant and has no effect. Instead of 3000 we could just as easily have written 4000. The fact that Phusion Passenger Standalone runs on port 3000 by default is not related to what you pass you `listen()`.
+
+## Deploying on Nginx or Apache
 
 Phusion Passenger is an Nginx or Apache module, so it is automatically started along with the web server. Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
 
