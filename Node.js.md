@@ -107,6 +107,8 @@ There are many configuration options that you can tweak. For example you can set
 
 ## Application API
 
+**!! UPDATE October 23 2013: since version 4.0.21, it is no longer necessary to utilize the Phusion Passenger API. Almost all apps that utilize the Node.js http.Server API will work out-of-the-box, and that includes almost all Connect, Express and Socket.io apps. The application file has also been renamed from "passenger_node.js" to "app.js" in order to better follow community conventions. We will update the documentation soon.**
+
 Node.js applications must utilize the Phusion Passenger API. Normally in a Node.js app, the application creates a server socket on a specific port. In Phusion Passenger this control is inverted: Phusion Passenger creates a server socket, and the application should receive requests from that socket. Here's an example of a `passenger_node.js`:
 
 ```
