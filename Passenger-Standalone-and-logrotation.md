@@ -28,3 +28,18 @@ You can now rotate logs by renaming `$HOME/passenger.log`, then sending SIGHUP t
 
     mv $HOME/passenger.log $HOME/passenger.log.1
     killall -HUP pipetool
+
+You can automate the renaming and sending SIGHUP by using the `logrotate` tool. [Learn more about logrotate here](http://www.thegeekstuff.com/2010/07/logrotate-examples/). Here's an example logrotate config file:
+
+    /home/app/passenger.log {
+        missingok
+        notifempty
+        compress
+        copytruncate
+        daily
+        rotate 8
+        create 0644 nobody nobody
+        postrotate
+               killall -HUP pipetool
+        endscript
+    }
