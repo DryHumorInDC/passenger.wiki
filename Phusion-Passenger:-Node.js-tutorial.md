@@ -21,7 +21,7 @@
     * [Maximum number of processes](#max_number_of_processes)
     * [Process supervision](#process_supervision)
     * [The characteristics of having multiple processes](#characteristics_multi_process)
-    * [Configuration](#configuration)
+    * [Further configuration](#further_configuration)
  4. [Deploying to production](#deploying_to_production)
     * [Deploying Standalone](#deploying_standalone)
     * [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
@@ -321,8 +321,8 @@ Another characteristic about processes is that, if one process crashes, others a
 
 This is why Passenger likes having multiple processes. If one process crashes, no problem, the other can (temporarily) take over while Passenger spawns a new one. This is also why Passenger itself is its own process: so that Node.js can't take down Passenger.
 
-<a name="configuration"></a>
-### Configuration
+<a name="further_configuration"></a>
+### Further configuration
 
 There are many more configuration options. Configuration depends on the integration mode. So far we've only covered the Standalone mode. You can learn more about configuring the Standalone mode in [the Passenger Standalone manual](http://www.modrails.com/documentation/Users%20guide%20Standalone.html).
 
