@@ -211,7 +211,9 @@ You can find the web server error log as follows:
  * On Apache, this is the file that is configured in the global (**not** per-vhost) `ErrorLog` directive, and on most systems the default is `/var/log/apache2/error.log`.
  * On Nginx, this is the file that is configured in the global `error_log` directive. The `error_log` directive may also appear in the `http` section, but beware: that one is *not* the global error log. The default filename is `$PREFIX/logs/error.log` on self-compiled Nginx installations, where `$PREFIX` is the prefix on which you configured Nginx. For example, if you configured Nginx with `--prefix=/opt/nginx`, then the default error log location is `/opt/nginx/logs/error.log`. If you installed Nginx with a native package (e.g. through APT or YUM) then the default filename is probably `/var/log/nginx/error.log`.
 
-Do you not see a useful message in the log file? Raise [PassengerLogLevel](http://www.modrails.com/documentation/Users%20guide%20Apache.html#PassengerLogLevel) or [passenger_log_level](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#PassengerLogLevel) to see more verbose messages. If things still don't work, try one of the [support resources](https://www.phusionpassenger.com/support).
+Do you not see a useful message in the log file? Raise [PassengerLogLevel](http://www.modrails.com/documentation/Users%20guide%20Apache.html#PassengerLogLevel) or [passenger_log_level](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#PassengerLogLevel) to see more verbose messages.
+
+If things still don't work, try consulting [the Troubleshooting section in the manual](http://modrails.com/documentation/Users%20guide.html#troubleshooting). Or you can consult one of the [support resources](https://www.phusionpassenger.com/support).
 
 <a name="conclusion"></a>
 ## 7. Conclusion
