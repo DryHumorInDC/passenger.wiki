@@ -323,8 +323,28 @@ There are many more configuration options. Configuration depends on the integrat
 
 The Nginx integration mode and the Apache integration mode, which we're going to cover later in this tutorial, are configured differently. They too have [their own manuals](http://www.modrails.com/documentation/Users%20guide.html) which cover configuration.
 
+<a name="deploying_to_production"></a>
+## 4. Deploying to production
+
+[As mentioned before](#multiple_integration_modes), Passenger has multiple integration modes. All of them are fit for production. So let's go over them.
+
+<a name="deploying_standalone"></a>
+### Deploying Standalone
+
+Deploying the Standalone mode is by far the easiest.
+
+ 1. [Install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server.
+ 2. Copy over your application to your server.
+ 3. Login to your server and change the working directory to your application.
+ 4. Run Passenger Standalone on port 80, and after binding to port 80, drop its privileges. Also tell it to daemonize into the background.
+
+        sudo passenger start --port 80 --user someusername --daemonize
+
+    Here, `someusername` should be the user that you want to run your application as. As a rule, never run your application as root. That is insecure!
+ 5. [Configure Passenger Standalone to start at boot.](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#starting_at_system_boot)
+
 <a name="deploying_on_nginx_or_apache"></a>
-## 3. Deploying on Nginx or Apache
+### Deploying on Nginx or Apache
 
 Phusion Passenger also has an Nginx integration mode and an Apache integration mode. In these modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server. Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
 
@@ -350,7 +370,7 @@ If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/ho
 There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to [the Phusion Passenger manuals](http://www.modrails.com/documentation/Users%20guide.html).
 
 <a name="caveats"></a>
-## 4. Caveats
+## 5. Caveats
 
 <a name="dont_mess_with_stdout_or_stderr"></a>
 ### Don't mess with stdout or stderr
@@ -358,7 +378,7 @@ There are many configuration options that you can tweak. For example you can set
 Phusion Passenger uses stdout and stderr to communicate with the application. It is safe for you to log messages to stdout and stderr, but don't do things like redirecting them to a file. Doing so will make Phusion Passenger think your app froze during startup, because it never receives a message back.
 
 <a name="management_and_inspection"></a>
-## 5. Management and inspection
+## 6. Management and inspection
 
 The `passenger-status` tool allows you to inspect Phusion Passenger and the currently application's state, such as what processes exist, how much memory and CPU they use, how many requests they've processed, etc. You've already been introduced to this tool in section [Understanding what happened](#understanding_what_happened).
 
@@ -369,7 +389,7 @@ But there is another tool: `passenger-memory-stats`. This tool allows you to ins
  * The metrics displayed by passenger-status are gathered by internal Phusion Passenger processes that run in the background. passenger-memory-stats displays information by querying `ps`. If the Phusion Passenger internal processes are malfunctioning, then passenger-memory-stats still works.
 
 <a name="troubleshooting"></a>
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 If something doesn't work properly then the first place to look at is the global web server error log. This is because Phusion Passenger's stdout and stderr, as well as the stdout/stderr of all spawned applications, are redirected to the error log. You may find the error reason there.
 
@@ -383,7 +403,7 @@ Do you not see a useful message in the log file? Raise [PassengerLogLevel](http:
 If things still don't work, try consulting [the Troubleshooting section in the manual](http://modrails.com/documentation/Users%20guide.html#troubleshooting). Or you can consult one of the [support resources](https://www.phusionpassenger.com/support).
 
 <a name="conclusion"></a>
-## 7. Conclusion
+## 8. Conclusion
 
 <a name="background"></a>
 ### Passenger's background: where did it come from?
