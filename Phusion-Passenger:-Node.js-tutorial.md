@@ -396,7 +396,9 @@ Phusion Passenger uses stdout and stderr to communicate with the application. It
 
 The `passenger-status` tool allows you to inspect Phusion Passenger and the currently application's state, such as what processes exist, how much memory and CPU they use, how many requests they've processed, etc. You've already been introduced to this tool in section [Understanding what happened](#understanding_what_happened).
 
-But there is another tool: `passenger-memory-stats`. This tool allows you to inspect the memory usage of all processes related to Phusion Passenger, including the web server, Phusion Passenger itself and the applications. The difference with passenger-status is:
+Passenger-status has another mode, one for showing what requests are active and by which process. Run `passenger-status --show=requests` to see all requests that are currently being handled.
+
+And there is another tool: `passenger-memory-stats`. This tool allows you to inspect the memory usage of all processes related to Phusion Passenger, including the web server, Phusion Passenger itself and the applications. The difference with passenger-status is:
 
  * passenger-status does not display the web server's memory usage.
  * passenger-status does not display the memory usage of internal Phusion Passenger processes.
