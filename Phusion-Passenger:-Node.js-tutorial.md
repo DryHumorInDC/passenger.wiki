@@ -9,6 +9,7 @@
  1. [Understanding Phusion Passenger](#understanding_passenger)
     * [Why use Node.js on Phusion Passenger?](#why)
     * [How does it work?](#how_does_it_work)
+    * [Multiple integration modes](#multiple_integration_modes)
  2. [Getting started](#getting_started)
     * [Installing](#installing)
     * [Prepare your app](#prepare_your_app)
@@ -71,11 +72,20 @@ Instead of using Node.js directly, you use Phusion Passenger, which in turn uses
 
 Under the hood, Phusion Passenger manages multiple Node.js processes and load balances traffic amongst them. If a process crashes, it is restarted. By using multiple processes, Passenger allows you to take advantage of multiple CPU cores (1 process can use 1 core), even though Node.js is single-threaded. As a user, you never have to deal with all the Node.js processes individually. You only deal with Passenger. This makes the system considerably easier to administer.
 
-Passenger and Nginx form an integrated whole. Likewise, you don't deal with Passenger and Nginx separately: you deal with both of them at the same time.
+Passenger and Nginx form an integrated whole. Likewise, you don't deal with Passenger and Nginx separately: you deal with both of them at the same time. You configure Passenger by editing the Nginx configuration file. You start and shutdown Passenger by starting and shutting down Nginx.
 
 Any requests that can be mapped to a static file on disk, will be handled immediately by Nginx, and the request never reaches Node.js. Nginx is highly optimized at serving static files, and does a much better job at it than Node.js. This offloads Node.js for only the most important requests, namely the dynamic ones.
 
 Some readers may immediately recognize that **Passenger is Unix**. This is a traditional Unix process supervision architecture. Passenger forwards requests to Node.js through high-performance Unix domain sockets.
+
+<a name="multiple_integration_modes"></a>
+### Multiple integration modes
+
+Note that "Nginx" in the previous diagram can be replaced by "Apache". This is because Passenger supports three modes:
+
+ * An Nginx integration mode, which works as previously described.
+ * An Apache integration mode, which is exactly like the Nginx integration mode, but with Apache.
+ * A Standalone mode. Whereas the Nginx integration mode requires you to install and configure Nginx, the Standalone mode works as a single standalone server. Under the hood it still uses Nginx and things still work like in the previous diagram, but all the complexity is encapsulated in a single command on the command line.
 
 <a name="getting_started" />
 ## 2. Getting started
