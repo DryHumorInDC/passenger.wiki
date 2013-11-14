@@ -1,0 +1,1 @@
+This page has been moved to: [Phusion Passenger Node.js tutorial](https://github.com/phusion/passenger/wiki/Phusion-Passenger---Node.js-tutorial)
