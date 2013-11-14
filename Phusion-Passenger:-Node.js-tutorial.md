@@ -286,6 +286,8 @@ So what does this mean for you?
  * It does not make sense to have more Node.js processes than the number of CPU cores.
  * If you spawn too many processes, your server may run out of memory, and processes will start becoming slow or start crashing. So keep an eye on your memory usage and decrease the number of processes if you notice that it's eating away your RAM.
 
+You might especially be interested in this article: [Tuning Phusion Passenger's concurrency settings](http://blog.phusion.nl/2013/03/12/tuning-phusion-passengers-concurrency-settings/).
+
 <a name="process_supervision"></a>
 ### Process supervision
 
