@@ -1,15 +1,25 @@
-[Phusion Passenger](https://www.phusionpassenger.com) is an open source polyglot (multi-language) application server which integrates directly into Apache or Nginx. Since version 4.0.21, it has gained support for Node.js. By hosting Node.js on Phusion Passenger, the user gains the following advantages:
+[Phusion Passenger](https://www.phusionpassenger.com) is an open source, polyglot (multi-language) application server. It takes a lot of complexity out of deploying Node.js, and adds powerful enterprise-grade features that are useful in production. It also makes it administering Node.js apps much easier. It has already done this for Ruby, Python and Meteor, and is being used by high-profile companies such as **Apple, Pixar, New York Times, AirBnB, Juniper** etc as well as [over 350.000 websites](http://trends.builtwith.com/Web-Server/Phusion-Passenger).
 
+Learn more: [Website](https://www.phusionpassenger.com/) | [Documentation](https://www.phusionpassenger.com/documentation_and_support) | [Support resources](https://www.phusionpassenger.com/documentation_and_support) | [Github](https://github.com/phusion/passenger) | [Twitter](https://twitter.com/phusion_nl) | [Blog](http://blog.phusion.nl/)
+
+<center><img src="http://blog.phusion.nl/wp-content/uploads/2012/07/Passenger_chair_256x256.jpg" width="196" height="196" alt="Phusion Passenger"></center>
+
+### Why use Node.js on Phusion Passenger?
+
+Here are some benefits that you will gain:
+
+ * **The power of Nginx**<br>
+   Phusion Passenger combines Node.js with the increasingly popular [Nginx web server](http://nginx.org/). By combining them, Nginx will offload Meteor from serving static assets. This also adds a buffering reverse proxy layer which provides I/O security and protects Meteor against invalid HTTP requests, slow clients, etc.
+
+   Nginx isn't the only thing supported though. Passenger also supports Apache, and can even run standalone without needing an existing web server.
  * **Multitenancy**<br>
    Run multiple Node.js applications on a single server easily and without hassle.
  * **Process management and supervision**<br>
    Node.js processes are automatically started, and automatically restarted when they crash.
  * **Statistics and insight**<br>
    Phusion Passenger provides tools for inspecting the applications' status, such what requests they're currently processing, how many requests they've processed.
- * **Scaling**<br>
-   Based on current traffic, Phusion Passenger can spawn more Node.js processes, or spin down some existing Node.js processes.
- * **Load balancing**<br>
-   Phusion Passenger automatically load balances traffic across Node.js process. The load balancing mechanism utilizes a smart "first-available" selection algorithm to avoid problems caused by slow requests.
+ * **Scaling and load balancing**<br>
+   Based on current traffic, Phusion Passenger can spawn more Node.js processes to handle the load, or spin down some existing Node.js processes to conserve resources. Phusion Passenger automatically load balances traffic across Node.js process. The load balancing mechanism utilizes a smart "first-available" selection algorithm to avoid problems caused by slow requests. Although Node.js is single-threaded, this approach allows you to utilize multiple CPU cores.
  * **I/O security**<br>
    Node.js is automatically put behind a buffering web server, such as Apache or Nginx, which preprocesses and postprocesses HTTP requests and responses. This protects the Node.js app against slow-client attacks such as Slowloris. It also provides a secure environment which sanitizes HTTP headers, to protect against vulnerabilities in the app's HTTP parser.
  * **System security**<br>
@@ -19,18 +29,23 @@
  * **System integration and less moving parts**<br>
    Phusion Passenger fully integrates Node.js with the web server (Apache/Nginx), so that in most cases the administrator only has to deal with the web server and with centralized Phusion Passenger management tools, instead of dealing with each app individually. Note that the integration we talk about here pertains to usability only. Under the hood, each Node.js application is still its own OS process, and does not run in the web server's address space.
 
-About Phusion Passenger:
+Phusion Passenger is quite small and fast, being written in optimized C++. It’s a lightweight tool which drastically reduces complexity in your production environments.
 
- * Website: https://www.phusionpassenger.com/
- * Documentation: https://www.phusionpassenger.com/documentation_and_support
- * Support resources: https://www.phusionpassenger.com/documentation_and_support
- * Github: https://github.com/phusion/passenger
+How’s this any different from putting Node.js behind an Nginx reverse proxy yourself?
 
-## Caveats and limitations
+ * Using Phusion Passenger is much easier. If you do it yourself, you’ll have to write reverse proxy rules, write init scripts, setup process supervision, etc and the result probably does not handle corner cases properly. Phusion Passenger takes care of all this for you and handles virtually all the corner cases. This reduces the number of moving parts and reduces complexity.
+ * Phusion Passenger integrates much deeper into Nginx than a straight reverse proxy does, and as such can leverage Nginx features much better. For example, the load balancing and response buffering in Phusion Passenger is much better than the one you get with manual reverse proxying.
+ * By using Nginx’s proxy module, it’s very hard to see what’s going on with the system right now. Are all connections ok? Are all processes ok? Phusion Passenger provides simple and powerful administration tools that can help you with that.
 
-Phusion Passenger's support for Node.js is limited to HTTP and WebSockets. Arbitrary TCP services are not fully supported, but see "Arbitrary TCP services" to learn how to make that work. Support for WebSockets requires Nginx >= 1.4.0. At present, it is unknown whether WebSockets work when using Apache.
+## Getting started
 
-## Structure
+### Installing
+
+Visit [the Phusion Passenger download page](https://www.phusionpassenger.com/download#open_source). There are tailor-made, polished installation methods for OS X, Debian/Ubuntu, Heroku, etc. :)
+
+Node.js support has been added in version 4.0.21, so make sure you get a version that is recent enough.
+
+### Prepare your app
 
 A Node.js app in Phusion Passenger must follow this structure.
 
@@ -50,13 +65,9 @@ The `public` directory contains static files. All files in this directory are au
 
 The `tmp` directory can be used by the application, but is also used by Phusion Passenger for restarting the application. By touching the file `tmp/restart.txt`, Phusion Passenger will restart the application on the next request. This seemingly strange mechanism comes from the fact that Phusion Passenger is designed to be friendly to shared hosters which only provide FTP access and no SSH access.
 
-## Installing Phusion Passenger
+### Example
 
-Visit [the Phusion Passenger download page](https://www.phusionpassenger.com/download#open_source). There are tailor-made, polished installation methods for OS X, Debian/Ubuntu, Heroku, etc. :)
-
-## Getting started
-
-Let's create a Node.js app directory structure:
+Let's create an example Node.js app directory structure:
 
     mkdir passenger_node_test
     mkdir passenger_node_test/public
