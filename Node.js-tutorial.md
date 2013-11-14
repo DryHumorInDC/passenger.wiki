@@ -2,6 +2,15 @@
 
 Learn more: [Website](https://www.phusionpassenger.com/) | [Documentation](https://www.phusionpassenger.com/documentation_and_support) | [Support resources](https://www.phusionpassenger.com/documentation_and_support) | [Github](https://github.com/phusion/passenger) | [Twitter](https://twitter.com/phusion_nl) | [Blog](http://blog.phusion.nl/)
 
+**Table of contents**
+
+ 1. [Getting started](#getting_started)
+   * [Installing](#installing)
+   * [Prepare your app](#prepare_your_app)
+   * [Example app](#example_app)
+   * [What just happened?](#what_just_happened)
+ 2. [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
+
 <center><img src="http://blog.phusion.nl/wp-content/uploads/2012/07/Passenger_chair_256x256.jpg" width="196" height="196" alt="Phusion Passenger"></center>
 
 ### Why use Node.js on Phusion Passenger?
@@ -26,8 +35,6 @@ Here are some benefits that you will gain:
    Node.js processes are automatically started as the user which owns the app. This allows the OS to separate their privileges, so that a vulnerability in one app does not affect another.
  * **Static file acceleration**<br>
    Static files are directly served by the web server (Apache/Nginx), not by Node.js. This offloads the Node.js application from handling those things.
- * **System integration and less moving parts**<br>
-   Phusion Passenger fully integrates Node.js with the web server (Apache/Nginx), so that in most cases the administrator only has to deal with the web server and with centralized Phusion Passenger management tools, instead of dealing with each app individually. Note that the integration we talk about here pertains to usability only. Under the hood, each Node.js application is still its own OS process, and does not run in the web server's address space.
 
 Phusion Passenger is quite small and fast, being written in optimized C++. It’s a lightweight tool which drastically reduces complexity in your production environments.
 
@@ -37,14 +44,17 @@ How’s this any different from putting Node.js behind an Nginx reverse proxy yo
  * Phusion Passenger integrates much deeper into Nginx than a straight reverse proxy does, and as such can leverage Nginx features much better. For example, the load balancing and response buffering in Phusion Passenger is much better than the one you get with manual reverse proxying.
  * By using Nginx’s proxy module, it’s very hard to see what’s going on with the system right now. Are all connections ok? Are all processes ok? Phusion Passenger provides simple and powerful administration tools that can help you with that.
 
+<a name="getting_started" />
 ## Getting started
 
+<a name="installing"></a>
 ### Installing
 
 Visit [the Phusion Passenger download page](https://www.phusionpassenger.com/download#open_source). There are tailor-made, polished installation methods for OS X, Debian/Ubuntu, Heroku, etc. :)
 
 Node.js support has been added in version 4.0.21, so make sure you get a version that is recent enough.
 
+<a name="prepare_your_app"></a>
 ### Prepare your app
 
 A Node.js app in Phusion Passenger must follow this structure.
@@ -65,7 +75,8 @@ The `public` directory contains static files. All files in this directory are au
 
 The `tmp` directory can be used by the application, but is also used by Phusion Passenger for restarting the application. By touching the file `tmp/restart.txt`, Phusion Passenger will restart the application on the next request. This seemingly strange mechanism comes from the fact that Phusion Passenger is designed to be friendly to shared hosters which only provide FTP access and no SSH access.
 
-### Example
+<a name="example_app"></a>
+### Example app
 
 Let's create an example Node.js app directory structure:
 
@@ -102,6 +113,7 @@ Open another terminal, and make a request to your app:
     $ curl http://rack.test:3000/
     hello world!
 
+<a name="what_just_happened"></a>
 ### What just happened?
 
  * You created a Node.js application directory structure in the format Phusion Passenger expects it.
