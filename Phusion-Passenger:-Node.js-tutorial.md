@@ -422,9 +422,9 @@ If things still don't work, try consulting [the Troubleshooting section in the m
 
 Phusion Passenger began in early 2008 was originally made to serve Ruby web applications. Since then, it has grown to be the most popular application server for Ruby. Unlike most Ruby application servers, both now and then, Phusion Passenger is designed to integrate with the web server, to take as much management work out of the administrator's hands, and generally to be "zero-maintenance".
 
-But from the start, it was designed not to be Ruby-only. It was a little-known fact that Phusion Passenger also supported Python (WSGI) as early as mid-2008. Although we never marketed Python support and although we've always called our Python support "experimental", hosting providers such as Dreamhost were already successfully using it in production for serving Django and other WSGI apps.
+But from the start, it was designed not to be Ruby-only. It was a little-known fact that Phusion Passenger also supported Python as early as mid-2008. Although we never marketed Python support and although we've always called our Python support "experimental", hosting providers such as Dreamhost were already successfully using it in production for serving Django and other Python apps.
 
-In late 2012 we decided to raise Python support to a more official status, namely the beta status. At the same time, Node.js support was introduced. At the time of writing, we expect to be able to give Python a "fully supported" status at the next release. We're also moving forward with better and better Node.js support.
+In late 2012 we decided to raise Python support to a more official status, namely the beta status. In 2013, Python support was made production-ready, and Node.js and Meteor support were introduced.
 
 <a name="further_reading"></a>
 ### Further reading
