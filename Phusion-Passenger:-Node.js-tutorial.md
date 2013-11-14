@@ -25,6 +25,8 @@
  4. [Deploying to production](#deploying_to_production)
     * [Deploying Standalone](#deploying_standalone)
     * [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
+    * [Configuring the Nginx/Apache integration mode](#configuring_nginx_apache_mode)
+    * [Automatic user switching](#automatic_user_switching)
     * [Should Passenger be used in development as well?](#should_use_passenger_in_development)
  5. [Caveats](#caveats)
     * [Don't mess with stdout or stderr](dont_mess_with_stdout_or_stderr)
@@ -374,7 +376,19 @@ Nginx:
 
 If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/hosts is configured to route to the web server in question), the request will be handled by your Node.js application.
 
-There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to [the Phusion Passenger manuals](http://www.modrails.com/documentation/Users%20guide.html).
+<a name="configuring_nginx_apache_mode"></a>
+### Configuring the Nginx/Apache integration mode
+
+While the Standalone mode is usually configured through command line options, the Nginx/Apache integration modes are configured through the Nginx/Apache configuration files. There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to [the Phusion Passenger manuals](http://www.modrails.com/documentation/Users%20guide.html).
+
+<a name="automatic_user_switching"></a>
+### Automatic user switching
+
+Nginx and Apache are usually configured to run as the `www` user. Does that mean your Node.js applications are also run as that user? The answer is no. Since Passenger was designed to be multitenant, we wouldn't want one Node.js application to be able to modify and mess with the files of another Node.js application on the same machine. So running all Node.js applications under the same user as the web server would open a huge security hole.
+
+Passenger has had a remedy for this problem since version 1.0, through the [Automatic User Switching](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#user_switching) feature. Simply put, your Node.js application is run as the owner of `app.js`, unless you configure it otherwise. Of course you still have to make sure that each of your applications is owned by another user.
+
+Note that Automatic User Switching is only supported in the Nginx and Apache integration modes, not in Standalone.
 
 <a name="should_use_passenger_in_development"></a>
 ### Should Passenger be used in development as well?
