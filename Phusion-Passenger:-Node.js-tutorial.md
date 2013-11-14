@@ -188,7 +188,7 @@ So here's a rundown of what happened earlier:
 
 There is also some magic involved with regard to port binding. Normally, a Node.js app binds a server socket on a certain port by calling `listen()` on an `http.Server` object. But when run in Phusion Passenger, this control is inversed:
 
- 1. The user tells Phusion Passenger which port to listen on (port 3000 is the default).
+ 1. The user tells Phusion Passenger which port to listen on (if not specified, port 3000 is chosen).
  2. Phusion Passenger makes the Node.js app listen on some other, randomly available port.
  3. Phusion Passenger forwards requests to Node.js. This is what allows Phusion Passenger to load balance between multiple Node.js processes.
 
