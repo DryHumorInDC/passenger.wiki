@@ -19,7 +19,7 @@
  3. [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
  4. [Caveats](#caveats)
     * [Don't mess with stdout or stderr](dont_mess_with_stdout_or_stderr)
- 5. [Management](#management)
+ 5. [Management and inspection](#management_and_inspection)
  6. [Troubleshooting](#troubleshooting)
  7. [Conclusion](#conclusion)
     * [Passenger's background: where did it come from?](#background)
@@ -29,7 +29,7 @@
 <a name="understanding_passenger"></a>
 ## 1. Understanding Passenger
 
-<center><img src="http://blog.phusion.nl/wp-content/uploads/2013/11/passenger_node.png" width="500"><br><em><small>Phusion Passenger wraps Node.js, makes it simpler to deploy,<br>adds management tools and other useful production features.</small></em></center>
+<center><img src="http://blog.phusion.nl/wp-content/uploads/2013/11/passenger_node.png" width="600"><br><em><small>Phusion Passenger wraps Node.js, makes it simpler to deploy,<br>adds management tools and other useful production features.</small></em></center>
 
 <a name="why"></a>
 ### Why use Node.js on Phusion Passenger?
@@ -77,6 +77,8 @@ Passenger and Nginx receive requests and forwards them to Node.js. Passenger int
 Further under the hood, Passenger manages multiple Node.js processes and load balances traffic amongst them. If a process crashes, it is restarted. By using multiple processes, Passenger allows you to take advantage of multiple CPU cores (1 process can use 1 core), even though Node.js is single-threaded. Again, you never have to deal with all the Node.js processes individually. You only deal with Passenger, which takes care of all this for you.
 
 Any requests that can be mapped to a static file on disk, will be handled immediately by Nginx, and the request never reaches Node.js. Nginx is highly optimized at serving static files, and does a much better job at it than Node.js. This offloads Node.js for only the most important requests, namely the dynamic ones.
+
+Passenger also introduces a management and inspection console. Normally it's very hard to see what your Node.js app is doing. What request is it handling? How much CPU and memory is it using? Is it maybe stuck or malfunctioning? Is it under heavy load? Because Passenger keeps score of statistics, all these questions can be answered with the Passenger management and inspection tools.
 
 Some readers may immediately recognize that **Passenger is Unix**. This is a traditional Unix process supervision architecture. The architecture leverages a lot of powerful Unix features. For example, the communication links between Passenger and Node.js are not TCP sockets, but are high-performance Unix domain sockets. The supervision code utilizes POSIX process management APIs.
 
@@ -212,8 +214,8 @@ There are many configuration options that you can tweak. For example you can set
 
 Phusion Passenger uses stdout and stderr to communicate with the application. It is safe for you to log messages to stdout and stderr, but don't do things like redirecting them to a file. Doing so will make Phusion Passenger think your app froze during startup, because it never receives a message back.
 
-<a name="management"></a>
-## 5. Management
+<a name="management_and_inspection"></a>
+## 5. Management and inspection
 
 The `passenger-status` tool allows you to inspect Phusion Passenger and the currently application's state, such as what processes exist, how much memory and CPU they use, how many requests they've processed, etc.
 
