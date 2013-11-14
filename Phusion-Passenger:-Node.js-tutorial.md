@@ -144,7 +144,7 @@ Let's create an example Node.js app directory structure:
     cd passenger_node_test
     nano app.js
 
-Enter the following code for app.js. This small example application starts an HTTP server, and response to every request with the message "hello world!".
+Enter the following code for app.js. This small example application starts an HTTP server, and responds to every request with the message "hello world!".
 
     var http = require('http');
     var server = http.createServer(function(req, res) {
@@ -174,13 +174,14 @@ Open another terminal, and make a request to your app:
 <a name="understanding_what_happened"></a>
 ## Understanding what happened
 
-The previous tutorial worked like magic, but what happened? Under the hood, Passenger took care of a lot of stuff for you, and there's a lot of complexity that Passenger is hiding for you. However you should have a good understanding of what Passenger does, so that you know what to do when there are problems.
+The previous instructions worked like magic, but what happened? Under the hood, Passenger took care of a lot of stuff for you, and there's a lot of complexity that Passenger is hiding for you. However you should have a good understanding of what Passenger does, so that you know what to do when there are problems.
 
 So here's a rundown of what happened earlier:
 
  * You created a Node.js application directory structure in the format Phusion Passenger expects it.
  * `app.js` is the entry point to your application.
  * Instead of running `node app.js`, you ran `passenger start`. This command starts Phusion Passenger in its Standalone mode. The Standalone mode does not require Nginx or Apache.
+ * Passenger is now serving and managing your application.
 
 <a name="port_binding"></a>
 ### Port binding
