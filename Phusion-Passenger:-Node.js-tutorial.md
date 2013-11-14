@@ -310,7 +310,7 @@ Wait a few seconds, and run `passenger-status` again. Notice that the original p
 
 You've most likely only ever worked with a single Node.js process so far. Having multiple Node.js processes changes things somewhat. There are some strong caveats that you should be aware about.
 
-First, what is a process anyway other than an entry in `ps` or `passenger-status`? A process is an instance of a computer program that is isolated from other processes. "Isolated" means that processes don't share memory with each other. For example if your program has a variable `A` with initial value `A == 1`. If you run two instances of your program -- two processes -- and you tell one process to set `A = 2`, then the value `2` is only visible to that process. The other process still thinks `A == 1`!
+First, what is a process anyway other than an entry in `ps` or `passenger-status`? A process is an instance of a computer program that is isolated from other processes. "Isolated" means that processes don't share memory with each other. Suppose that if your program has a variable `A` with initial value `A == 1`. If you run two instances of your program -- two processes -- and you tell one process to set `A = 2`, then the value `2` is only visible to that process. The other process still thinks `A == 1`!
 
 This is in contrast to threads. A thread runs inside a process, so if a thread changes a value, all other threads in the same process see the change.
 
