@@ -234,3 +234,7 @@ Please take a look at [the extensive documentation](https://www.phusionpassenger
 ### Your feedback is valuable!
 
 We'd like to hear from you if you're using Phusion Passenger to host Node.js apps! If there are any problems, or even if there are no problems, we'd like to know. Please send an email to [the community discussion forum](http://groups.google.com/group/phusion-passenger). Thank you!
+
+[<img src="http://www.phusion.nl/assets/logo.png">](http://www.phusion.nl/)
+
+Please enjoy Phusion Passenger, a product by [Phusion](http://www.phusion.nl/). :-)
