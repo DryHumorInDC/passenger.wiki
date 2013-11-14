@@ -4,16 +4,25 @@ Learn more: [Website](https://www.phusionpassenger.com/) | [Documentation](https
 
 **Table of contents**
 
- 1. [Getting started](#getting_started)
+ 1. [Why use Node.js on Phusion Passenger?](#why)
+ 2. [Getting started](#getting_started)
    * [Installing](#installing)
    * [Prepare your app](#prepare_your_app)
    * [Example app](#example_app)
-   * [What just happened?](#what_just_happened)
- 2. [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
+   * [Understanding what happened](#understanding_what_happened)
+   * [Configuring](#configuring)
+ 3. [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
+ 4. [Caveats](#caveats)
+    * [Don't mess with stdout or stderr](dont_mess_with_stdout_or_stderr)
+ 5. [Management](#management)
+ 6. [Troubleshooting](#troubleshooting)
+ 7. [Passenger's background: where did it come from?](#background)
+ 8. [Your feedback is valuable!](#feedback)
 
 <center><img src="http://blog.phusion.nl/wp-content/uploads/2012/07/Passenger_chair_256x256.jpg" width="196" height="196" alt="Phusion Passenger"></center>
 
-### Why use Node.js on Phusion Passenger?
+<a name="why"></a>
+## Why use Node.js on Phusion Passenger?
 
 Here are some benefits that you will gain:
 
@@ -113,8 +122,8 @@ Open another terminal, and make a request to your app:
     $ curl http://rack.test:3000/
     hello world!
 
-<a name="what_just_happened"></a>
-### What just happened?
+<a name="understanding_what_happened"></a>
+### Understanding_what_happened
 
  * You created a Node.js application directory structure in the format Phusion Passenger expects it.
  * `app.js` is the entry point to your application.
@@ -128,10 +137,12 @@ When run in Phusion Passenger, the port number that you pass to `listen()` is ir
 
 This means that most Node.js applications will work out of the box on Phusion Passenger, even if they are already configured to run on a specific port.
 
+<a name="configuring"></a>
 ### Configuring
 
 There are many customization options. Run `passenger start --help` for more information.
 
+<a name="deploying_on_nginx_or_apache"></a>
 ## Deploying on Nginx or Apache
 
 Phusion Passenger also has an Nginx integration mode and an Apache integration mode. In these modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server. Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
@@ -157,12 +168,15 @@ If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/ho
 
 There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to [the Phusion Passenger manuals](http://www.modrails.com/documentation/Users%20guide.html).
 
+<a name="caveats"></a>
 ## Caveats
 
+<a name="dont_mess_with_stdout_or_stderr"></a>
 ### Don't mess with stdout or stderr
 
 Phusion Passenger uses stdout and stderr to communicate with the application. It is safe for you to log messages to stdout and stderr, but don't do things like redirecting them to a file. Doing so will make Phusion Passenger think your app froze during startup, because it never receives a message back.
 
+<a name="management"></a>
 ## Management
 
 The `passenger-status` tool allows you to inspect Phusion Passenger and the currently application's state, such as what processes exist, how much memory and CPU they use, how many requests they've processed, etc.
@@ -173,6 +187,7 @@ The `passenger-memory-stats` tool allows you to inspect the memory usage of all 
  * passenger-status does not display the memory usage of internal Phusion Passenger processes.
  * The metrics displayed by passenger-status are gathered by internal Phusion Passenger processes that run in the background. passenger-memory-stats displays information by querying `ps`. If the Phusion Passenger internal processes are malfunctioning, then passenger-memory-stats still works.
 
+<a name="troubleshooting"></a>
 ## Troubleshooting
 
 If something doesn't work properly then the first place to look at is the global web server error log. This is because Phusion Passenger's stdout and stderr, as well as the stdout/stderr of all spawned applications, are redirected to the error log. You may find the error reason there.
@@ -184,7 +199,8 @@ You can find the web server error log as follows:
 
 Do you not see a useful message in the log file? Raise [PassengerLogLevel](http://www.modrails.com/documentation/Users%20guide%20Apache.html#PassengerLogLevel) or [passenger_log_level](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#PassengerLogLevel) to see more verbose messages. If things still don't work, try one of the [support resources](https://www.phusionpassenger.com/support).
 
-## Background
+<a name="background"></a>
+## Passenger's background: where did it come from?
 
 Phusion Passenger began in early 2008 was originally made to serve Ruby web applications. Since then, it has grown to be the most popular application server for Ruby. Unlike most Ruby application servers, both now and then, Phusion Passenger is designed to integrate with the web server, to take as much management work out of the administrator's hands, and generally to be "zero-maintenance".
 
@@ -192,6 +208,7 @@ But from the start, it was designed not to be Ruby-only. It was a little-known f
 
 In late 2012 we decided to raise Python support to a more official status, namely the beta status. At the same time, Node.js support was introduced. At the time of writing, we expect to be able to give Python a "fully supported" status at the next release. We're also moving forward with better and better Node.js support.
 
+<a name="feedback"></a>
 ## Your feedback is valuable!
 
 We'd like to hear from you if you're using Phusion Passenger to host Node.js apps! If there are any problems, or even if there are no problems, we'd like to know. Please send an email to [the community discussion forum](http://groups.google.com/group/phusion-passenger). Thank you!
