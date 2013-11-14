@@ -62,7 +62,7 @@ How’s this any different from putting Node.js behind an Nginx reverse proxy yo
  * Phusion Passenger integrates much deeper into Nginx than a straight reverse proxy does, and as such can leverage Nginx features much better. For example, the load balancing and response buffering in Phusion Passenger is much better than the one you get with manual reverse proxying.
  * By using Nginx’s proxy module, it’s very hard to see what’s going on with the system right now. Are all connections ok? Are all processes ok? Phusion Passenger provides simple and powerful administration tools that can help you with that.
 
-<a href="how_does_it_work"></a>
+<a name="how_does_it_work"></a>
 ### How does it work?
 
 <center><img src="http://blog.phusion.nl/wp-content/uploads/2013/10/passenger_node.png" width="700"></center>
