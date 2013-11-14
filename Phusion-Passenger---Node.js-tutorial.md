@@ -6,23 +6,32 @@
 
 **Table of contents**
 
- 1. [Why use Node.js on Phusion Passenger?](#why)
+ 1. [Understanding Phusion Passenger](#understanding_passenger)
+    * [Why use Node.js on Phusion Passenger?](#why)
+    * [How does it work?](#how_does_it_work)
  2. [Getting started](#getting_started)
-   * [Installing](#installing)
-   * [Prepare your app](#prepare_your_app)
-   * [Example app](#example_app)
-   * [Understanding what happened](#understanding_what_happened)
-   * [Configuring](#configuring)
+    * [Installing](#installing)
+    * [Prepare your app](#prepare_your_app)
+    * [Example app](#example_app)
+    * [Understanding what happened](#understanding_what_happened)
+    * [Configuring](#configuring)
  3. [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
  4. [Caveats](#caveats)
     * [Don't mess with stdout or stderr](dont_mess_with_stdout_or_stderr)
  5. [Management](#management)
  6. [Troubleshooting](#troubleshooting)
- 7. [Passenger's background: where did it come from?](#background)
- 8. [Your feedback is valuable!](#feedback)
+ 7. [Conclusion](#conclusion)
+    * [Passenger's background: where did it come from?](#background)
+    * [Further reading](#further_reading)
+    * [Your feedback is valuable!](#feedback)
+
+<a name="understanding_passenger"></a>
+## 1. Understanding Passenger
+
+<center><img src="http://blog.phusion.nl/wp-content/uploads/2013/11/passenger_node.png" width="500"><br><em><small>Phusion Passenger wraps Node.js, makes it simpler to deploy,<br>adds management tools and other useful production features.</small></em></center>
 
 <a name="why"></a>
-## Why use Node.js on Phusion Passenger?
+### Why use Node.js on Phusion Passenger?
 
 Here are some of the benefits that you will gain:
 
@@ -53,8 +62,13 @@ How’s this any different from putting Node.js behind an Nginx reverse proxy yo
  * Phusion Passenger integrates much deeper into Nginx than a straight reverse proxy does, and as such can leverage Nginx features much better. For example, the load balancing and response buffering in Phusion Passenger is much better than the one you get with manual reverse proxying.
  * By using Nginx’s proxy module, it’s very hard to see what’s going on with the system right now. Are all connections ok? Are all processes ok? Phusion Passenger provides simple and powerful administration tools that can help you with that.
 
+<a href="how_does_it_work"></a>
+### How does it work?
+
+Phusion Passenger provides its services by acting as a small layer around Node.js.
+
 <a name="getting_started" />
-## Getting started
+## 2. Getting started
 
 <a name="installing"></a>
 ### Installing
@@ -143,7 +157,7 @@ This means that most Node.js applications will work out of the box on Phusion Pa
 There are many customization options. Run `passenger start --help` for more information.
 
 <a name="deploying_on_nginx_or_apache"></a>
-## Deploying on Nginx or Apache
+## 3. Deploying on Nginx or Apache
 
 Phusion Passenger also has an Nginx integration mode and an Apache integration mode. In these modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server. Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
 
@@ -199,8 +213,11 @@ You can find the web server error log as follows:
 
 Do you not see a useful message in the log file? Raise [PassengerLogLevel](http://www.modrails.com/documentation/Users%20guide%20Apache.html#PassengerLogLevel) or [passenger_log_level](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#PassengerLogLevel) to see more verbose messages. If things still don't work, try one of the [support resources](https://www.phusionpassenger.com/support).
 
+<a name="conclusion"></a>
+## Conclusion
+
 <a name="background"></a>
-## Passenger's background: where did it come from?
+### Passenger's background: where did it come from?
 
 Phusion Passenger began in early 2008 was originally made to serve Ruby web applications. Since then, it has grown to be the most popular application server for Ruby. Unlike most Ruby application servers, both now and then, Phusion Passenger is designed to integrate with the web server, to take as much management work out of the administrator's hands, and generally to be "zero-maintenance".
 
@@ -208,7 +225,13 @@ But from the start, it was designed not to be Ruby-only. It was a little-known f
 
 In late 2012 we decided to raise Python support to a more official status, namely the beta status. At the same time, Node.js support was introduced. At the time of writing, we expect to be able to give Python a "fully supported" status at the next release. We're also moving forward with better and better Node.js support.
 
+<a name="further_reading"></a>
+### Further reading
+
+Please take a look at [the extensive documentation]. To stay up to date with the latest developments, please [follow us on Twitter](https://twitter.com/phusion_nl) or [follow the Phusion blog](http://blog.phusion.nl/).
+
+(https://www.phusionpassenger.com/documentation_and_support).
 <a name="feedback"></a>
-## Your feedback is valuable!
+### Your feedback is valuable!
 
 We'd like to hear from you if you're using Phusion Passenger to host Node.js apps! If there are any problems, or even if there are no problems, we'd like to know. Please send an email to [the community discussion forum](http://groups.google.com/group/phusion-passenger). Thank you!
