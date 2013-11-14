@@ -228,9 +228,8 @@ In late 2012 we decided to raise Python support to a more official status, namel
 <a name="further_reading"></a>
 ### Further reading
 
-Please take a look at [the extensive documentation]. To stay up to date with the latest developments, please [follow us on Twitter](https://twitter.com/phusion_nl) or [follow the Phusion blog](http://blog.phusion.nl/).
+Please take a look at [the extensive documentation](https://www.phusionpassenger.com/documentation_and_support). To stay up to date with the latest developments, please [follow us on Twitter](https://twitter.com/phusion_nl) or [follow the Phusion blog](http://blog.phusion.nl/).
 
-(https://www.phusionpassenger.com/documentation_and_support).
 <a name="feedback"></a>
 ### Your feedback is valuable!
 
