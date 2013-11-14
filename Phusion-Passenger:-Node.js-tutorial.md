@@ -46,7 +46,7 @@
 Here are some of the benefits that you will gain:
 
  * **The power of Nginx**<br>
-   Phusion Passenger combines Node.js with the increasingly popular [Nginx web server](http://nginx.org/). By combining them, Nginx will offload Node.js from serving static assets. This also adds a buffering reverse proxy layer which provides I/O security and protects Meteor against invalid HTTP requests, slow clients, etc. It will even allow you to use SSL without having to code explicit SSL support in your Node app.
+   Phusion Passenger combines Node.js with the increasingly popular [Nginx web server](http://nginx.org/). By combining them, Nginx will offload Node.js from serving static assets. This also adds a buffering reverse proxy layer which provides I/O security and protects Node.js against invalid HTTP requests, slow clients, etc. It will even allow you to use SSL without having to code explicit SSL support in your Node app.
 
    Nginx isn't the only thing supported though. Passenger also supports Apache, and can even run standalone without needing an existing web server.
  * **Multitenancy**<br>
