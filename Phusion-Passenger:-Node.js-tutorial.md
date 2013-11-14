@@ -14,8 +14,14 @@
     * [Installing](#installing)
     * [Prepare your app](#prepare_your_app)
     * [Example app](#example_app)
-    * [Understanding what happened](#understanding_what_happened)
-    * [Configuring](#configuring)
+ 3. [Understanding what happened](#understanding_what_happened)
+    * [Port binding](#port_binding)
+    * [Changing the port](#changing_the_port)
+    * [Process spawning](#process_spawning)
+    * [Maximum number of processes](#max_number_of_processes)
+    * [Process supervision](#process_supervision)
+    * [The characteristics of having multiple processes](#characteristics_multi_process)
+    * [Configuration](#configuration)
  3. [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
  4. [Caveats](#caveats)
     * [Don't mess with stdout or stderr](dont_mess_with_stdout_or_stderr)
@@ -133,7 +139,7 @@ Let's create an example Node.js app directory structure:
     cd passenger_node_test
     nano app.js
 
-Enter the following code for app.js:
+Enter the following code for app.js. This small example application starts an HTTP server, and response to every request with the message "hello world!".
 
     var http = require('http');
     var server = http.createServer(function(req, res) {
@@ -161,24 +167,161 @@ Open another terminal, and make a request to your app:
     hello world!
 
 <a name="understanding_what_happened"></a>
-### Understanding what happened
+## Understanding what happened
+
+The previous tutorial worked like magic, but what happened? Under the hood, Passenger took care of a lot of stuff for you, and there's a lot of complexity that Passenger is hiding for you. However you should have a good understanding of what Passenger does, so that you know what to do when there are problems.
+
+So here's a rundown of what happened earlier:
 
  * You created a Node.js application directory structure in the format Phusion Passenger expects it.
  * `app.js` is the entry point to your application.
  * Instead of running `node app.js`, you ran `passenger start`. This command starts Phusion Passenger in its Standalone mode. The Standalone mode does not require Nginx or Apache.
 
-There is also some magic involved with regard to port binding. Normally, a Node.js app listens on a certain port. But when run in Phusion Passenger, this control is inversed: the user tells Phusion Passenger which port to listen on. Phusion Passenger makes the Node.js app listen on some port, and forwards requests to the app. This allows load balancing between multiple Node.js processes.
+<a name="port_binding"></a>
+### Port binding
 
-This works by hooking into the first `http.Server` object in your app that calls `listen()`. That http.Server object will be selected as the server object to receive requests.
+There is also some magic involved with regard to port binding. Normally, a Node.js app binds a server socket on a certain port by calling `listen()` on an `http.Server` object. But when run in Phusion Passenger, this control is inversed:
+
+ 1. The user tells Phusion Passenger which port to listen on (port 3000 is the default).
+ 2. Phusion Passenger makes the Node.js app listen on some other, randomly available port.
+ 3. Phusion Passenger forwards requests to Node.js. This is what allows Phusion Passenger to load balance between multiple Node.js processes.
+
+Phusion Passenger implements this on the Node.js side by hooking into the first `http.Server` object in your app that calls `listen()`. That http.Server object will be selected as the server object to receive requests.
 
 When run in Phusion Passenger, the port number that you pass to `listen()` is irrelevant and has no effect. Instead of 3000 we could just as easily have written 4000. The fact that Phusion Passenger Standalone runs on port 3000 by default is not related to what you pass you `listen()`.
 
 This means that most Node.js applications will work out of the box on Phusion Passenger, even if they are already configured to run on a specific port.
 
-<a name="configuring"></a>
-### Configuring
+<a name="changing_the_port"></a>
+### Changing the port
 
-There are many customization options. Run `passenger start --help` for more information.
+Since control is inversed, you -- the user -- control a lot of the operational parameters of your application by configuring Passenger. This also means that -- to a limited extend -- you don't have to write extra code to make your app configurable: Passenger already takes care of that for you.
+
+Let's continue with some basic operational configuration. Passenger Standalone runs on port 3000 by default. You can tell it to run on another port by passing the `--port` option. Press Ctrl-C to stop your existing Passenger Standalone instance, and run:
+
+    $ passenger start --port 3001
+    =============== Phusion Passenger Standalone web server started ===============
+    PID file: /Users/phusion/passenger_node_test/passenger.3001.pid
+    Log file: /Users/phusion/passenger_node_test/passenger.3001.log
+    Environment: development
+    Accessible via: http://0.0.0.0:3001/
+    
+    You can stop Phusion Passenger Standalone by pressing Ctrl-C.
+    Problems? Check http://www.modrails.com/documentation/Users%20guide%20Standalone.html#troubleshooting
+    ===============================================================================
+
+Let's try it out. Open another terminal and run:
+
+    $ curl http://rack.test:3001/
+    hello world!
+
+Voila, it worked! Notice that `app.js` still calls `listen(3000)`? As explained before, the argument passed to `listen()` doesn't have any effect. Only the `--port` option does.
+
+<a name="process_spawning"></a>
+### Process spawning
+
+Remember the diagram from [How does it work](#how_does_it_work)? At its core, Passenger is a process manager and starts and stops Node.js processes for you. How can you see what processes are running? There's a tool for that! `passenger-status` gives you an overview of all your processes, how much CPU and memory they're using, etc.
+
+    $ passenger-status
+    Version : 4.0.24
+    Date    : 2013-11-14 21:55:30 +0100
+    Instance: 25002
+    ----------- General information -----------
+    Max pool size : 6
+    Processes     : 1
+    Requests in top-level queue : 0
+
+    ----------- Application groups -----------
+    /home/phusion/nodetestapp#default:
+      App root: /home/phusion/nodetestapp
+      Requests in queue: 0
+      * PID: 25012   Sessions: 0       Processed: 2       Uptime: 9s
+        CPU: 0%      Memory  : 14M     Last used: 3s ago
+
+By default, Passenger only starts a single Node.js process per application. We can use the `--min-instances` option to tell it to spawn more. Press Ctrl-C to stop your existing Passenger Standalone instance, and run:
+
+    passenger start --port 3001 --min-instances 2
+
+Now open another terminal and run:
+
+    $ passenger-status
+    Version : 4.0.24
+    Date    : 2013-11-14 21:58:20 +0100
+    Instance: 25019
+    ----------- General information -----------
+    Max pool size : 6
+    Processes     : 1
+    Requests in top-level queue : 0
+
+    ----------- Application groups -----------
+    /home/phusion/nodetestapp#default:
+      App root: /home/phusion/nodetestapp
+      Requests in queue: 0
+      * PID: 25024   Sessions: 0       Processed: 1       Uptime: 9s
+        CPU: 0%      Memory  : 14M     Last used: 3s ago
+      * PID: 25025   Sessions: 0       Processed: 0       Uptime: 9s
+        CPU: 0%      Memory  : 14M     Last used: 3s ago
+
+As you can see, there are now two Node.js processes. Passenger automatically balances requests between the two of them.
+
+<a name="max_number_of_processes"></a>
+### Maximum number of processes
+
+Passenger is designed to be *safe and robust* as well. That means it tries very hard not to overuse your server's resources and make it crash. For this reason, Passenger has a setting which controls the maximum number of application processes it may spawn. It will never spawn more than this number of processes unless you explicitly increase the limit. The limit is controlled with `--max-pool-size`, and at the time of writing (version 4.0.24) the default is 6.
+
+For example, try running:
+
+    passenger start --min-instances 8
+
+You will see that Passenger only spawns 6 processes, no more. The following lifts the limit:
+
+    passenger start --min-instances 8 --max-pool-size 8
+
+So what does this mean for you?
+
+ * Each process can leverage a different CPU core. So spawning more processes allows you to leverage more cores.
+ * It does not make sense to have more Node.js processes than the number of CPU cores.
+ * If you spawn too many processes, your server may run out of memory, and processes will start becoming slow or start crashing. So keep an eye on your memory usage and decrease the number of processes if you notice that it's eating away your RAM.
+
+<a name="process_supervision"></a>
+### Process supervision
+
+The cool thing about Passenger is that it restarts processes that crash! Let's try it out. Tell Passenger to spawn two processes.
+
+    passenger start --min-instances 2
+
+Run `passenger-status` and obtain the PID of a random process. Then kill that process to simulate a crash.
+
+    passenger-status
+    kill <PID>
+
+Wait a few seconds, and run `passenger-status` again. Notice that the original process is gone, but that it has been replaced by another one!
+
+<a name="characteristics_multi_process"></a>
+### The characteristics of having multiple processes
+
+You've most likely only ever worked with a single Node.js process so far. Having multiple Node.js processes changes things somewhat. There are some strong caveats that you should be aware about.
+
+First, what is a process anyway other than an entry in `ps` or `passenger-status`? A process is an instance of a computer program that is isolated from other processes. "Isolated" means that processes don't share memory with each other. For example if your program has a variable `A` with initial value `A == 1`. If you run two instances of your program -- two processes -- and you tell one process to set `A = 2`, then the value `2` is only visible to that process. The other process still thinks `A == 1`!
+
+This is in contrast to threads. A thread runs inside a process, so if a thread changes a value, all other threads in the same process see the change.
+
+But you can't change variables in your program and expect all *processes* to see the changes. They don't. So how do you communicate changes to all your processes? By using a shared data store, which can be:
+
+ * The database.
+ * Redis.
+ * Memcached.
+
+Another characteristic about processes is that, if one process crashes, others are unaffected. This is also in contrast to threads: if a thread crashes and is unable to recover from the crash, then the entire process crashes with all its threads in it.
+
+This is why Passenger likes having multiple processes. If one process crashes, no problem, the other can (temporarily) take over while Passenger spawns a new one. This is also why Passenger itself is its own process: so that Node.js can't take down Passenger.
+
+<a name="configuration"></a>
+### Configuration
+
+There are many more configuration options. Configuration depends on the integration mode. So far we've only covered the Standalone mode. You can learn more about configuring the Standalone mode in [the Passenger Standalone manual](http://www.modrails.com/documentation/Users%20guide%20Standalone.html).
+
+The Nginx integration mode and the Apache integration mode, which we're going to cover later in this tutorial, are configured differently. They too have [their own manuals](http://www.modrails.com/documentation/Users%20guide.html) which cover configuration.
 
 <a name="deploying_on_nginx_or_apache"></a>
 ## 3. Deploying on Nginx or Apache
@@ -217,9 +360,9 @@ Phusion Passenger uses stdout and stderr to communicate with the application. It
 <a name="management_and_inspection"></a>
 ## 5. Management and inspection
 
-The `passenger-status` tool allows you to inspect Phusion Passenger and the currently application's state, such as what processes exist, how much memory and CPU they use, how many requests they've processed, etc.
+The `passenger-status` tool allows you to inspect Phusion Passenger and the currently application's state, such as what processes exist, how much memory and CPU they use, how many requests they've processed, etc. You've already been introduced to this tool in section [Understanding what happened](#understanding_what_happened).
 
-The `passenger-memory-stats` tool allows you to inspect the memory usage of all processes related to Phusion Passenger, including the web server, Phusion Passenger itself and the applications. The difference with passenger-status is:
+But there is another tool: `passenger-memory-stats`. This tool allows you to inspect the memory usage of all processes related to Phusion Passenger, including the web server, Phusion Passenger itself and the applications. The difference with passenger-status is:
 
  * passenger-status does not display the web server's memory usage.
  * passenger-status does not display the memory usage of internal Phusion Passenger processes.
