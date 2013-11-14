@@ -384,7 +384,7 @@ While the Standalone mode is usually configured through command line options, th
 <a name="automatic_user_switching"></a>
 ### Automatic user switching
 
-Nginx and Apache are usually configured to run as the `www` user. Does that mean your Node.js applications are also run as that user? The answer is no. Since Passenger was designed to be multitenant, we wouldn't want one Node.js application to be able to modify and mess with the files of another Node.js application on the same machine. So running all Node.js applications under the same user as the web server would open a huge security hole.
+Nginx and Apache are usually configured to run as the `www` user. Does that mean your Node.js applications are also run as that user? The answer is no. Since Passenger was designed to be multitenant, we wouldn't want one Node.js application to be able to modify and mess with the files of another Node.js application on the same machine, especially not because of a vulnerability in the application. So running all Node.js applications under the same user as the web server would open a huge security hole.
 
 Passenger has had a remedy for this problem since version 1.0, through the [Automatic User Switching](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#user_switching) feature. Simply put, your Node.js application is run as the owner of `app.js`, unless you configure it otherwise. Of course you still have to make sure that each of your applications is owned by another user.
 
