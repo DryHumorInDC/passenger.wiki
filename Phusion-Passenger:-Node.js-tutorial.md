@@ -183,7 +183,7 @@ If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/ho
 There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to [the Phusion Passenger manuals](http://www.modrails.com/documentation/Users%20guide.html).
 
 <a name="caveats"></a>
-## Caveats
+## 4. Caveats
 
 <a name="dont_mess_with_stdout_or_stderr"></a>
 ### Don't mess with stdout or stderr
@@ -191,7 +191,7 @@ There are many configuration options that you can tweak. For example you can set
 Phusion Passenger uses stdout and stderr to communicate with the application. It is safe for you to log messages to stdout and stderr, but don't do things like redirecting them to a file. Doing so will make Phusion Passenger think your app froze during startup, because it never receives a message back.
 
 <a name="management"></a>
-## Management
+## 5. Management
 
 The `passenger-status` tool allows you to inspect Phusion Passenger and the currently application's state, such as what processes exist, how much memory and CPU they use, how many requests they've processed, etc.
 
@@ -202,7 +202,7 @@ The `passenger-memory-stats` tool allows you to inspect the memory usage of all 
  * The metrics displayed by passenger-status are gathered by internal Phusion Passenger processes that run in the background. passenger-memory-stats displays information by querying `ps`. If the Phusion Passenger internal processes are malfunctioning, then passenger-memory-stats still works.
 
 <a name="troubleshooting"></a>
-## Troubleshooting
+## 6. Troubleshooting
 
 If something doesn't work properly then the first place to look at is the global web server error log. This is because Phusion Passenger's stdout and stderr, as well as the stdout/stderr of all spawned applications, are redirected to the error log. You may find the error reason there.
 
@@ -214,7 +214,7 @@ You can find the web server error log as follows:
 Do you not see a useful message in the log file? Raise [PassengerLogLevel](http://www.modrails.com/documentation/Users%20guide%20Apache.html#PassengerLogLevel) or [passenger_log_level](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#PassengerLogLevel) to see more verbose messages. If things still don't work, try one of the [support resources](https://www.phusionpassenger.com/support).
 
 <a name="conclusion"></a>
-## Conclusion
+## 7. Conclusion
 
 <a name="background"></a>
 ### Passenger's background: where did it come from?
