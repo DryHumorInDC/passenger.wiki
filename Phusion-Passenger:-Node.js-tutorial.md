@@ -65,7 +65,17 @@ How’s this any different from putting Node.js behind an Nginx reverse proxy yo
 <a href="how_does_it_work"></a>
 ### How does it work?
 
-Phusion Passenger provides its services by acting as a small layer around Node.js.
+<center><img src="http://blog.phusion.nl/wp-content/uploads/2013/10/passenger_node.png" width="700"></center>
+
+Instead of using Node.js directly, you use Phusion Passenger, which in turn uses Node.js. Passenger receives requests and forwards them to Node.js.
+
+Under the hood, Phusion Passenger manages multiple Node.js processes and load balances traffic amongst them. If a process crashes, it is restarted. By using multiple processes, Passenger allows you to take advantage of multiple CPU cores (1 process can use 1 core), even though Node.js is single-threaded. As a user, you never have to deal with all the Node.js processes individually. You only deal with Passenger. This makes the system considerably easier to administer.
+
+Passenger and Nginx form an integrated whole. Likewise, you don't deal with Passenger and Nginx separately: you deal with both of them at the same time.
+
+Any requests that can be mapped to a static file on disk, will be handled immediately by Nginx, and the request never reaches Node.js. Nginx is highly optimized at serving static files, and does a much better job at it than Node.js. This offloads Node.js for only the most important requests, namely the dynamic ones.
+
+Some readers may immediately recognize that **Passenger is Unix**. This is a traditional Unix process supervision architecture. Passenger forwards requests to Node.js through high-performance Unix domain sockets.
 
 <a name="getting_started" />
 ## 2. Getting started
@@ -137,7 +147,7 @@ Open another terminal, and make a request to your app:
     hello world!
 
 <a name="understanding_what_happened"></a>
-### Understanding_what_happened
+### Understanding what happened
 
  * You created a Node.js application directory structure in the format Phusion Passenger expects it.
  * `app.js` is the entry point to your application.
