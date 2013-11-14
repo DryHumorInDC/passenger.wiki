@@ -25,6 +25,7 @@
  4. [Deploying to production](#deploying_to_production)
     * [Deploying Standalone](#deploying_standalone)
     * [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
+    * [Should Passenger be used in development as well?](#should_use_passenger_in_development)
  5. [Caveats](#caveats)
     * [Don't mess with stdout or stderr](dont_mess_with_stdout_or_stderr)
  6. [Management and inspection](#management_and_inspection)
@@ -348,7 +349,9 @@ Deploying the Standalone mode is by far the easiest.
 <a name="deploying_on_nginx_or_apache"></a>
 ### Deploying on Nginx or Apache
 
-Phusion Passenger also has an Nginx integration mode and an Apache integration mode. In these modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server. Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
+Phusion Passenger also has an Nginx integration mode and an Apache integration mode. In these modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server
+
+First, [install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server. Then deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
 
 Note that the document root must point to the **public** directory of the app! Suppose the app is located in `/webapps/foo`, then:
 
@@ -370,6 +373,13 @@ Nginx:
 If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/hosts is configured to route to the web server in question), the request will be handled by your Node.js application.
 
 There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to [the Phusion Passenger manuals](http://www.modrails.com/documentation/Users%20guide.html).
+
+<a name="should_use_passenger_in_development"></a>
+### Should Passenger be used in development as well?
+
+With all the focus on production, should Passenger be used during development as well? Yes it should!
+
+Let me be clear: you are in no way obliged to use Passenger in development. You can develop in pure Node.js, then deploy with Passenger. But it is generally a good idea to let your development environment match the production environment as closely as possible. Otherwise you may run into unexpected problems during production.
 
 <a name="caveats"></a>
 ## 5. Caveats
