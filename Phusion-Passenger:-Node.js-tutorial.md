@@ -66,17 +66,19 @@ How’s this any different from putting Node.js behind an Nginx reverse proxy yo
 <a name="how_does_it_work"></a>
 ### How does it work?
 
-<center><img src="http://blog.phusion.nl/wp-content/uploads/2013/10/passenger_node.png" width="700"></center>
+<center><img src="http://blog.phusion.nl/wp-content/uploads/2013/10/passenger_node_architecture.png" width="700"></center>
 
-Instead of using Node.js directly, you use Phusion Passenger, which in turn uses Node.js. Passenger receives requests and forwards them to Node.js.
+Instead of using Node.js directly, you use Phusion Passenger, which in turn manages Node.js.
 
-Under the hood, Phusion Passenger manages multiple Node.js processes and load balances traffic amongst them. If a process crashes, it is restarted. By using multiple processes, Passenger allows you to take advantage of multiple CPU cores (1 process can use 1 core), even though Node.js is single-threaded. As a user, you never have to deal with all the Node.js processes individually. You only deal with Passenger. This makes the system considerably easier to administer.
+Passenger and Nginx form an integrated whole. As a user, you don't deal with Passenger and Nginx separately: you deal with both of them at the same time. This makes the system considerably easier to administer. You configure Passenger by editing the Nginx configuration file. You start and shutdown Passenger by starting and shutting down Nginx.
 
-Passenger and Nginx form an integrated whole. Likewise, you don't deal with Passenger and Nginx separately: you deal with both of them at the same time. You configure Passenger by editing the Nginx configuration file. You start and shutdown Passenger by starting and shutting down Nginx.
+Passenger and Nginx receive requests and forwards them to Node.js. Passenger internally sets up Nginx reverse proxy rules. This reverse proxy layer sanitizes HTTP headers and provides buffering, which protects Node.js against slow clients.
+
+Further under the hood, Passenger manages multiple Node.js processes and load balances traffic amongst them. If a process crashes, it is restarted. By using multiple processes, Passenger allows you to take advantage of multiple CPU cores (1 process can use 1 core), even though Node.js is single-threaded. Again, you never have to deal with all the Node.js processes individually. You only deal with Passenger, which takes care of all this for you.
 
 Any requests that can be mapped to a static file on disk, will be handled immediately by Nginx, and the request never reaches Node.js. Nginx is highly optimized at serving static files, and does a much better job at it than Node.js. This offloads Node.js for only the most important requests, namely the dynamic ones.
 
-Some readers may immediately recognize that **Passenger is Unix**. This is a traditional Unix process supervision architecture. Passenger forwards requests to Node.js through high-performance Unix domain sockets.
+Some readers may immediately recognize that **Passenger is Unix**. This is a traditional Unix process supervision architecture. The architecture leverages a lot of powerful Unix features. For example, the communication links between Passenger and Node.js are not TCP sockets, but are high-performance Unix domain sockets. The supervision code utilizes POSIX process management APIs.
 
 <a name="multiple_integration_modes"></a>
 ### Multiple integration modes
