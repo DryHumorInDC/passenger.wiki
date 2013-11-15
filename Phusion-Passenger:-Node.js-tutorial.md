@@ -261,8 +261,8 @@ Remember the diagram from [How does it work](#how_does_it_work)? At its core, Pa
     Requests in top-level queue : 0
 
     ----------- Application groups -----------
-    /home/phusion/nodetestapp#default:
-      App root: /home/phusion/nodetestapp
+    /Users/phusion/nodetestapp#default:
+      App root: /Users/phusion/nodetestapp
       Requests in queue: 0
       * PID: 25012   Sessions: 0       Processed: 2       Uptime: 9s
         CPU: 0%      Memory  : 14M     Last used: 3s ago
@@ -283,8 +283,8 @@ Now open another terminal and run:
     Requests in top-level queue : 0
 
     ----------- Application groups -----------
-    /home/phusion/nodetestapp#default:
-      App root: /home/phusion/nodetestapp
+    /Users/phusion/nodetestapp#default:
+      App root: /Users/phusion/nodetestapp
       Requests in queue: 0
       * PID: 25024   Sessions: 0       Processed: 1       Uptime: 9s
         CPU: 0%      Memory  : 14M     Last used: 3s ago
