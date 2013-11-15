@@ -1,3 +1,12 @@
+THIS DOCUMENT IS A WORK IN PROGRESS! It's likely inaccurate. Don't read it yet and check back later when it's finished.
+
+Note to myself:
+
+ * Rework process spawning section. Does Meteor support multiple processes at all?
+ * The memory and CPU statistics in passenger-status are not accurate during development, and likely can't be made accurate. Should be documented under the Caveats section.
+
+--------
+
 [Phusion Passenger™](https://www.phusionpassenger.com) is an open source, polyglot (multi-language) application server. It takes a lot of complexity out of deploying Meteor, and adds powerful enterprise-grade features that are useful in production. It also makes it administering Meteor apps much easier. It has already done this for Ruby, Python and Meteor, and is being used by high-profile companies such as **Apple, Pixar, New York Times, AirBnB, Juniper** etc as well as [over 350.000 websites](http://trends.builtwith.com/Web-Server/Phusion-Passenger).
 
 **Learn more:** [Website](https://www.phusionpassenger.com/) | [Documentation](https://www.phusionpassenger.com/documentation_and_support) | [Support resources](https://www.phusionpassenger.com/documentation_and_support) | [Github](https://github.com/phusion/passenger) | [Twitter](https://twitter.com/phusion_nl) | [Blog](http://blog.phusion.nl/)
@@ -209,7 +218,7 @@ Now open http://0.0.0.0:3001/ in your browser, and verify that it works.
 <a name="process_spawning"></a>
 ### Process spawning
 
-Remember the diagram from [How does it work](#how_does_it_work)? At its core, Passenger is a process manager and starts and stops Node.js processes for you. How can you see what processes are running? There's a tool for that! `passenger-status` gives you an overview of all your processes, how much CPU and memory they're using, etc.
+Remember the diagram from [How does it work](#how_does_it_work)? At its core, Passenger is a process manager and starts and stops Meteor processes for you. How can you see what processes are running? There's a tool for that! `passenger-status` gives you an overview of all your processes, how much CPU and memory they're using, etc.
 
     $ passenger-status
     Version : 4.0.24
@@ -221,13 +230,13 @@ Remember the diagram from [How does it work](#how_does_it_work)? At its core, Pa
     Requests in top-level queue : 0
 
     ----------- Application groups -----------
-    /home/phusion/nodetestapp#default:
-      App root: /home/phusion/nodetestapp
+    /Users/phusion/leaderboard#default:
+      App root: /Users/phusion/leaderboard
       Requests in queue: 0
       * PID: 25012   Sessions: 0       Processed: 2       Uptime: 9s
         CPU: 0%      Memory  : 14M     Last used: 3s ago
 
-By default, Passenger only starts a single Node.js process per application. We can use the `--min-instances` option to tell it to spawn more. Press Ctrl-C to stop your existing Passenger Standalone instance, and run:
+By default, Passenger only starts a single Meteor process per application. We can use the `--min-instances` option to tell it to spawn more. Press Ctrl-C to stop your existing Passenger Standalone instance, and run:
 
     passenger start --port 3001 --min-instances 2
 
@@ -243,15 +252,15 @@ Now open another terminal and run:
     Requests in top-level queue : 0
 
     ----------- Application groups -----------
-    /home/phusion/nodetestapp#default:
-      App root: /home/phusion/nodetestapp
+    /Users/phusion/leaderboard#default:
+      App root: /Users/phusion/leaderboard
       Requests in queue: 0
       * PID: 25024   Sessions: 0       Processed: 1       Uptime: 9s
         CPU: 0%      Memory  : 14M     Last used: 3s ago
       * PID: 25025   Sessions: 0       Processed: 0       Uptime: 9s
         CPU: 0%      Memory  : 14M     Last used: 3s ago
 
-As you can see, there are now two Node.js processes. Passenger automatically balances requests between the two of them.
+As you can see, there are now two Meteor processes. Passenger automatically balances requests between the two of them.
 
 <a name="max_number_of_processes"></a>
 ### Maximum number of processes
@@ -269,7 +278,7 @@ You will see that Passenger only spawns 6 processes, no more. The following lift
 So what does this mean for you?
 
  * Each process can leverage a different CPU core. So spawning more processes allows you to leverage more cores.
- * It does not make sense to have more Node.js processes than the number of CPU cores.
+ * It does not make sense to have more Meteor processes than the number of CPU cores.
  * If you spawn too many processes, your server may run out of memory, and processes will start becoming slow or start crashing. So keep an eye on your memory usage and decrease the number of processes if you notice that it's eating away your RAM.
 
 You might especially be interested in this article: [Tuning Phusion Passenger's concurrency settings](http://blog.phusion.nl/2013/03/12/tuning-phusion-passengers-concurrency-settings/).
@@ -291,7 +300,7 @@ Wait a few seconds, and run `passenger-status` again. Notice that the original p
 <a name="characteristics_multi_process"></a>
 ### The characteristics of having multiple processes
 
-You've most likely only ever worked with a single Node.js process so far. Having multiple Node.js processes changes things somewhat. There are some strong caveats that you should be aware about.
+You've most likely only ever worked with a single Meteor process so far. Having multiple Meteor processes changes things somewhat. There are some strong caveats that you should be aware about.
 
 First, what is a process anyway other than an entry in `ps` or `passenger-status`? A process is an instance of a computer program that is isolated from other processes. "Isolated" means that processes don't share memory with each other. Suppose that your program has a variable `A` with initial value `A == 1`. If you run two instances of your program -- two processes -- and you tell one process to set `A = 2`, then the value `2` is only visible to that process. The other process still thinks `A == 1`!
 
