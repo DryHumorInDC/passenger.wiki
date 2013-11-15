@@ -1,4 +1,4 @@
-[Phusion Passenger](https://www.phusionpassenger.com) is an open source, polyglot (multi-language) application server. It takes a lot of complexity out of deploying Node.js, and adds powerful enterprise-grade features that are useful in production. It also makes it administering Node.js apps much easier. It has already done this for Ruby, Python and Meteor, and is being used by high-profile companies such as **Apple, Pixar, New York Times, AirBnB, Juniper** etc as well as [over 350.000 websites](http://trends.builtwith.com/Web-Server/Phusion-Passenger).
+[Phusion Passenger™](https://www.phusionpassenger.com) is an open source, polyglot (multi-language) application server. It takes a lot of complexity out of deploying Node.js, and adds powerful enterprise-grade features that are useful in production. It also makes it administering Node.js apps much easier. It has already done this for Ruby, Python and Meteor, and is being used by high-profile companies such as **Apple, Pixar, New York Times, AirBnB, Juniper** etc as well as [over 350.000 websites](http://trends.builtwith.com/Web-Server/Phusion-Passenger).
 
 **Learn more:** [Website](https://www.phusionpassenger.com/) | [Documentation](https://www.phusionpassenger.com/documentation_and_support) | [Support resources](https://www.phusionpassenger.com/documentation_and_support) | [Github](https://github.com/phusion/passenger) | [Twitter](https://twitter.com/phusion_nl) | [Blog](http://blog.phusion.nl/)
 
@@ -7,10 +7,10 @@
 **Table of contents**
 
  1. [Understanding Phusion Passenger](#understanding_passenger)
-    * [Why use Node.js on Phusion Passenger?](#why)
+    * [Why use Node.js on Passenger?](#why)
     * [How does it work?](#how_does_it_work)
     * [Multiple integration modes](#multiple_integration_modes)
-    * [What Phusion Passenger doesn't do](#what_passenger_doesnt_do)
+    * [What Passenger doesn't do](#what_passenger_doesnt_do)
  2. [Getting started](#getting_started)
     * [Installing](#installing)
     * [Prepare your app](#prepare_your_app)
@@ -48,7 +48,7 @@
 <center><img src="http://blog.phusion.nl/wp-content/uploads/2013/11/passenger_node.png" width="600"><br><em><small>Phusion Passenger wraps Node.js, makes it simpler to deploy,<br>adds management tools and other useful production features.</small></em></center>
 
 <a name="why"></a>
-### Why use Node.js on Phusion Passenger?
+### Why use Node.js on Passenger?
 
 Here are some of the benefits that you will gain:
 
@@ -108,7 +108,7 @@ Note that "Nginx" in the previous diagram can be replaced by "Apache". This is b
  * A Standalone mode. Whereas the Nginx integration mode requires you to install and configure Nginx, the Standalone mode works as a single standalone server. Under the hood it still uses Nginx and things still work like in the previous diagram, but all the complexity is encapsulated in a single command on the command line.
 
 <a name="what_passenger_doesnt_do"></a>
-### What Phusion Passenger doesn't do
+### What Passenger doesn't do
 
 Passenger follows the Unix philosophy of doing a small number of things, but doing them well. So there are a number of things that are (currently) outside Passenger's scope. Passenger may or may not take care of some of these some time in the future.
 
