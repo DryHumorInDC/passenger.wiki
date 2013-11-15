@@ -191,7 +191,7 @@ Now start your application inside Phusion Passenger's Standalone mode:
 
 Open another terminal, and make a request to your app:
 
-    $ curl http://rack.test:3000/
+    $ curl http://0.0.0.0:3000/
     hello world!
 
 <a name="understanding_what_happened"></a>
@@ -241,7 +241,7 @@ Let's continue with some basic operational configuration. Passenger Standalone r
 
 Let's try it out. Open another terminal and run:
 
-    $ curl http://rack.test:3001/
+    $ curl http://0.0.0.0:3001/
     hello world!
 
 Voila, it worked! Notice that `app.js` still calls `listen(3000)`? As explained before, the argument passed to `listen()` doesn't have any effect. Only the `--port` option does.
