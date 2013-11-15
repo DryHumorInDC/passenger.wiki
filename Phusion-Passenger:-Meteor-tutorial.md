@@ -16,8 +16,6 @@
     * [Prepare your app](#prepare_your_app)
     * [Example app](#example_app)
  3. [Understanding what happened](#understanding_what_happened)
-    * [Port binding](#port_binding)
-    * [Changing the port](#changing_the_port)
     * [Process spawning](#process_spawning)
     * [Maximum number of processes](#max_number_of_processes)
     * [Process supervision](#process_supervision)
@@ -187,37 +185,18 @@ The previous instructions worked like magic, but what happened? Under the hood, 
 
 So here's a rundown of what happened earlier:
 
- * You created a Node.js application directory structure in the format Phusion Passenger expects it.
- * `app.js` is the entry point to your application.
- * Instead of running `node app.js`, you ran `passenger start`. This command starts Phusion Passenger in its Standalone mode. The Standalone mode does not require Nginx or Apache.
- * Passenger is now serving and managing your application.
+ * You created a Meteor application directory structure in the format Phusion Passenger expects it.
+ * Instead of running `meteor run`, you ran `passenger start`. This command starts Phusion Passenger in its Standalone mode. The Standalone mode does not require Nginx or Apache.
+ * Passenger is now serving and managing your application on its default port, 3000.
 
-<a name="port_binding"></a>
-### Port binding
+Instead of using the `meteor` command to control your application, you're now supposed to use Passenger to control your application. And in case of Passenger Standalone, that means using the `passenger` command.
 
-There is also some magic involved with regard to port binding. Normally, a Node.js app binds a server socket on a certain port by calling `listen()` on an `http.Server` object. But when run in Phusion Passenger, this control is inversed:
-
- 1. The user tells Phusion Passenger which port to listen on (if not specified, port 3000 is chosen).
- 2. Phusion Passenger makes the Node.js app listen on some other, randomly available port.
- 3. Phusion Passenger forwards requests to Node.js. This is what allows Phusion Passenger to load balance between multiple Node.js processes.
-
-Phusion Passenger implements this on the Node.js side by hooking into the first `http.Server` object in your app that calls `listen()`. That http.Server object will be selected as the server object to receive requests.
-
-When run in Phusion Passenger, the port number that you pass to `listen()` is irrelevant and has no effect. Instead of 3000 we could just as easily have written 4000. The fact that Phusion Passenger Standalone runs on port 3000 by default is not related to what you pass you `listen()`.
-
-This means that most Node.js applications will work out of the box on Phusion Passenger, even if they are already configured to run on a specific port.
-
-<a name="changing_the_port"></a>
-### Changing the port
-
-Since control is inversed, you -- the user -- control a lot of the operational parameters of your application by configuring Passenger. This also means that -- to a limited extend -- you don't have to write extra code to make your app configurable: Passenger already takes care of that for you.
-
-Let's continue with some basic operational configuration. Passenger Standalone runs on port 3000 by default. You can tell it to run on another port by passing the `--port` option. Press Ctrl-C to stop your existing Passenger Standalone instance, and run:
+For example, to change the port that your application runs on, you don't run `meteor run --port`. You run `passenger start --port`. Let's try that out. Press Ctrl-C to stop your existing Passenger Standalone instance, and run:
 
     $ passenger start --port 3001
     =============== Phusion Passenger Standalone web server started ===============
-    PID file: /Users/phusion/passenger_node_test/passenger.3001.pid
-    Log file: /Users/phusion/passenger_node_test/passenger.3001.log
+    PID file: /Users/phusion/leaderboard/passenger.3001.pid
+    Log file: /Users/phusion/leaderboard/passenger.3001.log
     Environment: development
     Accessible via: http://0.0.0.0:3001/
     
@@ -225,12 +204,7 @@ Let's continue with some basic operational configuration. Passenger Standalone r
     Problems? Check http://www.modrails.com/documentation/Users%20guide%20Standalone.html#troubleshooting
     ===============================================================================
 
-Let's try it out. Open another terminal and run:
-
-    $ curl http://rack.test:3001/
-    hello world!
-
-Voila, it worked! Notice that `app.js` still calls `listen(3000)`? As explained before, the argument passed to `listen()` doesn't have any effect. Only the `--port` option does.
+Now open http://0.0.0.0:3001/ in your browser, and verify that it works.
 
 <a name="process_spawning"></a>
 ### Process spawning
