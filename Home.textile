@@ -1,8 +1,0 @@
-Welcome to the Phusion Passenger wiki!
-
-Pages:
-* [[Puma vs Phusion Passenger]]
-* [[Node.js tutorial|Phusion Passenger: Node.js tutorial]]
-* [[Debugging application startup problems]]
-* [[Resetting RVM gemsets]]
-* [[Misc FAQs]]

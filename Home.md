@@ -1,0 +1,12 @@
+Welcome to the Phusion Passenger wiki! This wiki contains all sorts of miscellaneous documentation.
+
+**Learn more about Passenger:** [Website](https://www.phusionpassenger.com/) | [Documentation](https://www.phusionpassenger.com/documentation_and_support) | [Support resources](https://www.phusionpassenger.com/documentation_and_support) | [Github](https://github.com/phusion/passenger) | [Twitter](https://twitter.com/phusion_nl) | [Blog](http://blog.phusion.nl/)
+
+***
+
+Wiki pages:
+* [[Puma vs Phusion Passenger]]
+* [[Node.js tutorial|Phusion Passenger: Node.js tutorial]]
+* [[Debugging application startup problems]]
+* [[Resetting RVM gemsets]]
+* [[Misc FAQs]]
