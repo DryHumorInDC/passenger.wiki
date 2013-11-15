@@ -10,6 +10,7 @@
     * [Why use Node.js on Phusion Passenger?](#why)
     * [How does it work?](#how_does_it_work)
     * [Multiple integration modes](#multiple_integration_modes)
+    * [What Phusion Passenger doesn't do](#what_passenger_doesnt_do)
  2. [Getting started](#getting_started)
     * [Installing](#installing)
     * [Prepare your app](#prepare_your_app)
@@ -25,14 +26,18 @@
  4. [Deploying to production](#deploying_to_production)
     * [Deploying Standalone](#deploying_standalone)
     * [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
+    * [The first request is slower](#first_request_is_slower)
     * [Configuring the Nginx/Apache integration mode](#configuring_nginx_apache_mode)
+    * [Redeploying (restarting) an application](#restarting_an_app)
     * [Automatic user switching](#automatic_user_switching)
+ 5. [Using Passenger in development](#using_passenger_in_dev)
     * [Should Passenger be used in development as well?](#should_use_passenger_in_development)
- 5. [Caveats](#caveats)
+    * [Restarting your application on every request](#restarting_on_every_request)
+ 6. [Caveats](#caveats)
     * [Don't mess with stdout or stderr](dont_mess_with_stdout_or_stderr)
- 6. [Management and inspection](#management_and_inspection)
- 7. [Troubleshooting](#troubleshooting)
- 8. [Conclusion](#conclusion)
+ 7. [Management and inspection](#management_and_inspection)
+ 8. [Troubleshooting](#troubleshooting)
+ 9. [Conclusion](#conclusion)
     * [Passenger's background: where did it come from?](#background)
     * [Further reading](#further_reading)
     * [Your feedback is valuable!](#feedback)
@@ -101,6 +106,24 @@ Note that "Nginx" in the previous diagram can be replaced by "Apache". This is b
  * An Nginx integration mode, which works as previously described.
  * An Apache integration mode, which is exactly like the Nginx integration mode, but with Apache.
  * A Standalone mode. Whereas the Nginx integration mode requires you to install and configure Nginx, the Standalone mode works as a single standalone server. Under the hood it still uses Nginx and things still work like in the previous diagram, but all the complexity is encapsulated in a single command on the command line.
+
+<a name="what_passenger_doesnt_do"></a>
+### What Phusion Passenger doesn't do
+
+Passenger follows the Unix philosophy of doing a small number of things, but doing them well. So there are a number of things that are (currently) outside Passenger's scope. Passenger may or may not take care of some of these some time in the future.
+
+ * **Setting up a server with an operating system**<br>
+   Passenger assumes that you already have a server with an working operating system on it. Passenger is not a hosting service. It is software that is to be installed on a server.
+ * **Installing Node.js**<br>
+   To run Node.js apps on Passenger, you must already have Node.js installed. Passenger doesn't do that for you. Passenger doesn't care how you install Node.js though; you sometimes just need to tell Passenger where Node.js is.
+ * **Transferring the application code and files to the server**<br>
+   Passenger does not transfer the application code and files to the server for you. To do this, you must use tools like Git, scp, FTP, Capistrano, Fabric, etc. Passenger assumes that the application code and files are already on the server, and does not care which tool you use to make that so.
+ * **Installing application dependencies**<br>
+   Passenger does not install your application's dependencies for you.
+ * **Managing the database**<br>
+   If your application requires a database, then Passenger does not install that database for you, nor does it sets up database accounts and tables for you. They must already be set up by the time you deploy your application to Passenger.
+ * **Managing auxiliary daemons and services**<br>
+   If your application requires additional daemons and services, e.g. Memcached or Redis, then Passenger does not manage those. They must already be running.
 
 <a name="getting_started" />
 ## 2. Getting started
@@ -339,10 +362,14 @@ The Nginx integration mode and the Apache integration mode, which we're going to
 <a name="deploying_standalone"></a>
 ### Deploying Standalone
 
-Deploying the Standalone mode is by far the easiest.
+If you have no experience with Nginx and Apache, then deploying the Standalone mode directly is by far the easiest. This way you don't have to deal with Nginx and Apache at all.
+
+On the downside - unless you're using the [Mass Deployment](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#mass_deployment) feature in the [Enterprise variant](https://www.phusionpassenger.com/enterprise) - Passenger Standalone can only serve 1 Node.js application at the same time. Serving multiple applications at the same time requires you to start multiple Passenger Standalone instances, and to attach them to a reverse proxy. That makes things quite complicated, so if you want to serve multiple applications then you should use the Nginx or Apache integration mode.
+
+Anyway, here's how you deploy a single Passenger Standalone instance to production.
 
  1. [Install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server.
- 2. Copy over your application to your server.
+ 2. Copy over your application to your server and install its dependencies, set up a database for it, etc.
  3. Login to your server and change the working directory to your application.
  4. Run Passenger Standalone on port 80, and after binding to port 80, drop its privileges. Also tell it to daemonize into the background.
 
@@ -354,18 +381,13 @@ Deploying the Standalone mode is by far the easiest.
 <a name="deploying_on_nginx_or_apache"></a>
 ### Deploying on Nginx or Apache
 
-Phusion Passenger also has an Nginx integration mode and an Apache integration mode. In these modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server
+In the Nginx and Apache integration modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server. If you already have experience with Nginx or Apache then these modes are better suited for you. These modes make it trivial to serve multiple Node.js applications.
 
-First, [install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server. Then deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
+First, [install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server.
+
+Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
 
 Note that the document root must point to the **public** directory of the app! Suppose the app is located in `/webapps/foo`, then:
-
-Apache:
-
-    <VirtualHost *:80>
-        ServerName www.foo.com
-        DocumentRoot /webapps/foo/public
-    </VirtualHost>
 
 Nginx:
 
@@ -375,12 +397,34 @@ Nginx:
         passenger_enabled on;
     }
 
+Apache:
+
+    <VirtualHost *:80>
+        ServerName www.foo.com
+        DocumentRoot /webapps/foo/public
+    </VirtualHost>
+
 If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/hosts is configured to route to the web server in question), the request will be handled by your Node.js application.
+
+<a name="first_request_is_slower"></a>
+### The first request is slower
+
+Notice that the first request that you made to http://www.foo.com/ is slower than usual? That's because when run in the Nginx or Apache integration mode, your application is not started until the first request. You can make Passenger start your application during web server startup by using these configuration options:
+
+ * [passenger_pre_start (Nginx)](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#PassengerPreStart)
+ * [PassengerPreStart (Apache)](http://www.modrails.com/documentation/Users%20guide%20Apache.html#PassengerPreStart)
 
 <a name="configuring_nginx_apache_mode"></a>
 ### Configuring the Nginx/Apache integration mode
 
 While the Standalone mode is usually configured through command line options, the Nginx/Apache integration modes are configured through the Nginx/Apache configuration files. There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to [the Phusion Passenger manuals](http://www.modrails.com/documentation/Users%20guide.html).
+
+<a name="restarting_an_app"></a>
+### Redeploying (restarting) an application
+
+Suppose that you've deployed a new version of your application. The old version is still running, so how do you make it restart?
+
+As explained in [Prepare your app](#prepare_your_app), you can trigger a restart by touching the file `tmp/restart.txt`. On the next request, your application will be restarted: the old processes will be gone, and Passenger will spawn new processes.
 
 <a name="automatic_user_switching"></a>
 ### Automatic user switching
@@ -391,6 +435,9 @@ Passenger has had a remedy for this problem since version 1.0, through the [Auto
 
 Note that Automatic User Switching is only supported in the Nginx and Apache integration modes, not in Standalone.
 
+<a name="using_passenger_in_dev"></a>
+## 5. Using Passenger in development
+
 <a name="should_use_passenger_in_development"></a>
 ### Should Passenger be used in development as well?
 
@@ -398,8 +445,15 @@ With all the focus on production, should Passenger be used during development as
 
 Let me be clear: you are in no way obliged to use Passenger in development. You can develop in pure Node.js, then deploy with Passenger. But it is generally a good idea to let your development environment match the production environment as closely as possible. Otherwise you may run into unexpected problems during production.
 
+<a name="restarting_on_every_request"></a>
+### Restarting your application on every request
+
+Passenger also provides one nice development feature: the ability to restart your application on every request. If you're not using a Node.js framework that supports hot code reloading during development, then the mechanism that Passenger provides is a nice alternative.
+
+To activate this mechanism, create the file `tmp/always_restart.txt`. As long as the file exists, Passenger will restart your application on every request.
+
 <a name="caveats"></a>
-## 5. Caveats
+## 6. Caveats
 
 <a name="dont_mess_with_stdout_or_stderr"></a>
 ### Don't mess with stdout or stderr
@@ -407,7 +461,7 @@ Let me be clear: you are in no way obliged to use Passenger in development. You 
 Phusion Passenger uses stdout and stderr to communicate with the application. It is safe for you to log messages to stdout and stderr, but don't do things like redirecting them to a file. Doing so will make Phusion Passenger think your app froze during startup, because it never receives a message back.
 
 <a name="management_and_inspection"></a>
-## 6. Management and inspection
+## 7. Management and inspection
 
 The `passenger-status` tool allows you to inspect Phusion Passenger and the currently application's state, such as what processes exist, how much memory and CPU they use, how many requests they've processed, etc. You've already been introduced to this tool in section [Understanding what happened](#understanding_what_happened).
 
@@ -420,7 +474,7 @@ And there is another tool: `passenger-memory-stats`. This tool allows you to ins
  * The metrics displayed by passenger-status are gathered by internal Phusion Passenger processes that run in the background. passenger-memory-stats displays information by querying `ps`. If the Phusion Passenger internal processes are malfunctioning, then passenger-memory-stats still works.
 
 <a name="troubleshooting"></a>
-## 7. Troubleshooting
+## 8. Troubleshooting
 
 If something doesn't work properly then the first place to look at is the global web server error log. This is because Phusion Passenger's stdout and stderr, as well as the stdout/stderr of all spawned applications, are redirected to the error log. You may find the error reason there.
 
@@ -434,7 +488,7 @@ Do you not see a useful message in the log file? Raise [PassengerLogLevel](http:
 If things still don't work, try consulting [the Troubleshooting section in the manual](http://modrails.com/documentation/Users%20guide.html#troubleshooting). Or you can consult one of the [support resources](https://www.phusionpassenger.com/support).
 
 <a name="conclusion"></a>
-## 8. Conclusion
+## 9. Conclusion
 
 <a name="background"></a>
 ### Passenger's background: where did it come from?
