@@ -1,0 +1,43 @@
+This Wiki page is written in response to some concerns that Phusion Passenger enforcing a specific directory structure for Node.js applications. As of version 4.0.25, Passenger does not impose any structure, and you can use whatever structure you want with a bit of configuration.
+
+## Example
+
+Normally, Passenger expects the entry point to be app.js, and expects a `public` and a `tmp` directory. But suppose that you have an application with the following structure that does not fit the Passenger-expected structure at all:
+
+    /webapps/foo
+      |
+      +-- server.js
+      |
+      +-- lib
+      |
+      +-- node_modules
+      |
+      +-- static_files
+
+Here's how you can make this work:
+
+    server {
+        listen 80;
+        server_name www.foo.com;
+
+        # Tell Passenger where the app is.
+        passenger_app_root /webapps/foo;
+        passenger_enabled on;
+
+        # The static assets are in `static_files` instead, so tell Nginx about it.
+        root /webapps/foo/static_files;
+        
+        # There is no `tmp` dir. No problem, we can tell Passenger
+        # to look for restart.txt in /webapps/foo instead.
+        passenger_restart_dir /webapps/foo;
+    }
+
+## Don't want Nginx to serve static files?
+
+Set `root` to a nonexistant directory, like this:
+
+    root /nowhere;
+
+## Don't want to use restart.txt for restarting the app?
+
+No problem! You can restart your app by looking for its PIDs in `passenger-status`, then killing them with `kill`. Passenger will respawn them either at the next request or within 5 seconds.
