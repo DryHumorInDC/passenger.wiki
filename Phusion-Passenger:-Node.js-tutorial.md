@@ -133,7 +133,7 @@ Passenger follows the Unix philosophy of doing a small number of things, but doi
 
 Visit [the Phusion Passenger download page](https://www.phusionpassenger.com/download#open_source). There are tailor-made, polished installation methods for OS X, Debian/Ubuntu, Heroku, etc. :)
 
-Node.js support has been added in version 4.0.21, so make sure you get a version that is recent enough.
+Make sure you get a version that is recent enough. This tutorial assumes at least version 4.0.24.
 
 <a name="prepare_your_app"></a>
 ### Prepare your app
