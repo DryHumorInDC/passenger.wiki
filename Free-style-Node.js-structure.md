@@ -1,4 +1,4 @@
-This Wiki page is written in response to some concerns that Phusion Passenger enforcing a specific directory structure for Node.js applications. As of version 4.0.25, Passenger does not impose any structure, and you can use whatever structure you want with a bit of configuration.
+This Wiki page is written in response to some concerns that Phusion Passenger enforcing a specific directory structure for Node.js applications. As of version 4.0.25, Passenger does not impose any structure, and you can use whatever structure you want with a bit of configuration. This demo shows you that Passenger can be very flexible.
 
 ## Example
 
@@ -14,7 +14,9 @@ Normally, Passenger expects the entry point to be app.js, and expects a `public`
       |
       +-- static_files
 
-Here's how you can make this work:
+Here's how you can make this work.
+
+In the Nginx mode:
 
     server {
         listen 80;
@@ -24,6 +26,10 @@ Here's how you can make this work:
         passenger_app_root /webapps/foo;
         passenger_enabled on;
 
+        # The entry point is server.js, not app.js. Tell Passenger
+        # about this.
+        passenger_app_type node;
+        passenger_startup_file server.js;
         # The static assets are in `static_files` instead, so tell Nginx about it.
         root /webapps/foo/static_files;
         
@@ -32,11 +38,20 @@ Here's how you can make this work:
         passenger_restart_dir /webapps/foo;
     }
 
+In the Standalone mode:
+
+    cd /webapps/foo
+    passenger start --app-type=node --startup-file=server.js --restart-dir=/webapps/foo --static-files-dir=/webapps/foo/static_files
+
 ## Don't want Nginx to serve static files?
 
 Set `root` to a nonexistant directory, like this:
 
     root /nowhere;
+
+or
+
+    --static-files-dir=/nowhere
 
 ## Don't want to use restart.txt for restarting the app?
 
