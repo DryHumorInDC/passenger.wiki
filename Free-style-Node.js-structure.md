@@ -1,4 +1,4 @@
-We've received some concerns from Node.js users about [Phusion Passenger](https://github.com/phusion/passenger/wiki/Phusion-Passenger:-Node.js-tutorial) enforcing a specific directory structure for Node.js applications. Passenger is under very active and we value community feedback, so we've addressed these concerns in version 4.0.25, the next version of Passenger that will be released in a few weeks from now.
+We've received some concerns from Node.js users about [Phusion Passenger](https://github.com/phusion/passenger/wiki/Phusion-Passenger:-Node.js-tutorial) enforcing a specific directory structure for Node.js applications. Passenger is under very active development, and we value community feedback, so we've addressed these concerns in version 4.0.25, the next version of Passenger that will be released in a few weeks from now.
 
 Starting from version 4.0.25, Passenger does not impose any structure, and you can use whatever structure you want with a bit of configuration. This demo shows you that Passenger can be very flexible.
 
