@@ -107,6 +107,8 @@ Note that "Nginx" in the previous diagram can be replaced by "Apache". This is b
  * An Apache integration mode, which is exactly like the Nginx integration mode, but with Apache.
  * A Standalone mode. Whereas the Nginx integration mode requires you to install and configure Nginx, the Standalone mode works as a single standalone server. Under the hood it still uses Nginx and things still work like in the previous diagram, but all the complexity is encapsulated in a single command on the command line.
 
+[The manual documents the differences between the multiple integration modes.](http://modrails.com/documentation/Users%20guide.html) In this tutorial, we'll first introduce you to the Standalone mode because it's the easiest to work with. Then we'll slowly cover the other modes as well.
+
 <a name="what_passenger_doesnt_do"></a>
 ### What Passenger doesn't do
 
@@ -357,7 +359,7 @@ The Nginx integration mode and the Apache integration mode, which we're going to
 <a name="deploying_to_production"></a>
 ## 4. Deploying to production
 
-[As mentioned before](#multiple_integration_modes), Passenger has multiple integration modes. All of them are fit for production. So let's go over them.
+[As mentioned before](#multiple_integration_modes), Passenger has multiple integration modes. You've only worked with the Standalone mode so far. All modes are fit for production, but you might prefer a specific mode in production. So let's go over them.
 
 <a name="deploying_standalone"></a>
 ### Deploying Standalone
