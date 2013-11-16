@@ -2,7 +2,6 @@ THIS DOCUMENT IS A WORK IN PROGRESS! It's likely inaccurate. Don't read it yet a
 
 Note to myself:
 
- * Rework process spawning section. Does Meteor support multiple processes at all?
  * The memory and CPU statistics in passenger-status are not accurate during development, and likely can't be made accurate. Should be documented under the Caveats section.
 
 --------
@@ -140,7 +139,7 @@ Passenger follows the Unix philosophy of doing a small number of things, but doi
 
 Visit [the Phusion Passenger download page](https://www.phusionpassenger.com/download#open_source). There are tailor-made, polished installation methods for OS X, Debian/Ubuntu, Heroku, etc. :)
 
-Meteor support has been added in version 4.0.23, so make sure you get a version that is recent enough.
+Make sure you get a version that is recent enough. This tutorial assumes at least version 4.0.24.
 
 <a name="prepare_your_app"></a>
 ### Prepare your app
@@ -283,20 +282,6 @@ So what does this mean for you?
 
 You might especially be interested in this article: [Tuning Phusion Passenger's concurrency settings](http://blog.phusion.nl/2013/03/12/tuning-phusion-passengers-concurrency-settings/).
 
-<a name="process_supervision"></a>
-### Process supervision
-
-The cool thing about Passenger is that it restarts processes that crash! Let's try it out. Tell Passenger to spawn two processes.
-
-    passenger start --min-instances 2
-
-Run `passenger-status` and obtain the PID of a random process. Then kill that process to simulate a crash.
-
-    passenger-status
-    kill <PID>
-
-Wait a few seconds, and run `passenger-status` again. Notice that the original process is gone, but that it has been replaced by another one!
-
 <a name="characteristics_multi_process"></a>
 ### The characteristics of having multiple processes
 
@@ -308,9 +293,11 @@ This is in contrast to threads. A thread runs inside a process, so if a thread c
 
 But you can't change variables in your program and expect all *processes* to see the changes. They don't. So how do you communicate changes to all your processes? By using a shared data store, which can be:
 
- * The database.
+ * The database (e.g. MongoDB).
  * Redis.
  * Memcached.
+
+When Meteor is run in multiple processes, clients that are served by different processes don't see each others' changes immediately. Instead, it takes 10 seconds before they see each other's updates, because Meteor currently refreshes the data every 10 seconds. The Meteor team is going to remedy that in version 1.0 by using the MongoDB activity firehose, but for now there is a 10 seconds delay. You can learn more [here](http://differential.io/blog/the-current-challenges-of-building-a-meteor-app) (see "Scaling is scary").
 
 Another characteristic about processes is that, if one process crashes, others are unaffected. This is also in contrast to threads: if a thread crashes and is unable to recover from the crash, then the entire process crashes with all its threads in it.
 
@@ -333,7 +320,7 @@ The Nginx integration mode and the Apache integration mode, which we're going to
 
 If you have no experience with Nginx and Apache, then deploying the Standalone mode directly is by far the easiest. This way you don't have to deal with Nginx and Apache at all.
 
-On the downside - unless you're using the [Mass Deployment](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#mass_deployment) feature in the [Enterprise variant](https://www.phusionpassenger.com/enterprise) - Passenger Standalone can only serve 1 Node.js application at the same time. Serving multiple applications at the same time requires you to start multiple Passenger Standalone instances, and to attach them to a reverse proxy. That makes things quite complicated, so if you want to serve multiple applications then you should use the Nginx or Apache integration mode.
+On the downside - unless you're using the [Mass Deployment](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#mass_deployment) feature in the [Enterprise variant](https://www.phusionpassenger.com/enterprise) - Passenger Standalone can only serve 1 Meteor application at the same time. Serving multiple applications at the same time requires you to start multiple Passenger Standalone instances, and to attach them to a reverse proxy. That makes things quite complicated, so if you want to serve multiple applications then you should use the Nginx or Apache integration mode.
 
 Anyway, here's how you deploy a single Passenger Standalone instance to production.
 
@@ -350,7 +337,7 @@ Anyway, here's how you deploy a single Passenger Standalone instance to producti
 <a name="deploying_on_nginx_or_apache"></a>
 ### Deploying on Nginx or Apache
 
-In the Nginx and Apache integration modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server. If you already have experience with Nginx or Apache then these modes are better suited for you. These modes make it trivial to serve multiple Node.js applications.
+In the Nginx and Apache integration modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server. If you already have experience with Nginx or Apache then these modes are better suited for you. These modes make it trivial to serve multiple Meteor applications.
 
 First, [install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server.
 
