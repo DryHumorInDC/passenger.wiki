@@ -360,7 +360,7 @@ This is why Passenger likes having multiple processes. If one process crashes, n
 
 Many Node.js web frameworks use the NODE_ENV environment variable to determine whether they should operate in development or in production mode. Phusion Passenger automatically sets this environment variable.
 
-The Standalone is primarily meant to be a development tool, so it sets `NODE_ENV` to `development` by default. You can change this by passing `--environment`:
+The Standalone mode is primarily meant to be a development tool, so it sets `NODE_ENV` to `development` by default. You can change this by passing `--environment`:
 
     passenger start --environment production
 
