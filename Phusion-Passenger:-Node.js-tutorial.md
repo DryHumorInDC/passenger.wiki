@@ -135,12 +135,16 @@ Passenger follows the Unix philosophy of doing a small number of things, but doi
 
 Visit [the Phusion Passenger download page](https://www.phusionpassenger.com/download#open_source). There are tailor-made, polished installation methods for OS X, Debian/Ubuntu, Heroku, etc. :)
 
-Make sure you get a version that is recent enough. This tutorial assumes at least version 4.0.24.
+Make sure you get a version that is recent enough. This tutorial assumes at least version 4.0.29.
 
 <a name="prepare_your_app"></a>
 ### Prepare your app
 
-A Node.js app in Phusion Passenger must follow this structure.
+One of the philosophies behind Phusion Passenger is *convention over configuration*. In practice, many web apps share many structural commonalities. For example, many web frameworks use `server.js` as the program's entry point, and most web apps have a directory in which they store static assets.
+
+Phusion Passenger leverages this property to make your life easier. It assumes this common structure by default. If its assumptions are correct, then you don't have to configure anything, and everything just works. In the few cases where its assumptions are not correct, you can tell it what the structure actually is, by passing a few configuration options.
+
+Here is the structure that Phusion Passenger assumes by default:
 
 ```
 application directory
@@ -152,11 +156,11 @@ application directory
   +-- tmp/
 ```
 
-`app.js` is the entry point of your application. Phusion Passenger starts your application by loading that file. It must register a request handler, as documented later.
+ * `app.js` is the entry point of your application. Phusion Passenger starts your application by loading that file. It must register a request handler, as documented later.
+ * The `public` directory contains static files. All files in this directory are automatically served by the web server. For example, if there's a file `public/foo.jpg`, then any requests to `/foo.jpg` will be handled by the web server, and never passed to the application.
+ * The `tmp` directory can be used by the application, but is also used by Phusion Passenger for restarting the application. By touching the file `tmp/restart.txt`, Phusion Passenger will restart the application on the next request. This seemingly strange mechanism comes from the fact that Phusion Passenger is designed to be friendly to shared hosters which only provide FTP access and no SSH access.
 
-The `public` directory contains static files. All files in this directory are automatically served by the web server. For example, if there's a file `public/foo.jpg`, then any requests to `/foo.jpg` will be handled by the web server, and never passed to the application.
-
-The `tmp` directory can be used by the application, but is also used by Phusion Passenger for restarting the application. By touching the file `tmp/restart.txt`, Phusion Passenger will restart the application on the next request. This seemingly strange mechanism comes from the fact that Phusion Passenger is designed to be friendly to shared hosters which only provide FTP access and no SSH access.
+Perhaps your app only follows this convention partially, or perhaps not at all. For simplicity reasons, this tutorial will first cover apps that follow this convention, so for now please modify your app to fit this structure. This tutorial will later teach you how to make Passenger work with any structure.
 
 <a name="example_app"></a>
 ### Example app
@@ -254,7 +258,7 @@ Voila, it worked! Notice that `app.js` still calls `listen(3000)`? As explained 
 Remember the diagram from [How does it work](#how_does_it_work)? At its core, Passenger is a process manager and starts and stops Node.js processes for you. How can you see what processes are running? There's a tool for that! `passenger-status` gives you an overview of all your processes, how much CPU and memory they're using, etc.
 
     $ passenger-status
-    Version : 4.0.24
+    Version : 4.0.29
     Date    : 2013-11-14 21:55:30 +0100
     Instance: 25002
     ----------- General information -----------
@@ -276,7 +280,7 @@ By default, Passenger only starts a single Node.js process per application. We c
 Now open another terminal and run:
 
     $ passenger-status
-    Version : 4.0.24
+    Version : 4.0.29
     Date    : 2013-11-14 21:58:20 +0100
     Instance: 25019
     ----------- General information -----------
@@ -298,7 +302,7 @@ As you can see, there are now two Node.js processes. Passenger automatically bal
 <a name="max_number_of_processes"></a>
 ### Maximum number of processes
 
-Passenger is designed to be *safe and robust* as well. That means it tries very hard not to overuse your server's resources and make it crash. For this reason, Passenger has a setting which controls the maximum number of application processes it may spawn. It will never spawn more than this number of processes unless you explicitly increase the limit. The limit is controlled with `--max-pool-size`, and at the time of writing (version 4.0.24) the default is 6.
+Passenger is designed to be *safe and robust* as well. That means it tries very hard not to overuse your server's resources and make it crash. For this reason, Passenger has a setting which controls the maximum number of application processes it may spawn. It will never spawn more than this number of processes unless you explicitly increase the limit. The limit is controlled with `--max-pool-size`, and at the time of writing (version 4.0.29) the default is 6.
 
 For example, try running:
 
@@ -355,6 +359,8 @@ This is why Passenger likes having multiple processes. If one process crashes, n
 There are many more configuration options. Configuration depends on the integration mode. So far we've only covered the Standalone mode. You can learn more about configuring the Standalone mode in [the Passenger Standalone manual](http://www.modrails.com/documentation/Users%20guide%20Standalone.html).
 
 The Nginx integration mode and the Apache integration mode, which we're going to cover later in this tutorial, are configured differently. They too have [their own manuals](http://www.modrails.com/documentation/Users%20guide.html) which cover configuration.
+
+If your app does not follow the convention laid out in [Prepare your app](#prepare_your_app), then you can tell Phusion Passenger about its structure by [[following this guide|Free style Node.js structure]].
 
 <a name="deploying_to_production"></a>
 ## 4. Deploying to production
