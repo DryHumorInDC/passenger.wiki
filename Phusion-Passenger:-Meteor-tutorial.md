@@ -420,27 +420,39 @@ In the Nginx and Apache integration modes, Phusion Passenger acts as an Nginx or
 
 First, [install Phusion Passenger in Nginx or in Apache mode](https://www.phusionpassenger.com/download#open_source). Deploying an app is then a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
 
-Note that the document root must point to the **public** directory of the app! Suppose the app is located in `/webapps/foo`, then:
+Note that the document root must point to the **public** directory of the app!
 
 Nginx:
 
     server {
         server_name www.foo.com;
-        root /webapps/foo/public;
+        root /webapps/leaderboard/public;
         passenger_enabled on;
+        passenger_set_cgi_param MONGO_URL mongodb://localhost:3002/meteor;
+        passenger_set_cgi_param ROOT_URL http://www.foo.com;
+
+        # Set these ONLY if your app is a Meteor bundle!
+        #passenger_app_type node;
+        #passenger_startup_file main.js;
     }
 
 Apache:
 
     <VirtualHost *:80>
         ServerName www.foo.com
-        DocumentRoot /webapps/foo/public
+        DocumentRoot /webapps/leaderboard/public
+        SetEnv MONGO_URL=mongodb://localhost:3002/meteor
+        SetEnv ROOT_URL=http://www.foo.com
+
+        # Set these ONLY if your app is a Meteor bundle!
+        #PassengerAppType node
+        #PassengerStartupFile main.js
     </VirtualHost>
 
 If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/hosts is configured to route to the web server in question), the request will be handled by your Meteor application.
 
 <a name="first_request_is_slower"></a>
-### The first request is slower
+#### The first request is slower
 
 Notice that the first request that you made to http://www.foo.com/ is slower than usual? That's because when run in the Nginx or Apache integration mode, your application is not started until the first request. You can make Passenger start your application during web server startup by using these configuration options:
 
@@ -448,12 +460,12 @@ Notice that the first request that you made to http://www.foo.com/ is slower tha
  * [PassengerPreStart (Apache)](http://www.modrails.com/documentation/Users%20guide%20Apache.html#PassengerPreStart)
 
 <a name="configuring_nginx_apache_mode"></a>
-### Configuring the Nginx/Apache integration mode
+#### Configuration
 
 While the Standalone mode is usually configured through command line options, the Nginx/Apache integration modes are configured through the Nginx/Apache configuration files. There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to [the Phusion Passenger manuals](http://www.modrails.com/documentation/Users%20guide.html).
 
 <a name="restarting_an_app"></a>
-### Redeploying (restarting) an application
+#### Redeploying (restarting) an application
 
 Suppose that you've deployed a new version of your application. The old version is still running, so how do you make it restart?
 
@@ -462,9 +474,9 @@ As explained in [Prepare your app](#prepare_your_app), you can trigger a restart
 <a name="automatic_user_switching"></a>
 ### Automatic user switching
 
-Nginx and Apache are usually configured to run as the `www` user. Does that mean your Node.js applications are also run as that user? The answer is no. Since Passenger was designed to be multitenant, we wouldn't want one Node.js application to be able to modify and mess with the files of another Node.js application on the same machine, especially not because of a vulnerability in the application. So running all Node.js applications under the same user as the web server would open a huge security hole.
+Nginx and Apache are usually configured to run as the `www` user. Does that mean your Meteor applications are also run as that user? The answer is no. Since Passenger was designed to be multitenant, we wouldn't want one application to be able to modify and mess with the files of another application on the same machine, especially not because of a vulnerability in the application. So running all applications under the same user as the web server would open a huge security hole.
 
-Passenger has had a remedy for this problem since version 1.0, through the [Automatic User Switching](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#user_switching) feature. Simply put, your Node.js application is run as the owner of `app.js`, unless you configure it otherwise. Of course you still have to make sure that each of your applications is owned by another user.
+Passenger has had a remedy for this problem since version 1.0, through the [Automatic User Switching](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#user_switching) feature. Simply put, your Meteor application is run as the owner of the `.meteor` directory (when deploying a raw Meteor app directory) or the owner of the `main.js` file (when deploying a Meteor bundle), unless you configure it otherwise. Of course you still have to make sure that each of your applications is owned by another user.
 
 Note that Automatic User Switching is only supported in the Nginx and Apache integration modes, not in Standalone.
 
@@ -476,14 +488,7 @@ Note that Automatic User Switching is only supported in the Nginx and Apache int
 
 With all the focus on production, should Passenger be used during development as well? Yes it should!
 
-Let me be clear: you are in no way obliged to use Passenger in development. You can develop in pure Node.js, then deploy with Passenger. But it is generally a good idea to let your development environment match the production environment as closely as possible. Otherwise you may run into unexpected problems during production.
-
-<a name="restarting_on_every_request"></a>
-### Restarting your application on every request
-
-Passenger also provides one nice development feature: the ability to restart your application on every request. If you're not using a Node.js framework that supports hot code reloading during development, then the mechanism that Passenger provides is a nice alternative.
-
-To activate this mechanism, create the file `tmp/always_restart.txt`. As long as the file exists, Passenger will restart your application on every request.
+Let me be clear: you are in no way obliged to use Passenger in development. You can develop in pure Meteor, then deploy with Passenger. But it is generally a good idea to let your development environment match the production environment as closely as possible. Otherwise you may run into unexpected problems during production.
 
 <a name="caveats"></a>
 ## 6. Caveats
@@ -540,7 +545,7 @@ Please take a look at [the extensive documentation](https://www.phusionpassenger
 <a name="feedback"></a>
 ### Your feedback is valuable!
 
-We'd like to hear from you if you're using Phusion Passenger to host Node.js apps! If there are any problems, or even if there are no problems, we'd like to know. Please send an email to [the community discussion forum](http://groups.google.com/group/phusion-passenger). Thank you!
+We'd like to hear from you if you're using Phusion Passenger to host Meteor apps! If there are any problems, or even if there are no problems, we'd like to know. Please send an email to [the community discussion forum](http://groups.google.com/group/phusion-passenger). Thank you!
 
 [<img src="http://www.phusion.nl/assets/logo.png">](http://www.phusion.nl/)
 
