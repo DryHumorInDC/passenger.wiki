@@ -303,7 +303,7 @@ When Meteor is run in multiple processes, clients that are served by different p
 
 Another characteristic about processes is that, if one process crashes, others are unaffected. This is also in contrast to threads: if a thread crashes and is unable to recover from the crash, then the entire process crashes with all its threads in it.
 
-This is why Passenger likes having multiple processes. If one process crashes, no problem, the other can (temporarily) take over while Passenger spawns a new one. This is also why Passenger itself is its own process: so that Node.js can't take down Passenger.
+This is why Passenger likes having multiple processes. If one process crashes, no problem, the other can (temporarily) take over while Passenger spawns a new one. This is also why Passenger itself is its own process: so that Meteor and Node.js can't take down Passenger.
 
 <a name="further_configuration"></a>
 ### Further configuration
@@ -341,9 +341,7 @@ Anyway, here's how you deploy a single Passenger Standalone instance to producti
 
 In the Nginx and Apache integration modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server. If you already have experience with Nginx or Apache then these modes are better suited for you. These modes make it trivial to serve multiple Meteor applications.
 
-First, [install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server.
-
-Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
+First, [install Phusion Passenger in Nginx or in Apache mode](https://www.phusionpassenger.com/download#open_source). Deploying an app is then a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
 
 Note that the document root must point to the **public** directory of the app! Suppose the app is located in `/webapps/foo`, then:
 
@@ -362,7 +360,7 @@ Apache:
         DocumentRoot /webapps/foo/public
     </VirtualHost>
 
-If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/hosts is configured to route to the web server in question), the request will be handled by your Node.js application.
+If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/hosts is configured to route to the web server in question), the request will be handled by your Meteor application.
 
 <a name="first_request_is_slower"></a>
 ### The first request is slower
