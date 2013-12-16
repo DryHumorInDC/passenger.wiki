@@ -35,7 +35,8 @@
     * [Should Passenger be used in development as well?](#should_use_passenger_in_development)
     * [Restarting your application on every request](#restarting_on_every_request)
  6. [Caveats](#caveats)
-    * [Don't mess with stdout or stderr](dont_mess_with_stdout_or_stderr)
+    * [Don't mess with stdout or stderr](#dont_mess_with_stdout_or_stderr)
+    * [CPU and memory statistics are only accurate for Meteor bundles](#cpu_mem_stats_only_accurate_for_meteor_bundles)
  7. [Management and inspection](#management_and_inspection)
  8. [Troubleshooting](#troubleshooting)
  9. [Conclusion](#conclusion)
@@ -490,6 +491,7 @@ Let me be clear: you are in no way obliged to use Passenger in development. You 
 
 Phusion Passenger uses stdout and stderr to communicate with the application. It is safe for you to log messages to stdout and stderr, but don't do things like redirecting them to a file. Doing so will make Phusion Passenger think your app froze during startup, because it never receives a message back.
 
+<a name="cpu_mem_stats_only_accurate_for_meteor_bundles"></a>
 ### CPU and memory statistics are only accurate for Meteor bundles
 
 The application CPU and memory statistics reported by `passenger-status` and `passenger-memory-stats` are only accurate when the app is deployed as a Meteor bundle. This is because when the app is run through the `meteor` command, Meteor adds an extra process management layer that prevents Phusion Passenger from properly querying process statistics.
