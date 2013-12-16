@@ -28,14 +28,15 @@ Note to myself:
     * [Maximum number of processes](#max_number_of_processes)
     * [Process supervision](#process_supervision)
     * [The characteristics of having multiple processes](#characteristics_multi_process)
+    * [Development vs production mode](#development_vs_production_mode)
     * [Further configuration](#further_configuration)
  4. [Deploying to production](#deploying_to_production)
     * [Deploying Standalone](#deploying_standalone)
     * [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
-    * [The first request is slower](#first_request_is_slower)
-    * [Configuring the Nginx/Apache integration mode](#configuring_nginx_apache_mode)
+      * [The first request is slower](#first_request_is_slower)
+      * [Configuration](#configuring_nginx_apache_mode)
+      * [Automatic user switching](#automatic_user_switching)
     * [Redeploying (restarting) an application](#restarting_an_app)
-    * [Automatic user switching](#automatic_user_switching)
  5. [Using Passenger in development](#using_passenger_in_dev)
     * [Should Passenger be used in development as well?](#should_use_passenger_in_development)
     * [Restarting your application on every request](#restarting_on_every_request)
@@ -146,27 +147,16 @@ Make sure you get a version that is recent enough. This tutorial assumes at leas
 <a name="prepare_your_app"></a>
 ### Prepare your app
 
-One of the philosophies behind Phusion Passenger is *convention over configuration*. In practice, many web apps share many structural commonalities. For example, many web frameworks use `server.js` as the program's entry point, and most web apps have a directory in which they store static assets.
+One of the philosophies behind Phusion Passenger is *convention over configuration*. In practice, many web apps share many structural commonalities. For example, most web apps have a directory in which they store static assets.
 
-Phusion Passenger leverages this property to make your life easier. It assumes this common structure by default. If its assumptions are correct, then you don't have to configure anything, and everything just works. In the few cases where its assumptions are not correct, you can tell it what the structure actually is, by passing a few configuration options.
+Phusion Passenger leverages this property to make your life easier. It assumes this convention by default so that you don't have to write so much configuration. If your app does not follow the convention then there are configuration options to tell Phusion Passenger about the structure.
 
-Here is the structure that Phusion Passenger assumes by default:
+According to Phusion Passenger's convention, you will need two extra directories in your Meteor app directory:
 
-```
-application directory
-  |
-  +-- app.js
-  |
-  +-- public/
-  |
-  +-- tmp/
-```
+ * `public/` - This directory contains static files. All files in this directory are automatically served by the web server. For example, if there's a file `public/foo.jpg`, then any requests to `/foo.jpg` will be handled by the web server, and never passed to the application.
+ * `tmp/` - This directory can be used by the application, but is also used by Phusion Passenger for restarting the application. By touching the file `tmp/restart.txt`, Phusion Passenger will restart the application on the next request. This seemingly strange mechanism comes from the fact that Phusion Passenger is designed to be friendly to shared hosters which only provide FTP access and no SSH access.
 
- * `app.js` is the entry point of your application. Phusion Passenger starts your application by loading that file. It must register a request handler, as documented later.
- * The `public` directory contains static files. All files in this directory are automatically served by the web server. For example, if there's a file `public/foo.jpg`, then any requests to `/foo.jpg` will be handled by the web server, and never passed to the application.
- * The `tmp` directory can be used by the application, but is also used by Phusion Passenger for restarting the application. By touching the file `tmp/restart.txt`, Phusion Passenger will restart the application on the next request. This seemingly strange mechanism comes from the fact that Phusion Passenger is designed to be friendly to shared hosters which only provide FTP access and no SSH access.
-
-Perhaps your app only follows this convention partially, or perhaps not at all. For simplicity reasons, this tutorial will first cover apps that follow this convention, so for now please modify your app to fit this structure. This tutorial will later teach you how to make Passenger work with any structure.
+For simplicity reasons, this tutorial assumes that your app follows this convention. If you prefer to put the `public` and `tmp` directories elsewhere then that's entirely possible. The manuals tell you how to configure their locations.
 
 <a name="example_app"></a>
 ### Example app
@@ -309,6 +299,17 @@ Another characteristic about processes is that, if one process crashes, others a
 
 This is why Passenger likes having multiple processes. If one process crashes, no problem, the other can (temporarily) take over while Passenger spawns a new one. This is also why Passenger itself is its own process: so that Meteor and Node.js can't take down Passenger.
 
+<a name="development_vs_production_mode"></a>
+### Development vs production mode
+
+Meteor has the concept of a development mode and a production mode. In development mode, Meteor automatically starts and manages a MongoDB server, as well as providing other kinds of nice features such as reloading your code whenever it has changed. These feature are not, and should not, be available during production.
+
+Phusion Passenger's Standalone mode is primarily meant to be a development tool, so it starts your Meteor app in development mode by default. You can tell Passenger Standalone to start Meteor in production mode with `--environment`:
+
+    passenger start --environment production
+
+As you will learn later, the Nginx integration mode and Apache integration mode are primarily meant for production, so they start Meteor in production mode by default. You will also later learn how to change that.
+
 <a name="further_configuration"></a>
 ### Further configuration
 
@@ -316,10 +317,17 @@ There are many more configuration options. Configuration depends on the integrat
 
 The Nginx integration mode and the Apache integration mode, which we're going to cover later in this tutorial, are configured differently. They too have [their own manuals](http://www.modrails.com/documentation/Users%20guide.html) which cover configuration.
 
-If your app does not follow the convention laid out in [Prepare your app](#prepare_your_app), then you can tell Phusion Passenger about its structure by [[following this guide|Free style Node.js structure]].
-
 <a name="deploying_to_production"></a>
 ## 4. Deploying to production
+
+There are two options when deploying a Meteor app in production mode. You can either deploy a raw Meteor application directory, or you can deploy a Meteor bundle.
+
+If you deploy a raw Meteor application directory on Phusion Passenger, then Meteor must be installed on the same server.
+
+A Meteor bundle is created by the `meteor bundle` command. It prepares a Meteor app for production by:
+
+ 1. installing various Meteor bootstrap scripts into your application directory so that you can run your Meteor app as a pure Node.js app.
+ 2. removing the Meteor development tools, such as the MongoDB spawner. In production you will want to run your app against an existing database server, instead of letting Meteor start a database server for you, which is why this aspect is removed.
 
 [As mentioned before](#multiple_integration_modes), Passenger has multiple integration modes. You've only worked with the Standalone mode so far. All modes are fit for production, but you might prefer a specific mode in production. So let's go over them.
 
@@ -335,9 +343,9 @@ Anyway, here's how you deploy a single Passenger Standalone instance to producti
  1. [Install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server.
  2. Copy over your application to your server and install its dependencies, set up a database for it, etc.
  3. Login to your server and change the working directory to your application.
- 4. Run Passenger Standalone on port 80, and after binding to port 80, drop its privileges. Also tell it to daemonize into the background.
+ 4. Run Passenger Standalone on port 80, and after binding to port 80, drop its privileges. Also tell it to start the app with `NODE_ENV=production`, and to daemonize into the background.
 
-        sudo passenger start --port 80 --user someusername --daemonize
+        sudo passenger start --port 80 --user someusername --environment production --daemonize
 
     Here, `someusername` should be the user that you want to run your application as. As a rule, never run your application as root. That is insecure!
  5. [Configure Passenger Standalone to start at boot.](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#starting_at_system_boot)
