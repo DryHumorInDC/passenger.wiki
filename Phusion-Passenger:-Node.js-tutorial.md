@@ -144,9 +144,9 @@ Make sure you get a version that is recent enough. This tutorial assumes at leas
 
 One of the philosophies behind Phusion Passenger is *convention over configuration*. In practice, many web apps share many structural commonalities. For example, many web frameworks use `server.js` as the program's entry point, and most web apps have a directory in which they store static assets.
 
-Phusion Passenger leverages this property to make your life easier. It assumes this common structure by default. If its assumptions are correct, then you don't have to configure anything, and everything just works. In the few cases where its assumptions are not correct, you can tell it what the structure actually is, by passing a few configuration options.
+Phusion Passenger leverages this property to make your life easier. It assumes this convention by default. If your app follows these conventions then you get many features out of the box, without any configuration. If your app does not follow these coventions then you can still tell it what the structure actually is, by passing a few configuration options.
 
-Here is the structure that Phusion Passenger assumes by default:
+Here is the Phusion Passenger convention:
 
 ```
 application directory
