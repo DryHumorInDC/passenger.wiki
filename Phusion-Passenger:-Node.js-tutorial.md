@@ -36,7 +36,7 @@
     * [Should Passenger be used in development as well?](#should_use_passenger_in_development)
     * [Restarting your application on every request](#restarting_on_every_request)
  6. [Caveats](#caveats)
-    * [Don't mess with stdout or stderr](dont_mess_with_stdout_or_stderr)
+    * [Don't mess with stdout or stderr](#dont_mess_with_stdout_or_stderr)
  7. [Management and inspection](#management_and_inspection)
  8. [Troubleshooting](#troubleshooting)
  9. [Conclusion](#conclusion)
