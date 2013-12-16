@@ -7,6 +7,7 @@ Welcome to the Phusion Passenger wiki! This wiki contains all sorts of miscellan
 Wiki pages:
 * [[Puma vs Phusion Passenger]]
 * [[Node.js tutorial|Phusion Passenger: Node.js tutorial]]
+* [[Meteor tutorial|Phusion Passenger: Meteor tutorial]]
 * [[Debugging application startup problems]]
 * [[Resetting RVM gemsets]]
 * [[Misc FAQs]]
