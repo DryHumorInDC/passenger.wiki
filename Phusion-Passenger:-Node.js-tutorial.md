@@ -392,9 +392,9 @@ Anyway, here's how you deploy a single Passenger Standalone instance to producti
  1. [Install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server.
  2. Copy over your application to your server and install its dependencies, set up a database for it, etc.
  3. Login to your server and change the working directory to your application.
- 4. Run Passenger Standalone on port 80, and after binding to port 80, drop its privileges. Also tell it to daemonize into the background.
+ 4. Run Passenger Standalone on port 80, and after binding to port 80, drop its privileges. Also tell it to start the app with `NODE_ENV=production`, and to daemonize into the background.
 
-        sudo passenger start --port 80 --user someusername --daemonize
+        sudo passenger start --port 80 --user someusername --environment production --daemonize
 
     Here, `someusername` should be the user that you want to run your application as. As a rule, never run your application as root. That is insecure!
  5. [Configure Passenger Standalone to start at boot.](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#starting_at_system_boot)
