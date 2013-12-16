@@ -1,11 +1,3 @@
-THIS DOCUMENT IS A WORK IN PROGRESS! It's likely inaccurate. Don't read it yet and check back later when it's finished.
-
-Note to myself:
-
- * The memory and CPU statistics in passenger-status are not accurate during development, and likely can't be made accurate. Should be documented under the Caveats section.
-
---------
-
 [Phusion Passenger™](https://www.phusionpassenger.com) is an open source, polyglot (multi-language) application server. It takes a lot of complexity out of deploying Meteor, and adds powerful enterprise-grade features that are useful in production. It also makes it administering Meteor apps much easier. It has already done this for Ruby, Python and Meteor, and is being used by high-profile companies such as **Apple, Pixar, New York Times, AirBnB, Juniper** etc as well as [over 350.000 websites](http://trends.builtwith.com/Web-Server/Phusion-Passenger).
 
 **Learn more:** [Website](https://www.phusionpassenger.com/) | [Documentation](https://www.phusionpassenger.com/documentation_and_support) | [Support resources](https://www.phusionpassenger.com/documentation_and_support) | [Github](https://github.com/phusion/passenger) | [Twitter](https://twitter.com/phusion_nl) | [Blog](http://blog.phusion.nl/)
@@ -498,6 +490,10 @@ Let me be clear: you are in no way obliged to use Passenger in development. You 
 
 Phusion Passenger uses stdout and stderr to communicate with the application. It is safe for you to log messages to stdout and stderr, but don't do things like redirecting them to a file. Doing so will make Phusion Passenger think your app froze during startup, because it never receives a message back.
 
+### CPU and memory statistics are only accurate for Meteor bundles
+
+The application CPU and memory statistics reported by `passenger-status` and `passenger-memory-stats` are only accurate when the app is deployed as a Meteor bundle. This is because when the app is run through the `meteor` command, Meteor adds an extra process management layer that prevents Phusion Passenger from properly querying process statistics.
+
 <a name="management_and_inspection"></a>
 ## 7. Management and inspection
 
@@ -510,6 +506,8 @@ And there is another tool: `passenger-memory-stats`. This tool allows you to ins
  * passenger-status does not display the web server's memory usage.
  * passenger-status does not display the memory usage of internal Phusion Passenger processes.
  * The metrics displayed by passenger-status are gathered by internal Phusion Passenger processes that run in the background. passenger-memory-stats displays information by querying `ps`. If the Phusion Passenger internal processes are malfunctioning, then passenger-memory-stats still works.
+
+Note that the CPU and memory statistics are only accurate when Meteor is deployed as a bundle! Please learn more at [Caveats](#caveats).
 
 <a name="troubleshooting"></a>
 ## 8. Troubleshooting
