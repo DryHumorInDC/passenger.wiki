@@ -385,9 +385,7 @@ Anyway, here's how you deploy a single Passenger Standalone instance to producti
 
 In the Nginx and Apache integration modes, Phusion Passenger acts as an Nginx or Apache module, so it is automatically started along with the web server. If you already have experience with Nginx or Apache then these modes are better suited for you. These modes make it trivial to serve multiple Node.js applications.
 
-First, [install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server.
-
-Deploying an app is a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
+First, [install Phusion Passenger in Nginx or in Apache mode](https://www.phusionpassenger.com/download#open_source). Deploying an app is then a matter of adding a virtual host entry in your web server, and telling the web server that it's a Phusion Passenger-served app.
 
 Note that the document root must point to the **public** directory of the app! Suppose the app is located in `/webapps/foo`, then:
 
