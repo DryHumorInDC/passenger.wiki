@@ -31,6 +31,8 @@ Note to myself:
     * [Development vs production mode](#development_vs_production_mode)
     * [Further configuration](#further_configuration)
  4. [Deploying to production](#deploying_to_production)
+    * [Uploading your app to production](#upload_to_production)
+    * [Installing dependencies](#installing_dependencies)
     * [Deploying Standalone](#deploying_standalone)
     * [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
       * [The first request is slower](#first_request_is_slower)
@@ -142,7 +144,7 @@ Passenger follows the Unix philosophy of doing a small number of things, but doi
 
 Visit [the Phusion Passenger download page](https://www.phusionpassenger.com/download#open_source). There are tailor-made, polished installation methods for OS X, Debian/Ubuntu, Heroku, etc. :)
 
-Make sure you get a version that is recent enough. This tutorial assumes at least version 4.0.24.
+Make sure you get a version that is recent enough. This tutorial assumes at least version 4.0.29.
 
 <a name="prepare_your_app"></a>
 ### Prepare your app
@@ -216,7 +218,7 @@ Now open http://0.0.0.0:3001/ in your browser, and verify that it works.
 Remember the diagram from [How does it work](#how_does_it_work)? At its core, Passenger is a process manager and starts and stops Meteor processes for you. How can you see what processes are running? There's a tool for that! `passenger-status` gives you an overview of all your processes, how much CPU and memory they're using, etc.
 
     $ passenger-status
-    Version : 4.0.24
+    Version : 4.0.29
     Date    : 2013-11-14 21:55:30 +0100
     Instance: 25002
     ----------- General information -----------
@@ -238,7 +240,7 @@ By default, Passenger only starts a single Meteor process per application. We ca
 Now open another terminal and run:
 
     $ passenger-status
-    Version : 4.0.24
+    Version : 4.0.29
     Date    : 2013-11-14 21:58:20 +0100
     Instance: 25019
     ----------- General information -----------
@@ -260,7 +262,7 @@ As you can see, there are now two Meteor processes. Passenger automatically bala
 <a name="max_number_of_processes"></a>
 ### Maximum number of processes
 
-Passenger is designed to be *safe and robust* as well. That means it tries very hard not to overuse your server's resources and make it crash. For this reason, Passenger has a setting which controls the maximum number of application processes it may spawn. It will never spawn more than this number of processes unless you explicitly increase the limit. The limit is controlled with `--max-pool-size`, and at the time of writing (version 4.0.24) the default is 6.
+Passenger is designed to be *safe and robust* as well. That means it tries very hard not to overuse your server's resources and make it crash. For this reason, Passenger has a setting which controls the maximum number of application processes it may spawn. It will never spawn more than this number of processes unless you explicitly increase the limit. The limit is controlled with `--max-pool-size`, and at the time of writing (version 4.0.29) the default is 6.
 
 For example, try running:
 
@@ -310,6 +312,8 @@ Phusion Passenger's Standalone mode is primarily meant to be a development tool,
 
 As you will learn later, the Nginx integration mode and Apache integration mode are primarily meant for production, so they start Meteor in production mode by default. You will also later learn how to change that.
 
+There is also this `meteor bundle` thing. How Phusion Passenger works with that is covered in detail in (Deploying to production)[#deploying_to_production].
+
 <a name="further_configuration"></a>
 ### Further configuration
 
@@ -322,14 +326,65 @@ The Nginx integration mode and the Apache integration mode, which we're going to
 
 There are two options when deploying a Meteor app in production mode. You can either deploy a raw Meteor application directory, or you can deploy a Meteor bundle.
 
-If you deploy a raw Meteor application directory on Phusion Passenger, then Meteor must be installed on the same server.
+If you deploy a raw Meteor application directory on Phusion Passenger, then Passenger will start your Meteor app using the `meteor` command. Therefore, Meteor must be installed on the same server.
 
-A Meteor bundle is created by the `meteor bundle` command. It prepares a Meteor app for production by:
+A Meteor bundle is created by the `meteor bundle` command. This command transforms your Meteor app into a normal Node.js app and will bundle the Meteor runtime into the application. Therefore, if you deploy the resulting bundle, Phusion Passenger will treat your Meteor app as a normal Node.js app, and does not require Meteor to be installed on the same server.
 
- 1. installing various Meteor bootstrap scripts into your application directory so that you can run your Meteor app as a pure Node.js app.
- 2. removing the Meteor development tools, such as the MongoDB spawner. In production you will want to run your app against an existing database server, instead of letting Meteor start a database server for you, which is why this aspect is removed.
+Deploying a bundle is the preferred option when in production.
 
-[As mentioned before](#multiple_integration_modes), Passenger has multiple integration modes. You've only worked with the Standalone mode so far. All modes are fit for production, but you might prefer a specific mode in production. So let's go over them.
+<a name="upload_to_production"></a>
+### Uploading your app to production
+
+The first step is to upload your app the production server. The simplest way is to create a tarball and using scp to upload the tarball to your server. In this tutorial, we're going to assume that have a web app called `leaderboard` and that you've uploaded it to `/webapps/leaderboard` on the production server.
+
+**Uploading a raw Meteor app directory:**
+
+Go to the app directory's parent directory, create a tarball and upload it to your server:
+
+    cd /Users/phusion/webapps
+    tar -czf leaderboard.tar.gz leaderboard
+    scp leaderboard.tar.gz yourserver:
+
+Login to your server, and extract the tarball to a directory of your choice:
+
+    sudo mkdir -p /webapps
+    cd /webapps
+    sudo tar xzvf ~/leaderboard.tar.gz
+    sudo chown -R $USER: leaderboard
+
+**Uploading a Meteor bundle:**
+Go to the app directory's directory, create a Meteor bundle and upload it to your server:
+
+    cd /Users/phusion/webapps/leaderboard
+    meteor bundle leaderboard.tar.gz
+    scp leaderboard.tar.gz yourserver:
+
+Login to your server, and extract the tarball to a directory of your choice:
+
+    sudo mkdir -p /webapps
+    cd /webapps
+    sudo tar xzvf ~/leaderboard.tar.gz
+    sudo chown -R $USER: leaderboard
+
+Since your Meteor bundle does not have the `public` and `tmp` subdirectories, let's create them:
+
+    mkdir -p /webapps/leaderboard/public
+    mkdir -p /webapps/leaderboard/tmp
+
+<a name="installing_dependencies"></a>
+### Installing dependencies
+
+The next step is to install your app's dependencies on your server using NPM. Meteor currently has no system for keeping track of your dependencies, so you need to know by yourself what your dependencies are. Once you know, run the right `npm install` commands:
+
+    cd /webapps/leaderboard
+    npm install something
+    npm install something-else
+
+If your web app is a Meteor bundle, then there are certain dependencies that you must install. Please consult the README file that Meteor has placed in your application directory. One of the dependencies is `fibers:
+
+    npm install fibers@1.0.1
+
+After installing dependencies, your app is fully prepared. [As mentioned before](#multiple_integration_modes), Passenger has multiple integration modes. You've only worked with the Standalone mode so far. All modes are fit for production, but you might prefer a specific mode in production. So let's go over them.
 
 <a name="deploying_standalone"></a>
 ### Deploying Standalone
@@ -338,17 +393,25 @@ If you have no experience with Nginx and Apache, then deploying the Standalone m
 
 On the downside - unless you're using the [Mass Deployment](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#mass_deployment) feature in the [Enterprise variant](https://www.phusionpassenger.com/enterprise) - Passenger Standalone can only serve 1 Meteor application at the same time. Serving multiple applications at the same time requires you to start multiple Passenger Standalone instances, and to attach them to a reverse proxy. That makes things quite complicated, so if you want to serve multiple applications then you should use the Nginx or Apache integration mode.
 
-Anyway, here's how you deploy a single Passenger Standalone instance to production.
-
  1. [Install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server.
- 2. Copy over your application to your server and install its dependencies, set up a database for it, etc.
- 3. Login to your server and change the working directory to your application.
- 4. Run Passenger Standalone on port 80, and after binding to port 80, drop its privileges. Also tell it to start the app with `NODE_ENV=production`, and to daemonize into the background.
+ 2. Login to your server and change the working directory to your application.
+ 3. Set the MONGO_URL and ROOT_URL environment variables, as per the Meteor deployment instructions.
 
-        sudo passenger start --port 80 --user someusername --environment production --daemonize
+         export MONGO_URL=mongodb://localhost:3002/meteor
+         export ROOT_URL=http://www.foo.com
 
-    Here, `someusername` should be the user that you want to run your application as. As a rule, never run your application as root. That is insecure!
- 5. [Configure Passenger Standalone to start at boot.](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#starting_at_system_boot)
+ 4. Run Passenger Standalone on port 80, and after binding to port 80, drop its privileges. Also tell it to start the Meteor in production mode, and to daemonize into the background.
+
+    If your app is a raw Meteor app directory:
+
+        sudo -E passenger start --port 80 --user someusername --environment production --daemonize
+
+    If your app is a Meteor bundle, we need to set some environment variables and pass a few more options:
+
+        sudo -E passenger start --port 80 --user someusername --environment production --daemonize --app-type node --startup-file main.js
+
+    `someusername` should be the user that you want to run your application as. As a rule, never run your application as root. That is insecure!
+ 5. [Configure Passenger Standalone to start at boot.](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#starting_at_system_boot) Don't forget to set the proper environment variables in your startup script.
 
 <a name="deploying_on_nginx_or_apache"></a>
 ### Deploying on Nginx or Apache
