@@ -22,14 +22,16 @@
     * [Maximum number of processes](#max_number_of_processes)
     * [Process supervision](#process_supervision)
     * [The characteristics of having multiple processes](#characteristics_multi_process)
+    * [NODE_ENV](#node_env_production_default)
     * [Further configuration](#further_configuration)
  4. [Deploying to production](#deploying_to_production)
     * [Deploying Standalone](#deploying_standalone)
     * [Deploying on Nginx or Apache](#deploying_on_nginx_or_apache)
-    * [The first request is slower](#first_request_is_slower)
-    * [Configuring the Nginx/Apache integration mode](#configuring_nginx_apache_mode)
+      * [The first request is slower](#first_request_is_slower)
+      * [NODE_ENV is set to production by default]()
+      * [Configuration](#configuring_nginx_apache_mode)
+      * [Automatic user switching](#automatic_user_switching)
     * [Redeploying (restarting) an application](#restarting_an_app)
-    * [Automatic user switching](#automatic_user_switching)
  5. [Using Passenger in development](#using_passenger_in_dev)
     * [Should Passenger be used in development as well?](#should_use_passenger_in_development)
     * [Restarting your application on every request](#restarting_on_every_request)
@@ -353,6 +355,17 @@ Another characteristic about processes is that, if one process crashes, others a
 
 This is why Passenger likes having multiple processes. If one process crashes, no problem, the other can (temporarily) take over while Passenger spawns a new one. This is also why Passenger itself is its own process: so that Node.js can't take down Passenger.
 
+<a name="node_env"></a>
+### NODE_ENV
+
+Many Node.js web frameworks use the NODE_ENV environment variable to determine whether they should operate in development or in production mode. Phusion Passenger automatically sets this environment variable.
+
+The Standalone is primarily meant to be a development tool, so it sets `NODE_ENV` to `development` by default. You can change this by passing `--environment`:
+
+    passenger start --environment production
+
+As you will learn later, the Nginx integration mode and Apache integration mode are primarily meant for production, so they set `NODE_ENV` to `production` by default. You will later learn how to change the `NODE_ENV` value for those modes.
+
 <a name="further_configuration"></a>
 ### Further configuration
 
@@ -413,17 +426,34 @@ Apache:
 If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/hosts is configured to route to the web server in question), the request will be handled by your Node.js application.
 
 <a name="first_request_is_slower"></a>
-### The first request is slower
+#### The first request is slower
 
 Notice that the first request that you made to http://www.foo.com/ is slower than usual? That's because when run in the Nginx or Apache integration mode, your application is not started until the first request. You can make Passenger start your application during web server startup by using these configuration options:
 
  * [passenger_pre_start (Nginx)](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#PassengerPreStart)
  * [PassengerPreStart (Apache)](http://www.modrails.com/documentation/Users%20guide%20Apache.html#PassengerPreStart)
 
+<a name="node_env_production_default"></a>
+#### NODE_ENV is set to production by default
+
+As mentioned earlier, the Nginx and Apache integration modes set `NODE_ENV` to `production` by default. You can set a different value by `passenger_app_env` (Nginx) and `PassengerAppEnv` (Apache):
+
+ * `passenger_app_env development`
+ * `PassengerAppEnv development`
+
 <a name="configuring_nginx_apache_mode"></a>
-### Configuring the Nginx/Apache integration mode
+#### Configuration
 
 While the Standalone mode is usually configured through command line options, the Nginx/Apache integration modes are configured through the Nginx/Apache configuration files. There are many configuration options that you can tweak. For example you can set the number of processes you want, you can set a memory limit, etc. Please refer to [the Phusion Passenger manuals](http://www.modrails.com/documentation/Users%20guide.html).
+
+<a name="automatic_user_switching"></a>
+#### Automatic user switching
+
+Nginx and Apache are usually configured to run as the `www` user. Does that mean your Node.js applications are also run as that user? The answer is no. Since Passenger was designed to be multitenant, we wouldn't want one Node.js application to be able to modify and mess with the files of another Node.js application on the same machine, especially not because of a vulnerability in the application. So running all Node.js applications under the same user as the web server would open a huge security hole.
+
+Passenger has had a remedy for this problem since version 1.0, through the [Automatic User Switching](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#user_switching) feature. Simply put, your Node.js application is run as the owner of `app.js`, unless you configure it otherwise. Of course you still have to make sure that each of your applications is owned by another user.
+
+Note that Automatic User Switching is only supported in the Nginx and Apache integration modes, not in Standalone.
 
 <a name="restarting_an_app"></a>
 ### Redeploying (restarting) an application
@@ -431,15 +461,6 @@ While the Standalone mode is usually configured through command line options, th
 Suppose that you've deployed a new version of your application. The old version is still running, so how do you make it restart?
 
 As explained in [Prepare your app](#prepare_your_app), you can trigger a restart by touching the file `tmp/restart.txt`. On the next request, your application will be restarted: the old processes will be gone, and Passenger will spawn new processes.
-
-<a name="automatic_user_switching"></a>
-### Automatic user switching
-
-Nginx and Apache are usually configured to run as the `www` user. Does that mean your Node.js applications are also run as that user? The answer is no. Since Passenger was designed to be multitenant, we wouldn't want one Node.js application to be able to modify and mess with the files of another Node.js application on the same machine, especially not because of a vulnerability in the application. So running all Node.js applications under the same user as the web server would open a huge security hole.
-
-Passenger has had a remedy for this problem since version 1.0, through the [Automatic User Switching](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#user_switching) feature. Simply put, your Node.js application is run as the owner of `app.js`, unless you configure it otherwise. Of course you still have to make sure that each of your applications is owned by another user.
-
-Note that Automatic User Switching is only supported in the Nginx and Apache integration modes, not in Standalone.
 
 <a name="using_passenger_in_dev"></a>
 ## 5. Using Passenger in development
