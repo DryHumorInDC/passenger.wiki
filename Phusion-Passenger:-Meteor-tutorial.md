@@ -33,7 +33,6 @@
     * [Redeploying (restarting) an application](#restarting_an_app)
  5. [Using Passenger in development](#using_passenger_in_dev)
     * [Should Passenger be used in development as well?](#should_use_passenger_in_development)
-    * [Restarting your application on every request](#restarting_on_every_request)
  6. [Caveats](#caveats)
     * [Don't mess with stdout or stderr](#dont_mess_with_stdout_or_stderr)
     * [CPU and memory statistics are only accurate for Meteor bundles](#cpu_mem_stats_only_accurate_for_meteor_bundles)
