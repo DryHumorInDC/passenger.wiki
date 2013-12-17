@@ -175,7 +175,7 @@ Incidentally, the Phusion Passenger documentation for the Smart Spawning Method 
 
 ## Language and runtime support
 
-Phusion Passenger is a polyglot, multi-application server. It supports [Python](http://www.modrails.com/documentation/Users%20guide%20Apache.html#_deploying_a_wsgi_python_application) and [[Node.js]]. Puma is Ruby-only.
+Phusion Passenger is a polyglot, multi-application server. It supports [Python](http://www.modrails.com/documentation/Users%20guide%20Apache.html#_deploying_a_wsgi_python_application), [[Node.js|Phusion Passenger: Node.js tutorial]] and [[Meteor|Phusion Passenger: Meteor tutorial]]. Puma is Ruby-only.
 
 Both Puma and Phusion Passenger support JRuby and Rubinius.
 
