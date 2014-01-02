@@ -266,7 +266,7 @@ Now that we've cleaned things up, let's start a MongoDB instance. Open another t
     cd ~/leaderboard
     ~/.meteor/tools/latest/mongodb/bin/mongod --bind_ip 127.0.0.1 --smallfiles --nohttpinterface --port 4176 --dbpath .meteor/local/db --oplogSize 8 --replSet meteor
 
-MongoDB will now be listening at port 4176. Return to the previous terminal and run:
+This command is rather long, but it's how `meteor run` starts MongoDB, as you were able to see in the `ps` output. MongoDB will now be listening at port 4176. Return to the previous terminal and run:
 
     export MONGO_URL=mongodb://localhost:4176/meteor
     passenger start --port 3001 --min-instances 2
