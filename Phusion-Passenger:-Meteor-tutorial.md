@@ -227,9 +227,53 @@ Remember the diagram from [How does it work](#how_does_it_work)? At its core, Pa
 
 By default, Passenger only starts a single Meteor process per application. We can use the `--min-instances` option to tell it to spawn more. Press Ctrl-C to stop your existing Passenger Standalone instance, and run:
 
+    $ passenger start --port 3001 --min-instances 2
+    =============== Phusion Passenger Standalone web server started ===============
+    PID file: /Users/hongli/Sites/leaderboard/tmp/pids/passenger.3000.pid
+    Log file: /Users/hongli/Sites/leaderboard/log/passenger.3000.log
+    Environment: development
+    Accessible via: http://0.0.0.0:3000/
+    
+    You can stop Phusion Passenger Standalone by pressing Ctrl-C.
+    Problems? Check http://www.modrails.com/documentation/Users%20guide%20Standalone.html#troubleshooting
+    ===============================================================================
+    ...
+    App 34627 stdout: Unexpected mongo exit code 100. Restarting.
+    App 34627 stdout:
+    App 34627 stdout: Can't start mongod
+    App 34627 stdout:
+    App 34627 stdout: MongoDB had an unspecified uncaught exception.
+    App 34627 stdout: This can be caused by MongoDB being unable to write to a local database.
+    App 34627 stdout: Check that you have permissions to write to .meteor/local. MongoDB does
+    App 34627 stdout: not support filesystems like NFS that do not allow file locking.
+    ...
+
+Hey, it looks like there are errors! What's going on?
+
+During development, Passenger starts your Meteor processes by invoking the command `meteor run`, which in turns starts MongoDB. Thus, MongoDB is started twice. Because there can be only one MongoDB instance, one of the attempts fails, resulting in the above error messages.
+
+When using multiple Meteor processes you need to start MongoDB separately, and tell all your Meteor processes to use that single MongoDB instance instead of each trying to start it by themselves.
+
+So let's do that in a short while. But first we need to clean up some mess. Press Ctrl-C to shut down Passenger. There may still be some left over MongoDB processes, so we need to kill them manually. To `ps` to query the MongoDB PIDs and use `kill` to kill them.
+
+    $ ps auxw | grep mongod
+    phusion          34655   2.7  0.5  2770068  38684   ??  S     9:19AM   0:01.87 /home/phusion/.meteor/tools/09b63f1ed5/mongodb/bin/mongod --bind_ip 127.0.0.1 --smallfiles --nohttpinterface --port 4176 --dbpath /home/phusion/leaderboard/.meteor/local/db --oplogSize 8 --replSet meteor
+    phusion          34800   0.0  0.0  2432784    612 s005  S+    9:22AM   0:00.00 grep mongod
+    $ kill 34655
+
+Now that we've cleaned things up, let's start a MongoDB instance. Open another terminal at and run:
+
+    cd ~/leaderboard
+    ~/.meteor/tools/latest/mongodb/bin/mongod --bind_ip 127.0.0.1 --smallfiles --nohttpinterface --port 4176 --dbpath .meteor/local/db --oplogSize 8 --replSet meteor
+
+MongoDB will now be listening at port 4176. Return to the previous terminal and run:
+
+    export MONGO_URL=mongodb://localhost:4176/meteor
     passenger start --port 3001 --min-instances 2
 
-Now open another terminal and run:
+The `MONGO_URL` environment variable is used by Meteor to determine whether it should start MongoDB by itself, and if not, which MongoDB instance to use.
+
+It appears that there are no errors this time. Let's verify that the two processes are running. Open yet another terminal and run:
 
     $ passenger-status
     Version : 4.0.29
@@ -251,6 +295,12 @@ Now open another terminal and run:
 
 As you can see, there are now two Meteor processes. Passenger automatically balances requests between the two of them.
 
+Let's clean things up once more. Press Ctrl-C at the terminal where `passenger start` is running. Then run the following command to unset the MONGO_URL environment variable:
+
+    unset MONGO_URL
+
+Now go to the terminal where `mongod` is running and press Ctrl-C there as well.
+
 <a name="max_number_of_processes"></a>
 ### Maximum number of processes
 
@@ -259,6 +309,8 @@ Passenger is designed to be *safe and robust* as well. That means it tries very 
 For example, try running:
 
     passenger start --min-instances 8
+
+(don't forget to start MongoDB separately and setting `MONGO_URL`, as mentioned in the previous section)
 
 You will see that Passenger only spawns 6 processes, no more. The following lifts the limit:
 
