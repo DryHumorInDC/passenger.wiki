@@ -22,6 +22,7 @@ In this example we have 3 gemsets. Let's empty `(default)` first:
     (anything other than 'yes' will cancel) > yes
 
 Then empty all the others (answer 'yes' when prompted):
+
     $ rvm use ruby-1.9.3-p448@global
     $ rvm gemset empty
     ...
