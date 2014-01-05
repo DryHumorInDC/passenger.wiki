@@ -36,6 +36,10 @@ Now go to your app, and reinstall your gem bundles:
     $ cd /path-to-your-app
     $ bundle install
 
+If you get an error like 'bundle - command not found' you have to install it first
+
+    $ gem install bundler
+
 If you installed Phusion Passenger using RubyGems, then you need to reinstall Phusion Passenger as well:
 
  * [Apache installation instructions](http://www.modrails.com/documentation/Users%20guide%20Apache.html#rubygems_generic_install)
