@@ -30,6 +30,13 @@ Then empty all the others (answer 'yes' when prompted):
     $ rvm gemset empty
     ...
 
+OR (seems to be dependent on the version of rvm you are using)
+
+    $ rvm gemset empty global
+    ...
+    $ rvm gemset empty rails4
+    ...
+
 
 Now go to your app, and reinstall your gem bundles:
 
