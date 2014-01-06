@@ -12,6 +12,19 @@ If you've ever installed an add-on module for Nginx, then you know that it invol
 
 If you do that then you will install an entirely new Nginx installation to `/somewhere`. The `passenger-install-nginx-module` program is actually just an easy way to perform the above 3 steps for you. It does not extend your already-installed Nginx, because there's no way to do that.
 
+**Table of contents**
+
+ * ["Why did you guys do this? I just want to use my existing Nginx!"](#why_did_you_do_this)
+ * ["Okay, I understand that my existing Nginx can't be extended. What now?"](#what_now)
+   * [Uninstall your existing Nginx](#uninstall_existing_nginx)
+   * [Using the newly installed Nginx](#using_new_nginx)
+   * [Starting Nginx](#starting_nginx)
+   * [Shutting down Nginx](#shutting_down_nginx)
+   * [Restarting Nginx](#restarting_nginx)
+   * [Using an init script](#using_init_script)
+ * ["But I don't want to recompile Nginx. Are there alternatives?"](#alternatives)
+
+<a name="why_did_you_do_this"></a>
 ## "Why did you guys do this? I just want to use my existing Nginx!"
 
 We -- the Phusion Passenger authors -- didn't choose to do this. We don't like this either.
@@ -27,12 +40,14 @@ However, if you're on Debian or Ubuntu, then you can [use our Debian/Ubuntu APT 
 
 If you're not using Debian/Ubuntu, read on.
 
+<a name="what_now"></a>
 ## "Okay, I understand that my existing Nginx can't be extended. What now?"
 
 You should let `passenger-install-nginx-module` install Nginx for you. At some point, it asked you where to install Nginx to, and asked you for a "prefix", right? The prefix is the directory in which this new Nginx is installed. In this section, we'll teach you how to use that new Nginx.
 
 If you don't want to recompile Nginx, then we have a solution for that as well. See the next section.
 
+<a name="uninstall_existing_nginx"></a>
 ### Uninstall your existing Nginx
 
 Since `passenger-install-nginx-module` installs an entirely new Nginx installation for you, you'll end up with two Nginx binaries, two sets of Nginx configuration files, two sets of Nginx log files, etc. So to avoid confusion, you should uninstall the Nginx that you had installed via apt-get, yum, etc.
@@ -43,10 +58,12 @@ Since `passenger-install-nginx-module` installs an entirely new Nginx installati
     # Red Hat, CentOS, Fedora, Amazon Linux:
     sudo yum remove nginx
 
+<a name="using_new_nginx"></a>
 ### Using the newly installed Nginx
 
 Suppose that you've told `passenger-install-nginx-module` that you want to install Nginx to the prefix `/opt/nginx`. Its configuration files are then located in `/opt/nginx/conf`. Its log files are located in `/opt/nginx/logs`.
 
+<a name="starting_nginx"></a>
 ### Starting Nginx
 
 You can start Nginx by running:
@@ -55,6 +72,7 @@ You can start Nginx by running:
 
 Nginx will immediately daemonize into the background.
 
+<a name="shutting_down_nginx"></a>
 ### Shutting down Nginx
 
 You can shut down Nginx by killing its PID with the `kill` command. How do you know Nginx's PID? You can use the `ps` command, like this:
@@ -71,10 +89,12 @@ Luckily, there's an easier way to do this. By default, Nginx creates a PID file 
 
     sudo kill $(cat /opt/nginx/logs/nginx.pid)
 
+<a name="restarting_nginx"></a>
 ### Restarting Nginx
 
 Restarting Nginx is the same as shutting down Nginx, and starting it again.
 
+<a name="using_init_script"></a>
 ### Using an init script
 
 If you installed Nginx with apt-get or yum, then you were used to starting, stopping and restarting Nginx using an init script, like this:
@@ -94,6 +114,7 @@ Fortunately, you can download existing init scripts and reuse them for the newly
 
 However, you must edit the init script and make sure that the paths inside the script are correct! In particular, you must ensure that the paths to the Nginx binary, to the PID file and to the configuration file must match the actual locations of your Nginx installation.
 
+<a name="alternatives"></a>
 ## "But I don't want to recompile Nginx. Are there alternatives?"
 
 Yes. Use [Phusion Passenger's Standalone mode](http://www.modrails.com/documentation/Users%20guide%20Standalone.html). Phusion Passenger Standalone is a standalone server. It does not extend Nginx so it does not need to recompile Nginx. It will therefore work perfectly with your existing Nginx installation.
