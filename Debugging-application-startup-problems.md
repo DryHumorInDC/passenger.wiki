@@ -44,7 +44,7 @@ To test whether your something along the spawning chain messed with stdout, add 
 
 Then try to start the application through Phusion Passenger, and verify:
 
- * whether he file exists.
+ * whether the file exists.
  * whether the message appears in your web server error log (Phusion Passenger redirects all application output to that log).
 
 If the file exists, then apparently your application *did* start up, but something messed with stdout.
