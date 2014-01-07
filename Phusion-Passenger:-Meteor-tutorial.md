@@ -366,7 +366,7 @@ Phusion Passenger's Standalone mode is primarily meant to be a development tool,
 
 As you will learn later, the Nginx integration mode and Apache integration mode are primarily meant for production, so they start Meteor in production mode by default. You will also later learn how to change that.
 
-There is also this `meteor bundle` thing. How Phusion Passenger works with that is covered in detail in (Deploying to production)[#deploying_to_production].
+There is also this `meteor bundle` thing. How Phusion Passenger works with that is covered in detail in [Deploying to production](#deploying_to_production).
 
 <a name="further_configuration"></a>
 ### Further configuration
