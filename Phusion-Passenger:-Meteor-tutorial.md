@@ -173,8 +173,17 @@ Now start your application inside Phusion Passenger's Standalone mode:
     You can stop Phusion Passenger Standalone by pressing Ctrl-C.
     Problems? Check http://www.modrails.com/documentation/Users%20guide%20Standalone.html#troubleshooting
     ===============================================================================
+    App 85125 stdout: [[[[[ ~/leaderboard ]]]]]
+    App 85125 stdout: 
+    App 85125 stdout: => Meteor server running on: http://localhost:9822/
 
-Open http://0.0.0.0:3000/ in your browser, and verify that it works!
+We see a couple of things here:
+
+ * Passenger reports that it has started a server, which is accessible via http://0.0.0.0:3000/. It also tells you where it has placed its PID file and log file.
+ * Internally, Passenger runs your Meteor app by invoking the command `meteor run` (this is only done during development, not during production). You can see the output of that command in the lines that are marked with "App xxx stdout". The *xxx* is the PID of the `meteor run` command.
+ * `meteor run` starts its own server at http://localhost:9822/. But that's not the URL we want to access. Passenger listens on its own port, manages Meteor, and forwards requests to Meteor through the address http://localhost:9822/. So you should ignore this line.
+
+So open http://0.0.0.0:3000/ in your browser, and verify that it works!
 
 <a name="understanding_what_happened"></a>
 ## Understanding what happened
@@ -201,6 +210,7 @@ For example, to change the port that your application runs on, you don't run `me
     You can stop Phusion Passenger Standalone by pressing Ctrl-C.
     Problems? Check http://www.modrails.com/documentation/Users%20guide%20Standalone.html#troubleshooting
     ===============================================================================
+    ...
 
 Now open http://0.0.0.0:3001/ in your browser, and verify that it works.
 
