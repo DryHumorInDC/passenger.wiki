@@ -495,8 +495,8 @@ Apache:
     <VirtualHost *:80>
         ServerName www.foo.com
         DocumentRoot /webapps/leaderboard/public
-        SetEnv MONGO_URL=mongodb://localhost:3002/meteor
-        SetEnv ROOT_URL=http://www.foo.com
+        SetEnv MONGO_URL mongodb://localhost:3002/meteor
+        SetEnv ROOT_URL http://www.foo.com
 
         # Set these ONLY if your app is a Meteor bundle!
         #PassengerAppType node
