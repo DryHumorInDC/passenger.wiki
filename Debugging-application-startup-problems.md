@@ -37,7 +37,7 @@ It is however safe to write data to stdout as long as the data does not begin wi
 
 **Solution for this problem:** ensure that your application and your bash startup files never redirect stdout to a file, or otherwise modify that file descriptor.
 
-To test whether your something along the spawning chain messed with stdout, add some simple code to the beginning of your startup file which performs two things:
+To test whether something along the spawning chain messed with stdout, add some simple code to the beginning of your startup file which performs two things:
 
  * It prints a message to stdout.
  * It creates a file.
