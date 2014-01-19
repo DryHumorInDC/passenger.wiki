@@ -125,3 +125,5 @@ When using Passenger Standalone, you are supposed to:
  2. Add reverse proxy rules to your Nginx configuration file, to forward requests to Passenger Standalone.
 
 If you've ever used Unicorn and Puma, then using Passenger Standalone will be very familiar: usage is almost the same.
+
+Please refer to section [Installing Passenger Standalone behind Nginx](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#_installing_passenger_standalone_behind_nginx) in [the Passenger Standalone manual](http://www.modrails.com/documentation/Users%20guide%20Standalone.html).
