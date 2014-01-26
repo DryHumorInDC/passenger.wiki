@@ -1,6 +1,8 @@
 [Phusion Passenger™](https://www.phusionpassenger.com) is an open source, polyglot (multi-language) application server. It takes a lot of complexity out of deploying Node.js, and adds powerful enterprise-grade features that are useful in production. It also makes it administering Node.js apps much easier. It has already done this for Ruby, Python and Meteor, and is being used by high-profile companies such as **Apple, Pixar, New York Times, AirBnB, Juniper** etc as well as [over 350.000 websites](http://trends.builtwith.com/Web-Server/Phusion-Passenger).
 
-<a href="http://vimeo.com/phusionnl/review/84945384/73fe7432ee"><img src="http://blog.phusion.nl/wp-content/uploads/2014/01/dotjstalk.jpg"></a><br><em>5 minute intro: Making node.js deployment enjoyable (DotJS Paris 2013)</em>
+<a href="http://vimeo.com/phusionnl/review/84945384/73fe7432ee"><center><img src="http://blog.phusion.nl/wp-content/uploads/2014/01/dotjstalk.jpg"></center></a><center><em>5 minute intro: Making node.js deployment enjoyable (DotJS Paris 2013)</em></center>
+
+<a href="https://twitter.com/kidkarolis/status/427419356637581313"><center><img src="http://blog.phusion.nl/wp-content/uploads/2014/01/passenger_node_tweet.png"></center></a>
 
 **Learn more:** [Website](https://www.phusionpassenger.com/) | [Documentation](https://www.phusionpassenger.com/documentation_and_support) | [Support resources](https://www.phusionpassenger.com/documentation_and_support) | [Github](https://github.com/phusion/passenger) | [Twitter](https://twitter.com/phusion_nl) | [Blog](http://blog.phusion.nl/)
 
@@ -48,6 +50,8 @@
 
 <a name="understanding_passenger"></a>
 ## 1. Understanding Passenger
+
+<a href="https://twitter.com/kidkarolis/status/427419356637581313"><center><img src="http://blog.phusion.nl/wp-content/uploads/2014/01/passenger_node_tweet.png"></center></a>
 
 <center><img src="http://blog.phusion.nl/wp-content/uploads/2013/11/passenger_node.png" width="600"><br><em><small>Phusion Passenger wraps Node.js, makes it simpler to deploy,<br>adds management tools and other useful production features.</small></em></center>
 
