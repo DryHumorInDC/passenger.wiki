@@ -51,8 +51,6 @@
 <a name="understanding_passenger"></a>
 ## 1. Understanding Passenger
 
-<a href="https://twitter.com/kidkarolis/status/427419356637581313"><center><img src="http://blog.phusion.nl/wp-content/uploads/2014/01/passenger_node_tweet.png"></center></a>
-
 <center><img src="http://blog.phusion.nl/wp-content/uploads/2013/11/passenger_node.png" width="600"><br><em><small>Phusion Passenger wraps Node.js, makes it simpler to deploy,<br>adds management tools and other useful production features.</small></em></center>
 
 <a name="why"></a>
