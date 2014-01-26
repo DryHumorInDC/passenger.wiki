@@ -1,5 +1,9 @@
 [Phusion Passenger™](https://www.phusionpassenger.com) is an open source, polyglot (multi-language) application server. It takes a lot of complexity out of deploying Meteor, and adds powerful enterprise-grade features that are useful in production. It also makes it administering Meteor apps much easier. It has already done this for Ruby, Python and Meteor, and is being used by high-profile companies such as **Apple, Pixar, New York Times, AirBnB, Juniper** etc as well as [over 350.000 websites](http://trends.builtwith.com/Web-Server/Phusion-Passenger).
 
+<a href="http://vimeo.com/phusionnl/review/84945384/73fe7432ee"><center><img src="http://blog.phusion.nl/wp-content/uploads/2014/01/dotjstalk.jpg"></center></a><center><em>5 minute intro: Making node.js deployment enjoyable (DotJS Paris 2013)</em></center>
+
+<a href="https://twitter.com/kidkarolis/status/427419356637581313"><center><img src="http://blog.phusion.nl/wp-content/uploads/2014/01/passenger_node_tweet.png"></center></a>
+
 **Learn more:** [Website](https://www.phusionpassenger.com/) | [Documentation](https://www.phusionpassenger.com/documentation_and_support) | [Support resources](https://www.phusionpassenger.com/documentation_and_support) | [Github](https://github.com/phusion/passenger) | [Twitter](https://twitter.com/phusion_nl) | [Blog](http://blog.phusion.nl/)
 
 <center><img src="http://blog.phusion.nl/wp-content/uploads/2013/12/Meteor-Logo_Black.png" height="178" alt="Node.js"> <img src="http://blog.phusion.nl/wp-content/uploads/2012/07/Passenger_chair_256x256.jpg" width="150" height="150" alt="Phusion Passenger"></center>
