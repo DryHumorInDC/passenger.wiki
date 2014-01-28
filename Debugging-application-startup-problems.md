@@ -23,7 +23,7 @@ So when launching your application, there are at most 4 components at work:
     * A loader also loads the application code. But unlike the preloader it does not fork off worker processes. Every time Phusion Passenger needs a process, it starts another loader that fully loads the application code.
 
    This is documented in detail in [Spawning methods explained](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#spawning_methods_explained).
- 4. The loader or preloader loads your application by evaluating its startup file (Ruby: config.ru; Python: passenger_wsgi.py; Node.js: passenger_node.js).
+ 4. The loader or preloader loads your application by evaluating its startup file (Ruby: config.ru; Python: passenger_wsgi.py; Node.js: app.js).
 
 In any of the above 4 steps, something can go wrong. In versions prior to Phusion Passenger 3, and in other application servers such as WEBrick or (G)Unicorn, steps 1 and 2 don't exist, which is why your application may startup correctly under those servers.
 
