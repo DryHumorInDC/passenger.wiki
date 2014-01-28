@@ -71,7 +71,9 @@ The application itself may freeze during startup for any reason. It might be loa
 
 ### Server too busy
 
-It could also be that your server is so busy doing something (either CPU-wise or disk-wise) that it fails to start an application process within a reasonable amount of time. The default startup limit is 90 seconds. You can change this timeout with one of the following configuration options:
+It could also be that your server is so busy doing something (either CPU-wise or disk-wise) that it fails to start an application process within a reasonable amount of time. The default startup limit is 90 seconds.
+
+**Solution for this problem:** Change the timeout with one of the following configuration options:
 
  * Apache: `PassengerStartTimeout <SECONDS>`
  * Nginx: `passenger_start_timeout <SECONDS>`
