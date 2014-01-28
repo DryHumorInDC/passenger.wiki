@@ -141,7 +141,7 @@ Passenger follows the Unix philosophy of doing a small number of things, but doi
 
 Visit [the Phusion Passenger download page](https://www.phusionpassenger.com/download#open_source). There are tailor-made, polished installation methods for OS X, Debian/Ubuntu, Heroku, etc. :)
 
-Make sure you get a version that is recent enough. This tutorial assumes at least version 4.0.29.
+Make sure you get a version that is recent enough. This tutorial assumes at least version 4.0.37.
 
 <a name="prepare_your_app"></a>
 ### Prepare your app
@@ -264,7 +264,7 @@ Voila, it worked! Notice that `app.js` still calls `listen(3000)`? As explained 
 Remember the diagram from [How does it work](#how_does_it_work)? At its core, Passenger is a process manager and starts and stops Node.js processes for you. How can you see what processes are running? There's a tool for that! `passenger-status` gives you an overview of all your processes, how much CPU and memory they're using, etc.
 
     $ passenger-status
-    Version : 4.0.29
+    Version : 4.0.37
     Date    : 2013-11-14 21:55:30 +0100
     Instance: 25002
     ----------- General information -----------
@@ -286,7 +286,7 @@ By default, Passenger only starts a single Node.js process per application. We c
 Now open another terminal and run:
 
     $ passenger-status
-    Version : 4.0.29
+    Version : 4.0.37
     Date    : 2013-11-14 21:58:20 +0100
     Instance: 25019
     ----------- General information -----------
@@ -308,7 +308,7 @@ As you can see, there are now two Node.js processes. Passenger automatically bal
 <a name="max_number_of_processes"></a>
 ### Maximum number of processes
 
-Passenger is designed to be *safe and robust* as well. That means it tries very hard not to overuse your server's resources and make it crash. For this reason, Passenger has a setting which controls the maximum number of application processes it may spawn. It will never spawn more than this number of processes unless you explicitly increase the limit. The limit is controlled with `--max-pool-size`, and at the time of writing (version 4.0.29) the default is 6.
+Passenger is designed to be *safe and robust* as well. That means it tries very hard not to overuse your server's resources and make it crash. For this reason, Passenger has a setting which controls the maximum number of application processes it may spawn. It will never spawn more than this number of processes unless you explicitly increase the limit. The limit is controlled with `--max-pool-size`, and at the time of writing (version 4.0.37) the default is 6.
 
 For example, try running:
 
