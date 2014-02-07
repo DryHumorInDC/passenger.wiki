@@ -12,8 +12,6 @@ Both Unicorn and Phusion Passenger can be scaled easily, through the use of HTTP
 
 ## Concurrency
 
-## Concurrency
-
 Both Unicorn, as well as the open source variant of Phusion Passenger, are multi-process single-threaded. The Enterprise variant can be configured to be either single-threaded or multithreaded.
 
 Multithreading allows less memory usage and provides higher concurrency than multi-process single-threading. Multithreading is especially suitable for applications that require high I/O concurrency, e.g. applications that perform a lot of HTTP API calls or otherwise block on I/O, or applications which serve WebSockets.
