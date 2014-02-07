@@ -56,13 +56,13 @@ With Unicorn, you have to manage each app individually.
 
 ## Management tools
 
-Unicorn provides some management tools which allow you to stop or restart Puma and to query its status. The tooling is minimalistic, and provides limited information, though the information that is available is very useful.
+Unicorn provides some management tools which allow you to stop or restart Unicorn and to query its status. The tooling is minimalistic, and provides limited information, though the information that is available is very useful.
 
 Phusion Passenger provides management tools that provide much more insight. Phusion Passenger allows you to stop, restart and to query its status through command line tools like `passenger-status`, `passenger-config`, `passenger-memory-stats`. These tools are regular command line tools, and their access can be controlled through `sudo`, which is a very Unix way of doing things.  These tools display everything Unicorn's tools display, plus the exact requests that are currently running, how long they've been running, the application's CPU and memory usage, etc.
 
 ## Debugging and inspection
 
-The open source version provides tools for debugging stuck applications by displaying all threads' backtraces, while Puma does not appear to have such functionality. Phusion Passenger Enterprise provides a live IRB console that you can attach to any live, running process for inspection. It also provides ruby-debug integration that you can use even in multi-process mode. In Puma, the debugger is only available in non-clustered mode.
+The open source version provides tools for debugging stuck applications by displaying all threads' backtraces, while Unicorn does not appear to have such functionality. Phusion Passenger Enterprise provides a live IRB console that you can attach to any live, running process for inspection. It also provides ruby-debug integration that you can use even in multi-process mode. In Unicorn, the debugger is only available in non-clustered mode.
 
 ## Documentation
 
@@ -74,8 +74,8 @@ Incidentally, the Phusion Passenger documentation for the Smart Spawning Method 
 
 ## Language and runtime support
 
-Phusion Passenger is a polyglot, multi-application server. It supports [Python](http://www.modrails.com/documentation/Users%20guide%20Apache.html#_deploying_a_wsgi_python_application), [[Node.js|Phusion Passenger: Node.js tutorial]] and [[Meteor|Phusion Passenger: Meteor tutorial]]. Puma is Ruby-only.
+Phusion Passenger is a polyglot, multi-application server. It supports [Python](http://www.modrails.com/documentation/Users%20guide%20Apache.html#_deploying_a_wsgi_python_application), [[Node.js|Phusion Passenger: Node.js tutorial]] and [[Meteor|Phusion Passenger: Meteor tutorial]]. Unicorn is Ruby-only.
 
-Both Puma and Phusion Passenger support JRuby and Rubinius.
+Unicorn does not support JRuby and Rubinius, while Phusion Passenger does.
 
-Puma supports Windows, but Phusion Passenger does not. Phusion Passenger requires a Unix OS.
+Neither Unicorn nor Phusion Passenger support Windows. Both of them require a Unix OS.
