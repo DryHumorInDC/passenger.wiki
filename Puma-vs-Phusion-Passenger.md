@@ -8,6 +8,12 @@ Puma is an open source multi-threaded application server for Ruby, written by Ev
 
 <hr>
 
+## Ease of use
+
+Phusion Passenger takes a holistic approach and acts more like an integrated whole. It takes care of a lot of system administration and management for you. This is why Phusion Passenger is easier to use.
+
+Puma acts more like a component that you have to integrate into the rest of the system. It requires more system administration knowledge.
+
 ## License and price
 
 Puma is completely open source and free. Phusion Passenger is also open source and free, but there is a commercial (paid) version - [Phusion Passenger Enterprise](https://www.phusionpassenger.com/enterprise) - which provides more features as well as commercial support. Selling Phusion Passenger Enterprise is our means to sponsor the continued development of both the open source and the Enterprise version.
@@ -185,6 +191,7 @@ Puma supports Windows, but Phusion Passenger does not. Phusion Passenger require
 
 Puma is interesting technology. Compared to the open source variant of Phusion Passenger, there are both advantages and disadvantages.
 
+ * For new users, Phusion Passenger is the easiest to use because of its holistic approach, and because it acts more like an integrated solution. Puma requires more system administration knowledge to setup.
  * For CPU-bound, fast-running requests, Phusion Passenger is better because of the better management tools, the fault-tolerance features, the better documentation, etc.
  * The fact that the open source version only supports multi-process I/O is problematic for people who have web apps with **lots** of I/O bound, slow-running requests. For those people, running hundreds of Phusion Passenger processes to get the same sort of concurrency as Puma's multithreading is probably not doable, so Puma's multithreading support becomes the most important.
  * For sites in-between, e.g. sites with *some* slow-running blocking I/O requests, the administrator should assess the pros and cons: are the better management tools, fault-tolerance features, out-of-band GC and so forth more important? Or is higher concurrency for less memory more important?
