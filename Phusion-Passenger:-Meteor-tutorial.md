@@ -469,7 +469,7 @@ On the downside - unless you're using the [Mass Deployment](http://www.modrails.
  2. Login to your server and change the working directory to your application.
  3. Set the MONGO_URL and ROOT_URL environment variables, as per the Meteor deployment instructions.
 
-         export MONGO_URL=mongodb://localhost:3002/meteor
+         export MONGO_URL=mongodb://localhost:27017/meteor
          export ROOT_URL=http://www.foo.com
 
  4. Run Passenger Standalone on port 80, and after binding to port 80, drop its privileges. Also tell it to start the Meteor in production mode, and to daemonize into the background.
@@ -500,7 +500,7 @@ Nginx:
         server_name www.foo.com;
         root /webapps/leaderboard/public;
         passenger_enabled on;
-        passenger_set_cgi_param MONGO_URL mongodb://localhost:3002/meteor;
+        passenger_set_cgi_param MONGO_URL mongodb://localhost:27017/meteor;
         passenger_set_cgi_param ROOT_URL http://www.foo.com;
 
         # Set these ONLY if your app is a Meteor bundle!
@@ -513,7 +513,7 @@ Apache:
     <VirtualHost *:80>
         ServerName www.foo.com
         DocumentRoot /webapps/leaderboard/public
-        SetEnv MONGO_URL mongodb://localhost:3002/meteor
+        SetEnv MONGO_URL mongodb://localhost:27017/meteor
         SetEnv ROOT_URL http://www.foo.com
 
         # Set these ONLY if your app is a Meteor bundle!
