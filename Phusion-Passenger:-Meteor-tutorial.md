@@ -374,7 +374,7 @@ This is why Passenger likes having multiple processes. If one process crashes, n
 <a name="development_vs_production_mode"></a>
 ### Development vs production mode
 
-Meteor has the concept of a development mode and a production mode. In development mode, Meteor automatically starts and manages a MongoDB server, as well as providing other kinds of nice features such as reloading your code whenever it has changed. These feature are not, and should not, be available during production.
+Meteor has the concept of a development mode and a production mode. In development mode, Meteor automatically starts and manages a MongoDB server, as well as providing other kinds of nice features such as reloading your code whenever it has changed. These features are not, and should not, be available during production.
 
 Phusion Passenger's Standalone mode is primarily meant to be a development tool, so it starts your Meteor app in development mode by default. You can tell Passenger Standalone to start Meteor in production mode with `--environment`:
 
