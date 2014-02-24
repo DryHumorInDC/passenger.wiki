@@ -423,6 +423,7 @@ Login to your server, and extract the tarball to a directory of your choice:
     sudo chown -R $USER: leaderboard
 
 **Uploading a Meteor bundle:**
+
 Go to the app directory's directory, create a Meteor bundle and upload it to your server:
 
     cd /Users/phusion/webapps/leaderboard
@@ -434,6 +435,7 @@ Login to your server, and extract the tarball to a directory of your choice:
     sudo mkdir -p /webapps
     cd /webapps
     sudo tar xzvf ~/leaderboard.tar.gz
+    mv bundle leaderboard
     sudo chown -R $USER: leaderboard
 
 Since your Meteor bundle does not have the `public` and `tmp` subdirectories, let's create them:
