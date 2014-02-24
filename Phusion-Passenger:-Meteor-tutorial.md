@@ -268,21 +268,33 @@ During development, Passenger starts your Meteor processes by invoking the comma
 
 When using multiple Meteor processes you need to start MongoDB separately, and tell all your Meteor processes to use that single MongoDB instance instead of each trying to start it by themselves.
 
-So let's do that in a short while. But first we need to clean up some mess. Press Ctrl-C to shut down Passenger. There may still be some left over MongoDB processes, so we need to kill them manually. To `ps` to query the MongoDB PIDs and use `kill` to kill them.
+So let's do that in a short while. But first we need to clean up some mess. Because of the error, Meteor is currently a little confused about the state of MongoDB. We fix the state by:
 
-    $ ps auxw | grep mongod
-    phusion          34655   2.7  0.5  2770068  38684   ??  S     9:19AM   0:01.87 /home/phusion/.meteor/tools/09b63f1ed5/mongodb/bin/mongod --bind_ip 127.0.0.1 --smallfiles --nohttpinterface --port 4176 --dbpath /home/phusion/leaderboard/.meteor/local/db --oplogSize 8 --replSet meteor
-    phusion          34800   0.0  0.0  2432784    612 s005  S+    9:22AM   0:00.00 grep mongod
-    $ kill 34655
+ 1. Stopping the current Passenger instance (that has 2 processes). Press Ctrl-C:
+
+        (...press Ctrl-C...)
+        Stopping web server... done
+
+ 2. Waiting 5 seconds, then starting Passenger again with just 1 process:
+
+        $ sleep 5 && passenger start --port 3001
+
+ 3. Stopping Passenger again, and waiting 5 seconds.
+
+        (...press Ctrl-C...)
+        Stopping web server... done
+        $ sleep 5
 
 Now that we've cleaned things up, let's start a MongoDB instance. Open another terminal at and run:
 
     cd ~/leaderboard
-    ~/.meteor/tools/latest/mongodb/bin/mongod --bind_ip 127.0.0.1 --smallfiles --nohttpinterface --port 4176 --dbpath .meteor/local/db --oplogSize 8 --replSet meteor
+    MONGO_PORT=$(cat .meteor/local/db/METEOR-PORT)
+    ~/.meteor/tools/latest/mongodb/bin/mongod --bind_ip 127.0.0.1 --smallfiles --nohttpinterface --port $MONGO_PORT --dbpath .meteor/local/db --oplogSize 8 --replSet meteor
 
-This command is rather long, but it's how `meteor run` starts MongoDB, as you were able to see in the `ps` output. MongoDB will now be listening at port 4176. Return to the previous terminal and run:
+This command is rather long, but it's how `meteor run` starts MongoDB, as you were able to see in the `ps` output. MongoDB will now be listening at the port that Meteor previously started it on. Return to the previous terminal and run:
 
-    export MONGO_URL=mongodb://localhost:4176/meteor
+    MONGO_PORT=$(cat .meteor/local/db/METEOR-PORT)
+    export MONGO_URL=mongodb://localhost:$MONGO_PORT/meteor
     passenger start --port 3001 --min-instances 2
 
 The `MONGO_URL` environment variable is used by Meteor to determine whether it should start MongoDB by itself, and if not, which MongoDB instance to use.
