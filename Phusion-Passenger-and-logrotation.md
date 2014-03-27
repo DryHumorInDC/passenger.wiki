@@ -1,4 +1,4 @@
-This article describes how to rotate Passenger Standalone's logs using a simple pipe tool. The idea is that Phusion Passenger logs to a named pipe, and then another tools forwards the data to a rotated log file.
+This article describes how to rotate Phusion Passenger's debug logs using a simple pipe tool. The idea is that Phusion Passenger logs to a named pipe, and then another tools forwards the data to a rotated log file.
 
 ## Initial setup
 
@@ -17,6 +17,18 @@ Run the pipetool on this pipe, and have it forward data to a log file:
     nohup pipetool $HOME/passenger.log < $HOME/passenger.pipe &
 
 ## Using Phusion Passenger
+
+### Apache/Nginx
+
+Set `PassengerDebugLogFile`/`passenger_log_file` to the pipe:
+
+    # Apache
+    PassengerDebugLogFile /home/app/passenger.pipe
+
+    # Nginx
+    passenger_debug_log_file /home/app/pipe;
+
+### Standalone
 
 Run Phusion Passenger Standalone with the pipe as log file:
 
