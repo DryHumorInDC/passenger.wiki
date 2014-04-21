@@ -421,6 +421,11 @@ Nginx:
         passenger_enabled on;
     }
 
+Now inside ngnix.conf inside http block add the following line
+
+     `passenger_nodejs /usr/bin/node;`
+
+
 Apache:
 
     <VirtualHost *:80>
@@ -428,9 +433,6 @@ Apache:
         DocumentRoot /webapps/foo/public
     </VirtualHost>
 
-Now inside ngnix.conf inside http block add the following line
-
-     `passenger_nodejs /usr/bin/node;`
 
 If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/hosts is configured to route to the web server in question), the request will be handled by your Node.js application.
 
