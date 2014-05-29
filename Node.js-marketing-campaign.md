@@ -1,3 +1,7 @@
+Blocking issues:
+
+* https://code.google.com/p/phusion-passenger/issues/detail?id=1095
+
 Articles that need to be written:
 
 * mod_nodejs for Apache and Nginx
