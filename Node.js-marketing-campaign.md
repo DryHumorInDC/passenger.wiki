@@ -10,8 +10,9 @@ Articles that need to be written:
   * Emphasize ability to build loosely coupled, redundant architecture.
   * Emphasize multi-process and multi-node clustering capabilities.
   * Emphasize admin interface.
-* Clustering Node.js apps without code changes, without using cluster module
-* Clustering Socket.io with Phusion Passenger, without cluster module
+* "Cosmic Cluster for Node.js"
+  * Clustering Node.js apps without code changes, without using cluster module
+  * Clustering Socket.io with Phusion Passenger, without cluster module
 * Phusion Passenger vs cluster vs forever vs pm2.
 
 Products to be built:
