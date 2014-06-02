@@ -25,7 +25,7 @@ So when launching your application, there are at most 4 components at work:
    This is documented in detail in [Spawning methods explained](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#spawning_methods_explained).
  4. The loader or preloader loads your application by evaluating its startup file (Ruby: config.ru; Python: passenger_wsgi.py; Node.js: app.js).
 
-In any of the above 4 steps, something can go wrong. In versions prior to Phusion Passenger 3, and in other application servers such as WEBrick or (G)Unicorn, steps 1 and 2 don't exist, which is why your application may startup correctly under those servers.
+In any of the above 4 steps, something can go wrong. In versions prior to Phusion Passenger 4, and in other application servers such as WEBrick or (G)Unicorn, steps 1 and 2 don't exist, which is why your application may startup correctly under those servers.
 
 ## Possible causes of problems
 
