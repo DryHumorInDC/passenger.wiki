@@ -41,6 +41,7 @@
     * [Restarting your application on every request](#restarting_on_every_request)
  6. [Caveats](#caveats)
     * [Don't mess with stdout or stderr](#dont_mess_with_stdout_or_stderr)
+    * [The `close` event might not work as expected)(#close_event_not_work)
  7. [Management and inspection](#management_and_inspection)
  8. [Troubleshooting](#troubleshooting)
  9. [Conclusion](#conclusion)
@@ -497,6 +498,11 @@ To activate this mechanism, create the file `tmp/always_restart.txt`. As long as
 ### Don't mess with stdout or stderr
 
 Phusion Passenger uses stdout and stderr to communicate with the application. It is safe for you to log messages to stdout and stderr, but don't do things like redirecting them to a file. Doing so will make Phusion Passenger think your app froze during startup, because it never receives a message back.
+
+<a name="close_event_not_work"></a>
+### The `close` event might not work as expected
+
+If your app listens for the `close` event on requests, then you may find that the `close` event isn't fired when the client disconnects. For more information, please refer to [this StackOverflow question](http://stackoverflow.com/questions/24017770/event-stream-request-not-firing-close-event-under-passenger-apache/24067051#24067051).
 
 <a name="management_and_inspection"></a>
 ## 7. Management and inspection
