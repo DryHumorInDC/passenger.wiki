@@ -41,7 +41,7 @@
     * [Restarting your application on every request](#restarting_on_every_request)
  6. [Caveats](#caveats)
     * [Don't mess with stdout or stderr](#dont_mess_with_stdout_or_stderr)
-    * [The `close` event might not work as expected)(#close_event_not_work)
+    * [The `close` event might not work as expected](#close_event_not_work)
  7. [Management and inspection](#management_and_inspection)
  8. [Troubleshooting](#troubleshooting)
  9. [Conclusion](#conclusion)
