@@ -140,7 +140,7 @@ Passenger follows the Unix philosophy of doing a small number of things, but doi
 
 Visit [the Phusion Passenger download page](https://www.phusionpassenger.com/download#open_source). There are tailor-made, polished installation methods for OS X, Debian/Ubuntu, Heroku, etc. :)
 
-Make sure you get a version that is recent enough. This tutorial assumes at least version 4.0.37.
+Make sure you get a version that is recent enough. This tutorial assumes at least version 4.0.45.
 
 <a name="prepare_your_app"></a>
 ### Prepare your app
@@ -224,7 +224,7 @@ Now open http://0.0.0.0:3001/ in your browser, and verify that it works.
 Remember the diagram from [How does it work](#how_does_it_work)? At its core, Passenger is a process manager and starts and stops Meteor processes for you. How can you see what processes are running? There's a tool for that! `passenger-status` gives you an overview of all your processes, how much CPU and memory they're using, etc.
 
     $ passenger-status
-    Version : 4.0.37
+    Version : 4.0.45
     Date    : 2013-11-14 21:55:30 +0100
     Instance: 25002
     ----------- General information -----------
@@ -239,9 +239,11 @@ Remember the diagram from [How does it work](#how_does_it_work)? At its core, Pa
       * PID: 25012   Sessions: 0       Processed: 2       Uptime: 9s
         CPU: 0%      Memory  : 14M     Last used: 3s ago
 
-By default, Passenger only starts a single Meteor process per application. We can use the `--min-instances` option to tell it to spawn more. Press Ctrl-C to stop your existing Passenger Standalone instance, and run:
+By default, Passenger only starts a single Meteor process per application. We can use the `--min-instances` option to tell it to spawn more. A bunch of other options must also turned on in order to make Meteor work properly in multi-process mode.
 
-    $ passenger start --port 3001 --min-instances 2
+So press Ctrl-C to stop your existing Passenger Standalone instance, and run:
+
+    $ passenger start --port 3001 --min-instances 2 --sticky-sessions
     =============== Phusion Passenger Standalone web server started ===============
     PID file: /Users/hongli/Sites/leaderboard/tmp/pids/passenger.3000.pid
     Log file: /Users/hongli/Sites/leaderboard/log/passenger.3000.log
@@ -268,6 +270,8 @@ During development, Passenger starts your Meteor processes by invoking the comma
 
 When using multiple Meteor processes you need to start MongoDB separately, and tell all your Meteor processes to use that single MongoDB instance instead of each trying to start it by themselves.
 
+You might also wonder, what's with that `--sticky-sessions` option? It's to tell Phusion Passenger to use so "sticky routing", which is necessary to make long polling in Meteor work over multi processes. The details are a bit boring, but you can [read about them](http://www.modrails.com/documentation/Users%20guide%20Nginx.html#PassengerStickySessions) if you want to. For now, just remember to *always* use `--sticky-sessions` if you have more than 1 process, otherwise bad things will happen.
+
 So let's do that in a short while. But first we need to clean up some mess. Because of the error, Meteor is currently a little confused about the state of MongoDB. We fix the state by:
 
  1. Stopping the current Passenger instance (that has 2 processes). Press Ctrl-C:
@@ -279,8 +283,9 @@ So let's do that in a short while. But first we need to clean up some mess. Beca
 
         $ sleep 5 && passenger start --port 3001
 
- 3. Stopping Passenger again, and waiting 5 seconds.
+ 3. Waiting 5 seconds, stopping Passenger again, and waiting 5 seconds.
 
+        (...wait 5 seconds...)
         (...press Ctrl-C...)
         Stopping web server... done
         $ sleep 5
@@ -295,14 +300,14 @@ This command is rather long, but it's how `meteor run` starts MongoDB, as you we
 
     MONGO_PORT=$(cat .meteor/local/db/METEOR-PORT)
     export MONGO_URL=mongodb://localhost:$MONGO_PORT/meteor
-    passenger start --port 3001 --min-instances 2
+    passenger start --port 3001 --min-instances 2 --sticky-sessions
 
 The `MONGO_URL` environment variable is used by Meteor to determine whether it should start MongoDB by itself, and if not, which MongoDB instance to use.
 
 It appears that there are no errors this time. Let's verify that the two processes are running. Open yet another terminal and run:
 
     $ passenger-status
-    Version : 4.0.37
+    Version : 4.0.45
     Date    : 2013-11-14 21:58:20 +0100
     Instance: 25019
     ----------- General information -----------
@@ -330,17 +335,17 @@ Now go to the terminal where `mongod` is running and press Ctrl-C there as well.
 <a name="max_number_of_processes"></a>
 ### Maximum number of processes
 
-Passenger is designed to be *safe and robust* as well. That means it tries very hard not to overuse your server's resources and make it crash. For this reason, Passenger has a setting which controls the maximum number of application processes it may spawn. It will never spawn more than this number of processes unless you explicitly increase the limit. The limit is controlled with `--max-pool-size`, and at the time of writing (version 4.0.37) the default is 6.
+Passenger is designed to be *safe and robust* as well. That means it tries very hard not to overuse your server's resources and make it crash. For this reason, Passenger has a setting which controls the maximum number of application processes it may spawn. It will never spawn more than this number of processes unless you explicitly increase the limit. The limit is controlled with `--max-pool-size`, and at the time of writing (version 4.0.45) the default is 6.
 
 For example, try running:
 
-    passenger start --min-instances 8
+    passenger start --min-instances 8 --sticky-sessions
 
 (don't forget to start MongoDB separately and setting `MONGO_URL`, as mentioned in the previous section)
 
 You will see that Passenger only spawns 6 processes, no more. The following lifts the limit:
 
-    passenger start --min-instances 8 --max-pool-size 8
+    passenger start --min-instances 8 --sticky-sessions --max-pool-size 8
 
 So what does this mean for you?
 
@@ -476,11 +481,11 @@ On the downside - unless you're using the [Mass Deployment](http://www.modrails.
 
     If your app is a raw Meteor app directory:
 
-        sudo -E passenger start --port 80 --user someusername --environment production --daemonize
+        sudo -E passenger start --port 80 --user someusername --environment production --daemonize --sticky-sessions
 
     If your app is a Meteor bundle, we need to set some environment variables and pass a few more options:
 
-        sudo -E passenger start --port 80 --user someusername --environment production --daemonize --app-type node --startup-file main.js
+        sudo -E passenger start --port 80 --user someusername --environment production --daemonize --sticky-sessions --app-type node --startup-file main.js
 
     `someusername` should be the user that you want to run your application as. As a rule, never run your application as root. That is insecure!
  5. [Configure Passenger Standalone to start at boot.](http://www.modrails.com/documentation/Users%20guide%20Standalone.html#starting_at_system_boot) Don't forget to set the proper environment variables in your startup script.
@@ -500,6 +505,7 @@ Nginx:
         server_name www.foo.com;
         root /webapps/leaderboard/public;
         passenger_enabled on;
+        passenger_sticky_sessions on;
         passenger_set_cgi_param MONGO_URL mongodb://localhost:27017/meteor;
         passenger_set_cgi_param ROOT_URL http://www.foo.com;
 
@@ -513,6 +519,7 @@ Apache:
     <VirtualHost *:80>
         ServerName www.foo.com
         DocumentRoot /webapps/leaderboard/public
+        PassengerStickySessions on;
         SetEnv MONGO_URL mongodb://localhost:27017/meteor
         SetEnv ROOT_URL http://www.foo.com
 
