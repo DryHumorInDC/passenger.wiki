@@ -417,15 +417,9 @@ Nginx:
 
     server {
         server_name www.foo.com;
-        passenger_app_root /webapps/foo; 
-        passenger_document_root /webapps/foo/www/public;
+        passenger_root /webapps/foo;
         passenger_enabled on;
     }
-
-Now inside ngnix.conf inside http block add the following line
-
-     `passenger_nodejs /usr/bin/node;`
-
 
 Apache:
 
