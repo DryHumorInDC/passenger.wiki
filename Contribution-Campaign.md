@@ -36,7 +36,7 @@ The front page is a marketing web page which explains why the reader should cont
 It should also:
 
  * Explain briefly what the rewards are for contributing to Passenger.
- * Explain how to get started as a contributor. You can link to the Contributors Guide and Developer QuickStart.
+ * Explain how to get started as a contributor. You can link to the [Contributors Guide](https://github.com/phusion/passenger/blob/master/CONTRIBUTING.md) and [Developer QuickStart](https://github.com/phusion/passenger/blob/master/doc/DeveloperQuickstart.md).
  * Explain where contributors can find tasks to pick from (answer: the issue tracker).
  * Contain many call to actions.
 
