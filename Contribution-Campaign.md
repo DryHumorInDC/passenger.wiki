@@ -1,6 +1,11 @@
 Phusion Passenger has historically had relatively few contributors. Part of the reason for this is that, for a large part, Passenger is written in C++. The lack of developer documentation also played a role. We want change to this. After all, Passenger is open source, and it's important that people can and do easily contribute.
 
-We've already solved the developer documentation problem. But this alone is not enough. We want to setup **a campaign to encourage contributions**. We ask for your help to setup this campaign. The idea is that everything, even the campaign itself, should be a community effort. :)
+We've already solved the developer documentation problem. But this alone is not enough. We want to setup **a campaign to encourage contributions**. We ask for your help to setup this campaign.
+
+Why don't we do it ourselves?
+
+ 1. Building this takes time away from Passenger core development.
+ 2. We want to embrace the open source concept much more than we've had in the past. The idea is that everything, even the campaign itself, should be a community effort. :)
 
 ## What we need to build
 
