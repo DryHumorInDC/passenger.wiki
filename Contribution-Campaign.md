@@ -17,7 +17,7 @@ Why these technologies, and not Ruby? It's because we want to "eat our own dogfo
 
 The tasks are pretty easy, so you don't have to be an expert. Intermediate skill is fine. If you want, we can mentor you, so you can learn from helping.
 
-Interested in helping us? Please let me know through one of the following channels. Use the subject "Helping with the Contribution campaign". Tell me a little about who you are, what experience you have and why you want to join.
+Interested in helping us? Please let me know through one of the following channels. Use the subject "Helping with the Contribution campaign".
 
  * Email to hongli@phusion.nl. Be sure to include the "notspam" in your email to bypass my spam filter.
  * Email to the [Phusion Passenger discussion forum](https://groups.google.com/forum/#!forum/phusion-passenger).
