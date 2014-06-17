@@ -300,9 +300,10 @@ This command is rather long, but it's how `meteor run` starts MongoDB, as you we
 
     MONGO_PORT=$(cat .meteor/local/db/METEOR-PORT)
     export MONGO_URL=mongodb://localhost:$MONGO_PORT/meteor
+    export MONGO_OPLOG_URL=mongodb://localhost:$MONGO_PORT/local
     passenger start --port 3001 --min-instances 2 --sticky-sessions
 
-The `MONGO_URL` environment variable is used by Meteor to determine whether it should start MongoDB by itself, and if not, which MongoDB instance to use.
+The `MONGO_URL` environment variable is used by Meteor to determine whether it should start MongoDB by itself, and if not, which MongoDB instance to use. The `MONGO_OPLOG_URL` environment variable tells Meteor to enable [the oplog observe driver](https://github.com/meteor/meteor/wiki/Oplog-Observe-Driver), which allows real-time updates between multiple Meteor processes.
 
 It appears that there are no errors this time. Let's verify that the two processes are running. Open yet another terminal and run:
 
@@ -326,9 +327,10 @@ It appears that there are no errors this time. Let's verify that the two process
 
 As you can see, there are now two Meteor processes. Passenger automatically balances requests between the two of them.
 
-Let's clean things up once more. Press Ctrl-C at the terminal where `passenger start` is running. Then run the following command to unset the MONGO_URL environment variable:
+Let's clean things up once more. Press Ctrl-C at the terminal where `passenger start` is running. Then run the following command to unset the MONGO_URL and MONGO_OPLOG_URL environment variables:
 
     unset MONGO_URL
+    unset MONGO_OPLOG_URL
 
 Now go to the terminal where `mongod` is running and press Ctrl-C there as well.
 
@@ -341,7 +343,7 @@ For example, try running:
 
     passenger start --min-instances 8 --sticky-sessions
 
-(don't forget to start MongoDB separately and setting `MONGO_URL`, as mentioned in the previous section)
+(don't forget to start MongoDB separately and setting `MONGO_URL` and `MONGO_OPLOG_URL`, as mentioned in the previous section)
 
 You will see that Passenger only spawns 6 processes, no more. The following lifts the limit:
 
@@ -369,8 +371,6 @@ But you can't change variables in your program and expect all *processes* to see
  * The database (e.g. MongoDB).
  * Redis.
  * Memcached.
-
-When Meteor is run in multiple processes, clients that are served by different processes don't see each others' changes immediately. Instead, it takes 10 seconds before they see each other's updates, because Meteor currently refreshes the data every 10 seconds. The Meteor team is going to remedy that in version 1.0 by using the MongoDB activity firehose, but for now there is a 10 seconds delay. You can learn more [here](http://differential.io/blog/the-current-challenges-of-building-a-meteor-app) (see "Scaling is scary").
 
 Another characteristic about processes is that, if one process crashes, others are unaffected. This is also in contrast to threads: if a thread crashes and is unable to recover from the crash, then the entire process crashes with all its threads in it.
 
@@ -472,9 +472,10 @@ On the downside - unless you're using the [Mass Deployment](http://www.modrails.
 
  1. [Install Phusion Passenger](https://www.phusionpassenger.com/download#open_source) on your server.
  2. Login to your server and change the working directory to your application.
- 3. Set the MONGO_URL and ROOT_URL environment variables, as per the Meteor deployment instructions.
+ 3. Set the MONGO_URL, MONGO_OPLOG_URL and ROOT_URL environment variables, as per the Meteor deployment instructions.
 
          export MONGO_URL=mongodb://localhost:27017/meteor
+         export MONGO_OPLOG_URL=mongodb://localhost:27017/local
          export ROOT_URL=http://www.foo.com
 
  4. Run Passenger Standalone on port 80, and after binding to port 80, drop its privileges. Also tell it to start the Meteor in production mode, and to daemonize into the background.
@@ -507,6 +508,7 @@ Nginx:
         passenger_enabled on;
         passenger_sticky_sessions on;
         passenger_set_cgi_param MONGO_URL mongodb://localhost:27017/meteor;
+        passenger_set_cgi_param MONGO_OPLOG_URL mongodb://localhost:27017/local;
         passenger_set_cgi_param ROOT_URL http://www.foo.com;
 
         # Set these ONLY if your app is a Meteor bundle!
@@ -521,6 +523,7 @@ Apache:
         DocumentRoot /webapps/leaderboard/public
         PassengerStickySessions on;
         SetEnv MONGO_URL mongodb://localhost:27017/meteor
+        SetEnv MONGO_OPLOG_URL mongodb://localhost:27017/meteor
         SetEnv ROOT_URL http://www.foo.com
 
         # Set these ONLY if your app is a Meteor bundle!
