@@ -417,7 +417,7 @@ Nginx:
 
     server {
         server_name www.foo.com;
-        passenger_root /webapps/foo;
+        root /webapps/foo/public/;
         passenger_enabled on;
     }
 
