@@ -17,3 +17,7 @@ so for example :
 </code></pre>
 
 Should work. 
+
+h3. The app fails to load bundler/setup during startup
+
+See http://stackoverflow.com/questions/25228777/rails-nginx-passenger-cannot-checkout-session-because-a-spawning-error-occurred
