@@ -514,7 +514,7 @@ At the time of writing (September 15 2014), whenever you tell Phusion Passenger 
 
 Phusion Passenger 4.0.51 (which at the time of writing isn't released yet, but will soon be) introduces a *temporary* solution for this problem. By setting the `_PASSENGER_NODE_CONTROL_SERVER` environment variable, whenever you issue a restart command, Phusion Passenger will force the app to exit. All connections, both short-running connections (e.g. normal HTTP requests) and long-running connections, will be terminated.
 
-Phusion Passenger 5 is going to introduce a cleaner solution, so that only long-running connections are aborted. Until then, this temporary solution is the way to go. This temporary solution will be removed once Phusion Passenger 5 is released, which is why environment variable name is prefix with an underscore.
+Phusion Passenger 5 is going to introduce a cleaner solution, so that only long-running connections are aborted. Until then, this temporary solution is the way to go. This temporary solution will be removed once Phusion Passenger 5 is released, which is why environment variable name is prefixed with an underscore.
 
 To use it in Passenger Standalone, set the environment variable before invoking `passenger start`:
 
