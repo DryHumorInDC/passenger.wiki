@@ -42,6 +42,7 @@
  6. [Caveats](#caveats)
     * [Don't mess with stdout or stderr](#dont_mess_with_stdout_or_stderr)
     * [The `close` event might not work as expected](#close_event_not_work)
+    * [Restarting apps that serve WebSocket or other long-running connections](#restarting_apps_that_serve_long_running_connections)
  7. [Management and inspection](#management_and_inspection)
  8. [Troubleshooting](#troubleshooting)
  9. [Conclusion](#conclusion)
@@ -497,6 +498,47 @@ Phusion Passenger uses stdout and stderr to communicate with the application. It
 ### The `close` event might not work as expected
 
 If your app listens for the `close` event on requests, then you may find that the `close` event isn't fired when the client disconnects. For more information, please refer to [this StackOverflow question](http://stackoverflow.com/questions/24017770/event-stream-request-not-firing-close-event-under-passenger-apache/24067051#24067051).
+
+<a name="restarting_apps_that_serve_long_running_connections"></a>
+### Restarting apps that serve WebSocket or other long-running connections
+
+At the time of writing (September 15 2014), whenever you tell Phusion Passenger to restart an app, it will first wait for all its connections to terminate before actually restarting the app. The intention is to prevent clients from experiencing error messages. Unfortunately this does not work well with WebSockets or other long-running connections (e.g. long polling with long timeouts). When you try to restart an app that's currently serving such a long-running connection, you will see that Phusion Passenger waits indefinitely, until the connection terminates:
+
+    ----------- Application groups -----------
+    /Users/phusion/Sites/socketio.test#default:
+      App root: /Users/phusion/Sites/socketio.test
+      Requests in queue: 0
+      * PID: 5542    Sessions: 1       Processed: 6       Uptime: 21s
+        CPU: 0%      Memory  : 49M     Last used: 19s ago
+        Shutting down...
+
+Phusion Passenger 4.0.51 (which at the time of writing isn't released yet, but will soon be) introduces a *temporary* solution for this problem. By setting the `_PASSENGER_NODE_CONTROL_SERVER` environment variable, whenever you issue a restart command, Phusion Passenger will force the app to exit. All connections, both short-running connections (e.g. normal HTTP requests) and long-running connections, will be terminated.
+
+Phusion Passenger 5 is going to introduce a cleaner solution, so that only long-running connections are aborted. Until then, this temporary solution is the way to go. This temporary solution will be removed once Phusion Passenger 5 is released, which is why environment variable name is prefix with an underscore.
+
+To use it in Passenger Standalone, set the environment variable before invoking `passenger start`:
+
+    export _PASSENGER_NODE_CONTROL_SERVER=1
+    passenger start ...
+
+To use it in Phusion Passenger for Nginx, set the environment variable with `passenger_set_cgi_param`:
+
+    server {
+        listen 80;
+        server_name ...;
+        root ...;
+
+        passenger_enabled on;
+        passenger_set_cgi_param _PASSENGER_NODE_CONTROL_SERVER 1;
+    }
+
+To use it in Phusion Passenger for Apache, set the environment variable with `SetEnv`:
+
+    <VirtualHost *:80>
+        ServerName ...
+        DocumentRoot ...
+        SetEnv _PASSENGER_NODE_CONTROL_SERVER 1
+    </VirtualHost>
 
 <a name="management_and_inspection"></a>
 ## 7. Management and inspection
