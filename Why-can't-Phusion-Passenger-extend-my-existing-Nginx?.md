@@ -43,7 +43,9 @@ If you're not using Debian/Ubuntu, read on.
 <a name="what_now"></a>
 ## "Okay, I understand that my existing Nginx can't be extended. What now?"
 
-You should let `passenger-install-nginx-module` install Nginx for you. At some point, it asked you where to install Nginx to, and asked you for a "prefix", right? The prefix is the directory in which this new Nginx is installed. In this section, we'll teach you how to use that new Nginx.
+[Use our APT packages](#why_did_you_do_this) if you can.
+
+Otherwise, you should let `passenger-install-nginx-module` install Nginx for you. At some point, it asked you where to install Nginx to, and asked you for a "prefix", right? The prefix is the directory in which this new Nginx is installed. In this section, we'll teach you how to use that new Nginx.
 
 If you don't want to recompile Nginx, then we have a solution for that as well. See the next section.
 
@@ -68,7 +70,7 @@ Suppose that you've told `passenger-install-nginx-module` that you want to insta
 
 You can start Nginx by running:
 
-   sudo /opt/nginx/sbin/nginx
+    sudo /opt/nginx/sbin/nginx
 
 Nginx will immediately daemonize into the background.
 
