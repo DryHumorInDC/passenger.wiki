@@ -10,6 +10,5 @@ Wiki pages:
 * [[Node.js tutorial|Phusion Passenger: Node.js tutorial]]
 * [[Meteor tutorial|Phusion Passenger: Meteor tutorial]]
 * [[Debugging application startup problems]]
-* [[Phusion Passenger Enterprise cloud licensing configuration]]
 * [[Resetting RVM gemsets]]
 * [[Misc FAQs]]
