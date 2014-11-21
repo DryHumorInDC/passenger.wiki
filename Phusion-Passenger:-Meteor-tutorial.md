@@ -521,7 +521,7 @@ Apache:
     <VirtualHost *:80>
         ServerName www.foo.com
         DocumentRoot /webapps/leaderboard/public
-        PassengerStickySessions on;
+        PassengerStickySessions On
         SetEnv MONGO_URL mongodb://localhost:27017/meteor
         SetEnv MONGO_OPLOG_URL mongodb://localhost:27017/meteor
         SetEnv ROOT_URL http://www.foo.com
