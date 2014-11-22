@@ -529,6 +529,7 @@ Apache:
         # Set these ONLY if your app is a Meteor bundle!
         #PassengerAppType node
         #PassengerStartupFile main.js
+        #PassengerAppRoot /webapps/leaderboard
     </VirtualHost>
 
 If you visit http://www.foo.com/ now (assuming that your system's DNS or /etc/hosts is configured to route to the web server in question), the request will be handled by your Meteor application.
