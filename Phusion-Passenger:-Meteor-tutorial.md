@@ -37,6 +37,7 @@
     * [Redeploying (restarting) an application](#restarting_an_app)
  5. [Using Passenger in development](#using_passenger_in_dev)
     * [Should Passenger be used in development as well?](#should_use_passenger_in_development)
+    * [Meteor settings](#meteor_settings)
  6. [Caveats](#caveats)
     * [Don't mess with stdout or stderr](#dont_mess_with_stdout_or_stderr)
     * [CPU and memory statistics are only accurate for Meteor bundles](#cpu_mem_stats_only_accurate_for_meteor_bundles)
@@ -572,6 +573,13 @@ Note that Automatic User Switching is only supported in the Nginx and Apache int
 With all the focus on production, should Passenger be used during development as well? Yes it should!
 
 Let me be clear: you are in no way obliged to use Passenger in development. You can develop in pure Meteor, then deploy with Passenger. But it is generally a good idea to let your development environment match the production environment as closely as possible. Otherwise you may run into unexpected problems during production.
+
+<a name="meteor_settings"></a>
+### Meteor settings
+
+Meteor supports two ways to set the `Meteor.settings` property. In development, you are supposed to pass `--settings FILENAME` to `meteor run`. In production (when using Meteor in bundled mode), you are supposed to set the `METEOR_SETTINGS` environment variable.
+
+Since version 5.0.3, Passenger allows you to set Meteor settings through the `METEOR_SETTINGS` environment variable, even when your Meteor app is not bundled. It does this by automatically passing the contents to `meteor run` using `--settings`.
 
 <a name="caveats"></a>
 ## 6. Caveats
