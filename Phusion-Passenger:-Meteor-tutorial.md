@@ -508,9 +508,9 @@ Nginx:
         root /webapps/leaderboard/public;
         passenger_enabled on;
         passenger_sticky_sessions on;
-        passenger_set_cgi_param MONGO_URL mongodb://localhost:27017/meteor;
-        passenger_set_cgi_param MONGO_OPLOG_URL mongodb://localhost:27017/local;
-        passenger_set_cgi_param ROOT_URL http://www.foo.com;
+        passenger_env_var MONGO_URL mongodb://localhost:27017/meteor;
+        passenger_env_var MONGO_OPLOG_URL mongodb://localhost:27017/local;
+        passenger_env_var ROOT_URL http://www.foo.com;
 
         # Set these ONLY if your app is a Meteor bundle!
         #passenger_app_type node;
