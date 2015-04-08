@@ -6,7 +6,8 @@
 
 **Learn more:** [Website](https://www.phusionpassenger.com/) | [Documentation](https://www.phusionpassenger.com/documentation_and_support) | [Support resources](https://www.phusionpassenger.com/documentation_and_support) | [Github](https://github.com/phusion/passenger) | [Twitter](https://twitter.com/phusion_nl) | [Blog](http://blog.phusion.nl/)
 
-<center><img src="http://blog.phusion.nl/wp-content/uploads/2013/12/Meteor-Logo_Black.png" height="178" alt="Node.js"> <img src="http://blog.phusion.nl/wp-content/uploads/2012/07/Passenger_chair_256x256.jpg" width="150" height="150" alt="Phusion Passenger"></center>
+![Meteor](https://d14jjfgstdxsoz.cloudfront.net/meteor-logo.png)
+<img src="http://blog.phusion.nl/wp-content/uploads/2012/07/Passenger_chair_256x256.jpg" width="150" height="150" alt="Phusion Passenger">
 
 **Table of contents**
 
@@ -152,7 +153,7 @@ Phusion Passenger leverages this property to make your life easier. It assumes t
 
 According to Phusion Passenger's convention, you will need two extra directories in your Meteor app directory:
 
- * `public/` - This directory contains static files. All files in this directory are automatically served by the web server. For example, if there's a file `public/foo.jpg`, then any requests to `/foo.jpg` will be handled by the web server, and never passed to the application.
+ * `public/` - The same directory used by Meteor [for static files](http://docs.meteor.com/#/full/structuringyourapp). All files in this directory will automatically be served by the web server, bypassing Meteor. For example, if there's a file `public/foo.jpg`, then any requests to `/foo.jpg` will be handled by the web server, and never passed to the application.
  * `tmp/` - This directory can be used by the application, but is also used by Phusion Passenger for restarting the application. By touching the file `tmp/restart.txt`, Phusion Passenger will restart the application on the next request. This seemingly strange mechanism comes from the fact that Phusion Passenger is designed to be friendly to shared hosters which only provide FTP access and no SSH access.
 
 For simplicity reasons, this tutorial assumes that your app follows this convention. If you prefer to put the `public` and `tmp` directories elsewhere then that's entirely possible. The manuals tell you how to configure their locations.
@@ -458,7 +459,7 @@ The next step is to install your app's dependencies on your server using NPM. Me
     npm install something
     npm install something-else
 
-If your web app is a Meteor bundle, then there are certain dependencies that you must install. Please consult the README file that Meteor has placed in your application directory. One of the dependencies is `fibers:
+If your web app is a Meteor bundle, then there are certain dependencies that you must install. Please consult the README file that Meteor has placed in your application directory. One of the dependencies is `fibers`:
 
     npm install fibers@1.0.1
 
