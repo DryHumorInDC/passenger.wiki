@@ -6,8 +6,8 @@
 
 **Learn more:** [Website](https://www.phusionpassenger.com/) | [Documentation](https://www.phusionpassenger.com/documentation_and_support) | [Support resources](https://www.phusionpassenger.com/documentation_and_support) | [Github](https://github.com/phusion/passenger) | [Twitter](https://twitter.com/phusion_nl) | [Blog](http://blog.phusion.nl/)
 
-![Meteor](https://d14jjfgstdxsoz.cloudfront.net/meteor-logo.png)
-<img src="http://blog.phusion.nl/wp-content/uploads/2012/07/Passenger_chair_256x256.jpg" width="150" height="150" alt="Phusion Passenger">
+<img src="https://d14jjfgstdxsoz.cloudfront.net/meteor-logo.png" alt="Meteor" width="600">
+<img src="http://blog.phusion.nl/wp-content/uploads/2012/07/Passenger_chair_256x256.jpg" height="150" alt="Phusion Passenger">
 
 **Table of contents**
 
