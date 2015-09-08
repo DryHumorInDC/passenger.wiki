@@ -238,7 +238,7 @@ This means that most Node.js applications will work out of the box on Phusion Pa
 <a name="changing_the_port"></a>
 ### Changing the port
 
-Since control is inversed, you -- the user -- control a lot of the operational parameters of your application by configuring Passenger. This also means that -- to a limited extend -- you don't have to write extra code to make your app configurable: Passenger already takes care of that for you.
+Since control is inversed, you, the user, control a lot of the operational parameters of your application by configuring Passenger. This also means that you don't have to write extra code to make your app configurable: Passenger already takes care of that for you, to a certain extent.
 
 Let's continue with some basic operational configuration. Passenger Standalone runs on port 3000 by default. You can tell it to run on another port by passing the `--port` option. Press Ctrl-C to stop your existing Passenger Standalone instance, and run:
 
